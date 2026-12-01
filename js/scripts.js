@@ -6,29 +6,6 @@
     // Remove no-js class
     $('html').removeClass('no-js');
 
-    function setupScrollReveal() {
-        var reducedMotion = window.matchMedia &&
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reducedMotion || !('IntersectionObserver' in window)) return;
-
-        var targets = document.querySelectorAll('.project');
-        targets.forEach(function(target, index) {
-            target.style.setProperty('--reveal-delay', `${Math.min(index * 45, 180)}ms`);
-        });
-
-        var observer = new IntersectionObserver(function(entries, currentObserver) {
-            entries.forEach(function(entry) {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-visible');
-                currentObserver.unobserve(entry.target);
-            });
-        }, {threshold: 0.08, rootMargin: '0px 0px -32px 0px'});
-
-        targets.forEach(function(target) {
-            target.classList.add('reveal');
-            observer.observe(target);
-        });
-    }
     // Scroll to top
     $('#to-top').click(function() {
         animateScroll(0, 200);
@@ -51,97 +28,6 @@
             scrollTop: position
         }, reducedMotion ? 0 : duration);
     }
-
-    function setupCarousel() {
-        const carousel = document.getElementById('hero-carousel');
-        const track = carousel.querySelector('.carousel-track');
-        const slides = Array.from(track.children);
-        const dots = Array.from(carousel.querySelectorAll('.carousel-dots button'));
-        const rotationButton = carousel.querySelector('.carousel-rotation');
-        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        let index = 0;
-        let paused = motion.matches;
-        let hovered = false;
-        let inView = !('IntersectionObserver' in window);
-        let timer;
-
-        function scheduleRotation() {
-            window.clearTimeout(timer);
-            const rotating = !paused && !hovered && inView && !document.hidden && !motion.matches;
-            carousel.dataset.rotating = String(rotating);
-            if (rotating) {
-                timer = window.setTimeout(() => showSlide(index + 1), 6000);
-            }
-        }
-
-        function updateRotation() {
-            carousel.dataset.paused = String(paused);
-            rotationButton.querySelector('[data-carousel-pause]').hidden = paused;
-            rotationButton.querySelector('[data-carousel-resume]').hidden = !paused;
-            rotationButton.hidden = motion.matches;
-            track.setAttribute('aria-live', paused ? 'polite' : 'off');
-            scheduleRotation();
-        }
-
-        function showSlide(nextIndex, manual = false) {
-            if (manual) paused = true;
-            index = (nextIndex + slides.length) % slides.length;
-            track.style.setProperty('--slide', index);
-            slides.forEach((slide, slideIndex) => {
-                const active = slideIndex === index;
-                slide.inert = !active;
-                slide.setAttribute('aria-hidden', String(!active));
-                if (active) {
-                    dots[slideIndex].setAttribute('aria-current', 'true');
-                } else {
-                    dots[slideIndex].removeAttribute('aria-current');
-                }
-            });
-            carousel.querySelector('.carousel-counter').textContent =
-                `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-            updateRotation();
-        }
-
-        carousel.querySelector('.carousel-prev').addEventListener('click', () => showSlide(index - 1, true));
-        carousel.querySelector('.carousel-next').addEventListener('click', () => showSlide(index + 1, true));
-        dots.forEach((dot, dotIndex) => dot.addEventListener('click', () => showSlide(dotIndex, true)));
-        rotationButton.addEventListener('click', () => {
-            paused = !paused;
-            updateRotation();
-        });
-        carousel.addEventListener('focusin', event => {
-            if (rotationButton.contains(event.target)) return;
-            paused = true;
-            updateRotation();
-        });
-        carousel.addEventListener('pointerenter', event => {
-            if (event.pointerType !== 'mouse') return;
-            hovered = true;
-            scheduleRotation();
-        });
-        carousel.addEventListener('pointerleave', event => {
-            if (event.pointerType !== 'mouse') return;
-            hovered = false;
-            scheduleRotation();
-        });
-        document.addEventListener('visibilitychange', scheduleRotation);
-        motion.addEventListener('change', () => {
-            if (motion.matches) paused = true;
-            updateRotation();
-        });
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver(entries => {
-                inView = entries[0].isIntersecting;
-                scheduleRotation();
-            }, {threshold: 0.25});
-            observer.observe(carousel);
-        }
-        carousel.querySelector('.carousel-controls').hidden = false;
-        showSlide(0);
-    }
-
-    setupScrollReveal();
-    setupCarousel();
 
 })(jQuery);
 
@@ -249,7 +135,8 @@ function translatePage() {
             element.setAttribute(attribute, label);
         });
     });
-    changePortfolioDlLink()
+    changePortfolioDlLink();
+    formatLocaleData();
 }
 
 
@@ -283,50 +170,107 @@ function changePortfolioDlLink() {
 // END LANGUAGE
 // -----------------------------------------------------------------------------------
 
-
 // -----------------------------------------------------------------------------------
-// DIGITAL GARDEN: each badge opens its "read more" dialog
+// LOCALE FORMATS: month names and percentages follow the chosen language
 // -----------------------------------------------------------------------------------
-document.querySelectorAll("[data-garden-open]").forEach(button => {
-    button.addEventListener("click", () => {
-        const dialog = document.getElementById(button.dataset.gardenOpen);
-        if (dialog && typeof dialog.showModal === "function") dialog.showModal();
+function formatLocaleData() {
+    const tag = locale === "en" ? "en-GB" : "nb-NO";
+    const months = new Intl.DateTimeFormat(tag, { month: "short", year: "numeric" });
+    document.querySelectorAll("time[data-month]").forEach(time => {
+        const [year, month] = time.getAttribute("datetime").split("-").map(Number);
+        time.textContent = months.format(new Date(year, month - 1, 1));
     });
-});
-
-// Empty plots: finish the last row of badges, or add one fading row when that row is full.
-// The count depends on how many columns the grid has (4 on desktop, 3 on phones), so it is done here, not in the HTML.
-const gardenGrid = document.querySelector(".garden-grid");
-const SPROUTS = [
-    '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 36h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="currentColor"/></svg>',
-    '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 36h20M24 36V26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M24 28c-6 0-8-4-8-7 4 0 8 2 8 7zM24 26c5 0 7-3 7-6-4 0-7 2-7 6z" fill="currentColor"/></svg>',
-    '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 38h20M24 38V18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M24 30c-7 0-10-5-10-9 5 0 10 3 10 9zM24 24c6 0 9-4 9-8-5 0-9 3-9 8zM24 18c-3 0-5-3-5-6 3 0 5 2 5 6z" fill="currentColor"/></svg>'
-];
-let gardenColumns = 0;
-function plantGardenPlots() {
-    if (!gardenGrid) return;
-    const columns = getComputedStyle(gardenGrid).gridTemplateColumns.split(" ").filter(Boolean).length || 4;
-    if (columns === gardenColumns) return;
-    gardenColumns = columns;
-    gardenGrid.querySelectorAll(".garden-plot").forEach(plot => plot.remove());
-    const badges = gardenGrid.querySelectorAll(".garden-badge").length;
-    const rest = badges % columns;
-    const count = rest ? columns - rest : columns;
-    for (let i = 0; i < count; i++) {
-        const plot = document.createElement("li");
-        plot.className = rest ? "garden-plot" : "garden-plot fade";
-        plot.setAttribute("aria-hidden", "true");
-        plot.innerHTML = SPROUTS[(i + badges) % SPROUTS.length];
-        gardenGrid.appendChild(plot);
-    }
+    const percent = new Intl.NumberFormat(tag, { style: "percent", maximumFractionDigits: 0 });
+    document.querySelectorAll("data[data-percent]").forEach(data => {
+        const share = Number(data.value);
+        data.textContent = share < 0.005 ? `<${percent.format(0.01)}` : percent.format(share);
+    });
 }
-plantGardenPlots();
-window.addEventListener("resize", plantGardenPlots);
 
-document.querySelectorAll(".garden-dialog").forEach(dialog => {
-    // a click on the backdrop lands on the dialog itself, not on its body
-    dialog.addEventListener("click", event => {
-        if (event.target === dialog) dialog.close();
+
+// -----------------------------------------------------------------------------------
+// PROJECTS: each card opens its dialog; the card's picture morphs into the dialog's
+// -----------------------------------------------------------------------------------
+(function setupProjectDialogs() {
+    const dialogs = Array.from(document.querySelectorAll(".project-dialog"));
+    if (!dialogs.length) return;
+
+    const motionOk = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canMorph = () => typeof document.startViewTransition === "function" && motionOk();
+    const supportsCommands = "commandForElement" in HTMLButtonElement.prototype;
+    const pictureOf = dialog => document.querySelector(`#${dialog.dataset.card} .project-image`);
+    const targetOf = dialog => dialog.querySelector("[data-morph-target]");
+
+    // Runs a DOM change as a View Transition, with one element carried across as "project-morph".
+    function morph(from, to, change) {
+        from.style.viewTransitionName = "project-morph";
+        document.documentElement.classList.add("vt");
+        const transition = document.startViewTransition(() => {
+            from.style.viewTransitionName = "";
+            to.style.viewTransitionName = "project-morph";
+            change();
+        });
+        transition.finished.finally(() => {
+            to.style.viewTransitionName = "";
+            document.documentElement.classList.remove("vt");
+        });
+    }
+
+    function open(dialog) {
+        if (dialog.open) return;
+        if (canMorph()) {
+            morph(pictureOf(dialog), targetOf(dialog), () => dialog.showModal());
+        } else {
+            dialog.showModal();
+        }
+    }
+
+    function close(dialog) {
+        if (!dialog.open) return;
+        if (canMorph()) {
+            morph(targetOf(dialog), pictureOf(dialog), () => dialog.close());
+        } else {
+            dialog.close();
+        }
+    }
+
+    // Card buttons carry command="show-modal", which opens the dialog without JavaScript in current browsers.
+    // Here the click is taken over so the picture can morph, and older browsers get the same behaviour.
+    document.querySelectorAll(".card-open[commandfor]").forEach(button => {
+        button.addEventListener("click", event => {
+            const dialog = document.getElementById(button.getAttribute("commandfor"));
+            if (!dialog) return;
+            if (supportsCommands && !canMorph()) return; // the browser opens it itself
+            event.preventDefault();
+            open(dialog);
+        });
     });
-    dialog.querySelector(".garden-close").addEventListener("click", () => dialog.close());
-});
+
+    dialogs.forEach(dialog => {
+        const closeButton = dialog.querySelector(".dialog-close");
+        closeButton.addEventListener("click", event => {
+            if (supportsCommands && !canMorph()) return;
+            event.preventDefault();
+            close(dialog);
+        });
+        // Escape: morph back instead of vanishing.
+        dialog.addEventListener("cancel", event => {
+            if (!canMorph()) return;
+            event.preventDefault();
+            close(dialog);
+        });
+        // A click on the backdrop lands on the dialog itself, not on its body.
+        dialog.addEventListener("click", event => {
+            if (event.target === dialog) close(dialog);
+        });
+        dialog.addEventListener("close", () => {
+            dialog.querySelectorAll("video").forEach(video => video.pause());
+        });
+    });
+
+    // Old links to the digital garden (and the experiments' back links) still land on that block.
+    if (location.hash === "#garden-section" || location.hash === "#funzone-section") {
+        const garden = document.getElementById("garden-section");
+        if (garden) garden.focus({ preventScroll: true });
+    }
+})();

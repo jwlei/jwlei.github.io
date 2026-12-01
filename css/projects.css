@@ -1,0 +1,696 @@
+/*
+ * Projects: one block per category, cards in a grid, details in a dialog that the card's picture morphs into.
+ * The page background is fixed (portfolio.css, body::before); only these elements move.
+ */
+#projects {
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --glass: rgba(22, 27, 34, 0.78);
+    --glass-strong: rgba(26, 32, 40, 0.94);
+    --line: rgba(240, 246, 252, 0.1);
+    --control: #6e7681;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.c-web { --c: #79c0ff; }
+.c-ai { --c: #d2a8ff; }
+.c-mod { --c: #ffa657; }
+.c-garden { --c: #7ee787; }
+
+.projects-head p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* ---------- category blocks: each starts on its own row ---------- */
+
+.project-group {
+    padding: 0;
+    margin-top: clamp(32px, 5vw, 52px);
+    scroll-margin-top: 24px;
+}
+
+.project-group:focus {
+    outline: none;
+}
+
+.group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin-bottom: 16px;
+}
+
+.group-head h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--text);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.group-head h3::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--c);
+}
+
+.group-count {
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--surface-raised);
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.group-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.project-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: clamp(14px, 1.6vw, 20px);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+@media (min-width: 1000px) {
+    .project-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ---------- card ---------- */
+
+.project-card {
+    position: relative;
+    min-width: 0;
+}
+
+.card-inner {
+    position: relative;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: transform 350ms var(--ease), border-color 250ms, box-shadow 350ms var(--ease);
+}
+
+/* category line along the top edge; grows on hover */
+.card-inner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    width: 48px;
+    height: 3px;
+    border-radius: 0 0 3px 0;
+    background: var(--c);
+    transition: width 450ms var(--ease);
+}
+
+.card-inner:hover,
+.card-inner:focus-within {
+    border-color: color-mix(in srgb, var(--c) 55%, transparent);
+    box-shadow:
+        0 18px 50px -18px color-mix(in srgb, var(--c) 45%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent);
+    transform: translateY(-6px);
+}
+
+.card-inner:hover::before,
+.card-inner:focus-within::before {
+    width: 100%;
+}
+
+.project-card .project-image {
+    aspect-ratio: 16 / 9;
+}
+
+.project-image img,
+.project-image .tycoon-neon {
+    transition: transform 600ms var(--ease);
+}
+
+.card-inner:hover .project-image img,
+.card-inner:hover .project-image .tycoon-neon {
+    transform: scale(1.05);
+}
+
+.project-image.project-image-video {
+    background: #010409;
+}
+
+/* The demo video keeps its own controls above the card's click area. */
+.project-card .project-video {
+    position: relative;
+    z-index: 3;
+}
+
+.card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 18px 16px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.card-cat {
+    color: var(--c);
+}
+
+.card-year {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.project-card h4 {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* The whole card is one click target: the button in the heading stretches over it. */
+.card-open {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.card-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: 14px;
+}
+
+.card-open:focus-visible {
+    outline: none;
+}
+
+.card-open:focus-visible::after {
+    outline: 3px solid var(--accent-strong);
+    outline-offset: 3px;
+}
+
+.card-short {
+    margin: 0;
+    color: #c9d1d9;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin: auto 0 0;
+    padding-top: 4px;
+    font-size: 0.75rem;
+}
+
+.card-stat {
+    color: var(--muted);
+}
+
+.card-stat strong {
+    color: var(--green);
+}
+
+.card-more {
+    margin-left: auto;
+    color: var(--accent-strong);
+    font-weight: 700;
+    transition: transform 300ms var(--ease);
+}
+
+.card-inner:hover .card-more {
+    transform: translateX(4px);
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+.status-live::before { background: var(--green); }
+.status-selfhosted::before { background: #d2a8ff; }
+.status-mod::before { background: #ffa657; }
+.status-thesis::before { background: #79c0ff; }
+
+/* ---------- languages in the code ---------- */
+
+.lang-bar {
+    display: flex;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--surface-raised);
+    gap: 2px;
+}
+
+.lang-bar span {
+    width: var(--w);
+    min-width: 3px;
+    background: var(--lc);
+}
+
+.lang-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    padding: 0;
+    margin: 0;
+    color: #c9d1d9;
+    font-size: 0.72rem;
+    list-style: none;
+}
+
+.lang-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lang-legend li::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lc);
+}
+
+.lang-legend data {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- dialog ---------- */
+
+.project-dialog {
+    width: min(1000px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    color: var(--text);
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+    transition:
+        opacity 300ms var(--ease),
+        transform 400ms var(--ease),
+        overlay 400ms allow-discrete,
+        display 400ms allow-discrete;
+}
+
+.project-dialog[open] {
+    opacity: 1;
+    transform: none;
+}
+
+@starting-style {
+    .project-dialog[open] {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+}
+
+.project-dialog::backdrop {
+    background: rgba(1, 4, 9, 0);
+    transition:
+        background-color 300ms,
+        overlay 300ms allow-discrete,
+        display 300ms allow-discrete;
+}
+
+.project-dialog[open]::backdrop {
+    background: rgba(1, 4, 9, 0.7);
+}
+
+@starting-style {
+    .project-dialog[open]::backdrop {
+        background: rgba(1, 4, 9, 0);
+    }
+}
+
+/* While the picture morphs (View Transitions), the dialog's own fade is off so the two don't fight. */
+.vt .project-dialog,
+.vt .project-dialog::backdrop {
+    transition: none;
+}
+
+::view-transition-group(project-morph) {
+    animation-duration: 520ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 320ms;
+}
+
+.dialog-body {
+    position: relative;
+    display: grid;
+    gap: 24px;
+    padding: clamp(20px, 3vw, 32px);
+}
+
+@media (min-width: 760px) {
+    .dialog-body {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        align-items: start;
+    }
+}
+
+.dialog-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--control);
+    border-radius: 50%;
+    background: var(--surface-raised);
+    color: var(--text);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 300ms var(--ease), border-color 200ms;
+}
+
+.dialog-close:hover {
+    border-color: var(--accent-strong);
+    transform: rotate(90deg);
+}
+
+.dialog-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dialog-side .project-image {
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+}
+
+.dialog-caption {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+    margin: 0;
+}
+
+.meta-grid div {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(240, 246, 252, 0.03);
+}
+
+.meta-grid dt {
+    color: var(--muted);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.meta-grid dd {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.meta-grid dd.good {
+    color: var(--green);
+}
+
+.dialog-sub {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.dialog-main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 36px;
+}
+
+.dialog-kicker {
+    margin: 0;
+    color: var(--c);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.dialog-main h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.dialog-stack {
+    margin: 0;
+    color: var(--accent);
+    font-size: 0.8rem;
+}
+
+.dialog-long,
+.dialog-credit {
+    margin: 0;
+    color: #c9d1d9;
+    font-size: 0.92rem;
+    line-height: 1.75;
+}
+
+.dialog-credit {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.dialog-features {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.dialog-features li {
+    position: relative;
+    padding-left: 20px;
+    color: #c9d1d9;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.dialog-features li::before {
+    content: "";
+    position: absolute;
+    top: 0.6em;
+    left: 2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--c);
+}
+
+.project-dialog .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.project-dialog .project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--control);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 200ms, border-color 200ms, transform 200ms var(--ease);
+}
+
+.project-dialog .project-links a:hover {
+    border-color: var(--accent-strong);
+    background: var(--surface-raised);
+    transform: translateY(-1px);
+}
+
+.project-dialog .project-links a.project-play-link {
+    border-color: var(--accent-strong);
+    background: var(--accent-strong);
+    color: #0d1117;
+}
+
+.project-dialog .project-links a.project-play-link:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+}
+
+.dialog-credit a {
+    color: var(--accent-strong);
+}
+
+/* ---------- motion; all of it is off with "reduce motion" ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        /* Headings and cards rise in as they scroll into view; cards in a row arrive one after another. */
+        .projects-head,
+        .group-head {
+            animation: project-rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 100%;
+        }
+
+        .project-cards > li {
+            animation: card-in linear both;
+            animation-timeline: view();
+            animation-range: entry 5% entry 80%;
+        }
+
+        .project-cards > li:nth-child(3n + 2) {
+            animation-range: entry 12% entry 90%;
+        }
+
+        .project-cards > li:nth-child(3n + 3) {
+            animation-range: entry 18% cover 30%;
+        }
+    }
+
+    /* The dialog's text slides in a little after the dialog itself. */
+    .project-dialog[open] .dialog-main > * {
+        animation: project-rise 600ms var(--ease) both;
+    }
+
+    .project-dialog[open] .dialog-main > :nth-child(2) { animation-delay: 50ms; }
+    .project-dialog[open] .dialog-main > :nth-child(3) { animation-delay: 100ms; }
+    .project-dialog[open] .dialog-main > :nth-child(4) { animation-delay: 150ms; }
+    .project-dialog[open] .dialog-main > :nth-child(n + 5) { animation-delay: 200ms; }
+}
+
+@keyframes project-rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(56px) scale(0.95);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+@media (forced-colors: active) {
+    .card-inner,
+    .project-dialog,
+    .meta-grid div,
+    .project-dialog .project-links a {
+        border: 1px solid CanvasText;
+    }
+
+    .card-open:focus-visible::after {
+        outline-color: Highlight;
+    }
+}
+
+@media (max-width: 760px) {
+    .dialog-main {
+        padding-right: 0;
+    }
+
+    .dialog-side {
+        padding-top: 36px;
+    }
+}
