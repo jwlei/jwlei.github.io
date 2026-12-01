@@ -8,9 +8,15 @@
     --glass-strong: rgba(26, 32, 40, 0.94);
     --line: rgba(240, 246, 252, 0.1);
     --control: #6e7681;
+    /* styles.css still styles #projects as a grey inline-flex panel; this undoes it */
+    display: block;
     width: 100%;
     max-width: 1200px;
+    height: auto;
+    padding: 0;
     margin: 0 auto;
+    border: 0;
+    background: none;
     text-align: left;
 }
 
@@ -18,11 +24,6 @@
 .c-ai { --c: #d2a8ff; }
 .c-mod { --c: #ffa657; }
 .c-garden { --c: #7ee787; }
-
-.projects-head p {
-    margin: 0;
-    color: var(--muted);
-}
 
 /* ---------- category blocks: each starts on its own row ---------- */
 
