@@ -101,6 +101,15 @@
     margin-bottom: 0;
 }
 
+/* The whole heading folds the group; folded, only the title row is left. */
+.group-head {
+    cursor: pointer;
+}
+
+.project-group.is-collapsed .group-head p {
+    display: none;
+}
+
 /* On phones the group's heading stays at the top while you scroll through it: fold it or see where you are. */
 @media (max-width: 760px) {
     .group-head {
@@ -108,13 +117,6 @@
         top: 0;
         z-index: 5;
         padding: 8px 0;
-        background: rgba(13, 17, 23, 0.92);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        /* Full-width band behind the heading, without changing the page's side padding. */
-        box-shadow: 0 0 0 100vmax rgba(13, 17, 23, 0.92);
-        clip-path: inset(0 -100vmax);
-        border-bottom: 1px solid var(--line);
     }
 
     .group-toggle {
@@ -123,10 +125,6 @@
 
     .group-head p {
         font-size: 0.8rem;
-    }
-
-    .project-group.is-collapsed .group-head p {
-        display: none;
     }
 }
 

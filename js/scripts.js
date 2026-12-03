@@ -300,6 +300,12 @@ function formatLocaleData() {
         button.appendChild(chevron);
         heading.appendChild(button);
 
+        // A tap anywhere on the heading (title, count or intro) folds the group, not only on the title.
+        const head = group.querySelector(".group-head");
+        head.addEventListener("click", event => {
+            if (event.target.closest("a, button") && !button.contains(event.target)) return;
+            if (!button.contains(event.target)) button.click();
+        });
         button.addEventListener("click", () => {
             const collapse = button.getAttribute("aria-expanded") === "true";
             // A heading stuck to the top (its group scrolled past): after folding, keep it at the top.
