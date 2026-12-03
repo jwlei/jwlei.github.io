@@ -440,9 +440,7 @@
     max-width: calc(100vw - 32px);
     max-height: calc(100dvh - 32px);
     padding: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    overflow: hidden;   /* the body scrolls, not the dialog: the close bar stays put below it */
     border: 1px solid var(--line);
     border-radius: 20px;
     background: var(--glass-strong);
@@ -460,6 +458,8 @@
 }
 
 .project-dialog[open] {
+    display: flex;
+    flex-direction: column;
     opacity: 1;
     transform: none;
 }
@@ -516,6 +516,10 @@
 
 .dialog-body {
     position: relative;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: grid;
     /* minmax(0, …): a long word or a video's own size can't push the column wider than the dialog. */
     grid-template-columns: minmax(0, 1fr);
@@ -547,6 +551,69 @@
     line-height: 1;
     cursor: pointer;
     transition: transform 300ms var(--ease), border-color 200ms;
+}
+
+/* Close bar: always at the bottom of the open dialog, centred, within thumb reach on phones. */
+.dialog-foot {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+}
+
+.dialog-done {
+    min-width: 140px;
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid var(--control);
+    border-radius: 999px;
+    background: var(--surface-raised);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 200ms, background-color 200ms;
+}
+
+.dialog-done:hover {
+    border-color: var(--accent-strong);
+    background: var(--surface-hover);
+}
+
+/* Content fades out at the top and bottom edges as it scrolls past them. Each edge fades only while there is more
+   to scroll that way, so nothing is faded at rest. */
+@property --fade-top {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --fade-bottom {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+    .dialog-body {
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+        animation: edge-top linear both, edge-bottom linear both;
+        animation-timeline: scroll(self), scroll(self);
+        animation-range: 0 56px, calc(100% - 56px) 100%;
+    }
+}
+
+@keyframes edge-top {
+    from { --fade-top: 0px; }
+    to { --fade-top: 56px; }
+}
+
+@keyframes edge-bottom {
+    from { --fade-bottom: 56px; }
+    to { --fade-bottom: 0px; }
 }
 
 .dialog-close:hover {
@@ -798,6 +865,7 @@
 @media (forced-colors: active) {
     .card-inner,
     .project-dialog,
+    .dialog-done,
     .meta-grid div,
     .project-dialog .project-links a {
         border: 1px solid CanvasText;

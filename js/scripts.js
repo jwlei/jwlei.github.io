@@ -247,11 +247,12 @@ function formatLocaleData() {
     });
 
     dialogs.forEach(dialog => {
-        const closeButton = dialog.querySelector(".dialog-close");
-        closeButton.addEventListener("click", event => {
-            if (supportsCommands && !canMorph()) return;
-            event.preventDefault();
-            close(dialog);
+        dialog.querySelectorAll(".dialog-close, .dialog-done").forEach(closeButton => {
+            closeButton.addEventListener("click", event => {
+                if (supportsCommands && !canMorph()) return;
+                event.preventDefault();
+                close(dialog);
+            });
         });
         // Escape: morph back instead of vanishing.
         dialog.addEventListener("cancel", event => {
