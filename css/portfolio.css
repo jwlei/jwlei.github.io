@@ -64,41 +64,6 @@ section {
     min-height: 100vh;
     align-items: center;
     padding: 88px 24px 76px;
-    isolation: isolate;
-}
-
-/* A faint dot grid behind the hero (::before); around the pointer or a finger a brighter copy shows (::after).
-   scripts.js sets --mx/--my (where) and --glow (0 or 1). */
-#lead-section::before,
-#lead-section::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.6px);
-    background-position: center;
-    background-size: 26px 26px;
-    pointer-events: none;
-}
-
-#lead-section::before {
-    --dot: rgba(139, 148, 158, 0.2);
-    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 35% 45%, #000, transparent);
-    mask-image: radial-gradient(ellipse 75% 65% at 35% 45%, #000, transparent);
-}
-
-#lead-section::after {
-    --dot: rgba(121, 192, 255, 0.8);
-    -webkit-mask-image: radial-gradient(circle 190px at var(--mx, 50%) var(--my, 50%), #000, transparent);
-    mask-image: radial-gradient(circle 190px at var(--mx, 50%) var(--my, 50%), #000, transparent);
-    opacity: var(--glow, 0);
-    transition: opacity 500ms ease;
-}
-
-@media (prefers-reduced-motion: reduce), (forced-colors: active) {
-    #lead-section::after {
-        display: none;
-    }
 }
 
 .hero-languages {

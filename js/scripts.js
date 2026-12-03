@@ -366,7 +366,7 @@ function formatLocaleData() {
 })();
 
 // -----------------------------------------------------------------------------------
-// HERO: the dot grid lights up around the pointer (or a finger); the scroll cue fades once you scroll
+// HERO: the scroll cue fades once you scroll
 // -----------------------------------------------------------------------------------
 (function setupHero() {
     const hero = document.getElementById("lead-section");
@@ -376,28 +376,4 @@ function formatLocaleData() {
     const markScrolled = () => root.classList.toggle("is-scrolled", window.scrollY > 60);
     window.addEventListener("scroll", markScrolled, { passive: true });
     markScrolled();
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let x = 0, y = 0, frame = 0, fadeTimer = 0;
-    const hide = () => hero.style.setProperty("--glow", "0");
-    // At most one style write per frame, however fast the pointer events come.
-    const paint = () => {
-        frame = 0;
-        hero.style.setProperty("--mx", `${x}px`);
-        hero.style.setProperty("--my", `${y}px`);
-        hero.style.setProperty("--glow", "1");
-    };
-    const follow = event => {
-        const box = hero.getBoundingClientRect();
-        x = event.clientX - box.left;
-        y = event.clientY - box.top;
-        if (!frame) frame = requestAnimationFrame(paint);
-        // A finger leaves no hover to end, so its light fades by itself.
-        clearTimeout(fadeTimer);
-        if (event.pointerType !== "mouse") fadeTimer = setTimeout(hide, 900);
-    };
-    hero.addEventListener("pointermove", follow, { passive: true });
-    hero.addEventListener("pointerdown", follow, { passive: true });
-    hero.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") hide(); });
 })();
