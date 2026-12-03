@@ -274,3 +274,40 @@ function formatLocaleData() {
         if (garden) garden.focus({ preventScroll: true });
     }
 })();
+
+// Project groups fold open and shut from their heading. On phones the heading stays at the top while you scroll
+// through its group, so it can be folded away from anywhere in it (and you land at the next group).
+(function setupCollapsibleGroups() {
+    const groups = Array.from(document.querySelectorAll(".project-group"));
+    const motionOk = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    groups.forEach(group => {
+        const heading = group.querySelector(".group-head h3");
+        const list = group.querySelector(".project-cards");
+        if (!heading || !list) return;
+        list.id ||= `${group.id}-cards`;
+
+        // The heading's own content moves into a button, so the heading stays a heading for screen readers.
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "group-toggle";
+        button.setAttribute("aria-expanded", "true");
+        button.setAttribute("aria-controls", list.id);
+        while (heading.firstChild) button.appendChild(heading.firstChild);
+        const chevron = document.createElement("span");
+        chevron.className = "group-chevron";
+        chevron.setAttribute("aria-hidden", "true");
+        button.appendChild(chevron);
+        heading.appendChild(button);
+
+        button.addEventListener("click", () => {
+            const collapse = button.getAttribute("aria-expanded") === "true";
+            // A heading stuck to the top (its group scrolled past): after folding, keep it at the top.
+            const stuck = group.getBoundingClientRect().top < 0;
+            button.setAttribute("aria-expanded", String(!collapse));
+            group.classList.toggle("is-collapsed", collapse);
+            list.hidden = collapse;
+            if (stuck) group.scrollIntoView({ block: "start", behavior: motionOk() ? "smooth" : "auto" });
+        });
+    });
+})();

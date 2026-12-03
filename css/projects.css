@@ -24,6 +24,7 @@
 .c-ai { --c: #d2a8ff; }
 .c-mod { --c: #ffa657; }
 .c-garden { --c: #7ee787; }
+.c-desktop { --c: #f0a3d6; }
 
 /* ---------- category blocks: each starts on its own row ---------- */
 
@@ -61,6 +62,72 @@
     height: 12px;
     border-radius: 3px;
     background: var(--c);
+}
+
+/* The heading is a button that folds the group (added by scripts.js). */
+.group-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.group-chevron {
+    width: 9px;
+    height: 9px;
+    margin-left: 2px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 200ms var(--ease);
+}
+
+.group-toggle:hover .group-chevron,
+.group-toggle:focus-visible .group-chevron {
+    border-color: var(--c);
+}
+
+.project-group.is-collapsed .group-chevron {
+    transform: translateY(1px) rotate(-45deg);
+}
+
+.project-group.is-collapsed .group-head {
+    margin-bottom: 0;
+}
+
+/* On phones the group's heading stays at the top while you scroll through it: fold it or see where you are. */
+@media (max-width: 760px) {
+    .group-head {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        padding: 8px 0;
+        background: rgba(13, 17, 23, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        /* Full-width band behind the heading, without changing the page's side padding. */
+        box-shadow: 0 0 0 100vmax rgba(13, 17, 23, 0.92);
+        clip-path: inset(0 -100vmax);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .group-toggle {
+        min-height: 44px;
+    }
+
+    .group-head p {
+        font-size: 0.8rem;
+    }
+
+    .project-group.is-collapsed .group-head p {
+        display: none;
+    }
 }
 
 .group-count {
@@ -286,6 +353,7 @@
 .status-selfhosted::before { background: #d2a8ff; }
 .status-mod::before { background: #ffa657; }
 .status-thesis::before { background: #79c0ff; }
+.status-beta::before { background: #f0a3d6; }
 
 /* ---------- languages in the code ---------- */
 
@@ -619,7 +687,8 @@
     @supports (animation-timeline: view()) {
         /* Headings and cards rise in as they scroll into view; cards in a row arrive one after another. */
         .projects-head,
-        .group-head {
+        .group-head h3,
+        .group-head p {
             animation: project-rise linear both;
             animation-timeline: view();
             animation-range: entry 0% entry 100%;

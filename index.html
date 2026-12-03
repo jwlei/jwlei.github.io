@@ -245,6 +245,29 @@
                 </li>
                 </ul>
             </section>
+            <section class="project-group c-desktop" id="group-desktop" aria-labelledby="group-desktop-heading" tabindex="-1">
+                <div class="group-head">
+                    <h3 id="group-desktop-heading"><span i18n-key="group-desktop">Skrivebordsapper</span> <span class="group-count">1</span></h3>
+                    <p i18n-key="group-desktop-intro">Programmer som kjører på din egen Windows-PC.</p>
+                </div>
+                <ul class="project-cards">
+                <li class="project-card c-desktop" id="project-playbridge">
+                    <article class="card-inner" aria-labelledby="pc-playbridge-title">
+                        <div class="project-image project-image-playbridge">
+                            <img src="/media/projects/playbridge-logo.svg" alt="" width="320" height="220" loading="lazy" />
+                        </div>
+                        <div class="card-body">
+                            <p class="card-top"><span class="card-cat" i18n-key="group-desktop">Skrivebordsapper</span><span class="card-year">2026</span></p>
+                            <h4 id="pc-playbridge-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-playbridge" aria-haspopup="dialog">PlayBridge</button></h4>
+                            <p class="card-short" i18n-key="pc-playbridge-short">Gjør PC-en til en spillkonsoll på TV-en. Spill, lyd og spillmenyen flyttes til TV-en når den viser PC-en, og tilbake når den ikke gjør det.</p>
+                            <div class="lang-bar" aria-hidden="true"><span style="--w: 96.3%; --lc: #3fb950"></span><span style="--w: 2.3%; --lc: #e96d4c"></span><span style="--w: 1.4%; --lc: #6e7681"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="0.9631" data-percent>96%</data></li><li style="--lc: #e96d4c">HTML <data value="0.0234" data-percent>2%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0135" data-percent>1%</data></li></ul>
+                            <p class="card-foot"><span class="status status-beta" i18n-key="status-beta">Beta</span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
+                        </div>
+                    </article>
+                </li>
+                </ul>
+            </section>
             <section class="project-group c-garden" id="garden-section" aria-labelledby="garden-section-heading" tabindex="-1">
                 <span id="funzone-section" class="anchor-alias" aria-hidden="true"></span><div class="group-head">
                     <h3 id="garden-section-heading"><span i18n-key="garden">Digital hage</span> <span class="group-count">3</span></h3>
@@ -501,6 +524,31 @@
                     <h4 class="dialog-sub" i18n-key="meta-reception">Hva spillerne sier</h4>
                     <ul class="dialog-features"><li i18n-key="pc-immersivehud-feature-1">Spillere setter pris på den dynamiske HUD-en og takker for at modden fortsatt vedlikeholdes.</li></ul>
                     <div class="project-links"><a href="https://www.nexusmods.com/valheim/mods/2732" target="_blank" rel="noopener noreferrer"><span i18n-key="project-nexus-link">Nexus Mods</span><span class="visually-hidden"> – ImmersiveHud</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a><a href="https://github.com/jwlei/ImmersiveHud" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – ImmersiveHud</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                </div>
+            </div>
+        </dialog>
+        <dialog class="project-dialog c-desktop" id="dlg-playbridge" aria-labelledby="dlg-playbridge-title" data-card="project-playbridge">
+            <div class="dialog-body">
+                <button type="button" class="dialog-close" command="close" commandfor="dlg-playbridge" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
+                <div class="dialog-side">
+                    <div data-morph-target class="project-image project-image-playbridge">
+                            <img src="/media/projects/playbridge-logo.svg" alt="" width="320" height="220" loading="lazy" />
+                        </div>
+
+                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-beta">Beta</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-playbridge-platform">Windows-PC med TV over HDMI</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>MIT</dd></div></dl>
+                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 96.3%; --lc: #3fb950"></span><span style="--w: 2.3%; --lc: #e96d4c"></span><span style="--w: 1.4%; --lc: #6e7681"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="0.9631" data-percent>96%</data></li><li style="--lc: #e96d4c">HTML <data value="0.0234" data-percent>2%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0135" data-percent>1%</data></li></ul>
+                </div>
+                <div class="dialog-main">
+                    <p class="dialog-kicker"><span i18n-key="group-desktop">Skrivebordsapper</span> · 2026</p>
+                    <h3 id="dlg-playbridge-title">PlayBridge</h3>
+                    <p class="dialog-stack">C# · .NET 10 · WPF · Windows API · ADB</p>
+                    <p class="dialog-long" i18n-key="pc-playbridge-long">Et lite program i systemfeltet for en PC som er koblet til en TV. Det merker når TV-en faktisk viser PC-en, sender spill, emulatorer og Playnite eller Steam Big Picture til TV-en med lyden, og setter alt tilbake ved skrivebordet når TV-en bytter kilde. Skrivebordet kan brukes som vanlig hele tiden.</p>
+
+                    <h4 class="dialog-sub" i18n-key="meta-features">Høydepunkter</h4>
+                    <ul class="dialog-features"><li i18n-key="pc-playbridge-feature-1">Spør Android TV, Roku, LG og HDMI-CEC hvilken kilde TV-en viser. Xbox- eller PS-knappen kan slå på TV-en og bytte den til PC-en.</li><li i18n-key="pc-playbridge-feature-2">Lyd per program: spillet spiller på TV-en mens skrivebordet beholder sin egen lyd.</li><li i18n-key="pc-playbridge-feature-3">Innstillinger og oppsett kan brukes med håndkontroll fra sofaen, og alt programmet endrer kan angres.</li></ul>
+                    <div class="project-links"><a href="https://github.com/jwlei/pc-tv-console-bridge" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – PlayBridge</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
                 </div>
             </div>
         </dialog>

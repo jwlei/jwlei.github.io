@@ -268,7 +268,14 @@ section {
         linear-gradient(135deg, #07140d, #040806);
 }
 
+.project-image.project-image-playbridge {
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(240, 163, 214, 0.18), transparent 70%),
+        linear-gradient(135deg, #241a22, #111418);
+}
+
 .project-image.project-image-markitdown img,
+.project-image.project-image-playbridge img,
 .project-image.project-image-shorts img,
 .project-image.project-image-llm img,
 .project-image.project-image-deepfield img,
