@@ -29,6 +29,7 @@ body {
     width: 100%;
     min-height: 100vh;
     overflow-x: hidden;
+    overflow-x: clip;
     background: var(--page);
     color: var(--text);
     font-family: "Lato", "Segoe UI", sans-serif;
@@ -63,6 +64,41 @@ section {
     min-height: 100vh;
     align-items: center;
     padding: 88px 24px 76px;
+    isolation: isolate;
+}
+
+/* A faint dot grid behind the hero (::before); around the pointer or a finger a brighter copy shows (::after).
+   scripts.js sets --mx/--my (where) and --glow (0 or 1). */
+#lead-section::before,
+#lead-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.6px);
+    background-position: center;
+    background-size: 26px 26px;
+    pointer-events: none;
+}
+
+#lead-section::before {
+    --dot: rgba(139, 148, 158, 0.2);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 35% 45%, #000, transparent);
+    mask-image: radial-gradient(ellipse 75% 65% at 35% 45%, #000, transparent);
+}
+
+#lead-section::after {
+    --dot: rgba(121, 192, 255, 0.8);
+    -webkit-mask-image: radial-gradient(circle 190px at var(--mx, 50%) var(--my, 50%), #000, transparent);
+    mask-image: radial-gradient(circle 190px at var(--mx, 50%) var(--my, 50%), #000, transparent);
+    opacity: var(--glow, 0);
+    transition: opacity 500ms ease;
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    #lead-section::after {
+        display: none;
+    }
 }
 
 .hero-languages {
@@ -101,7 +137,7 @@ section {
     color: var(--text);
     font-size: clamp(3.2rem, 6vw, 5.4rem);
     font-weight: 900;
-    letter-spacing: -0.07em;
+    letter-spacing: -0.045em;
     line-height: 1.04;
     text-transform: none;
 }
@@ -220,6 +256,36 @@ section {
     text-decoration: none;
 }
 
+/* Projects is the hero's main button on every screen; the CV is the quieter second choice. */
+#lead-content .hero-actions .hero-projects-link {
+    justify-content: center;
+    min-height: 52px;
+    padding: 13px 22px;
+    border: 1px solid var(--accent-strong);
+    border-radius: 6px;
+    background: var(--accent);
+    color: #0d1117;
+    font-size: 0.98rem;
+}
+
+#lead-content .hero-actions .hero-projects-link:hover,
+#lead-content .hero-actions .hero-projects-link:focus-visible {
+    background: var(--accent-strong);
+    color: #0d1117;
+}
+
+#lead-content .hero-actions .btn-rounded {
+    border-color: var(--border);
+    background: transparent;
+    color: var(--text);
+}
+
+#lead-content .hero-actions .btn-rounded:hover {
+    border-color: var(--accent);
+    background: var(--surface-raised);
+    color: var(--text);
+}
+
 .project-image.project-image-wilds {
     background:
         radial-gradient(ellipse at 55% 45%, rgba(152, 121, 53, 0.2), transparent 70%),
@@ -321,10 +387,18 @@ section {
         linear-gradient(135deg, #25201f, #12171c);
 }
 
+/* Desktop scroll cue: "see the projects" with an arrow that bobs; it fades away once you scroll. */
 #lead-down {
     bottom: 28px;
     width: auto;
     color: var(--accent);
+    transition: opacity 400ms ease, translate 400ms var(--intro-ease);
+}
+
+html.is-scrolled #lead-down:not(:focus-within) {
+    opacity: 0;
+    translate: 0 12px;
+    pointer-events: none;
 }
 
 .heading,
@@ -542,8 +616,8 @@ button:focus-visible,
 
 .language-switcher {
     display: inline-grid;
-    min-width: 42px;
-    min-height: 38px;
+    min-width: 44px;   /* the usual minimum for a finger */
+    min-height: 44px;
     padding: 0 8px;
     place-items: center;
     border: 1px solid transparent;
@@ -572,23 +646,45 @@ button:focus-visible,
 
 #lead-down button {
     display: inline-flex;
-    min-height: 42px;
-    padding: 0 16px;
+    min-height: 44px;
+    padding: 0 18px;
     margin: 0 auto;
     align-items: center;
     justify-content: center;
+    gap: 10px;
     border: 1px solid rgba(88, 166, 255, 0.28);
     border-radius: 999px;
     background: rgba(22, 27, 34, 0.9);
-    color: var(--text);
+    color: var(--muted);
     font: inherit;
     font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
 }
 
+#lead-down button::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: translateY(-2px) rotate(45deg);
+}
+
 #lead-down button:hover {
     background: var(--surface-raised);
+    color: var(--text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #lead-down button::after {
+        animation: cue-bob 2.2s ease-in-out 1.6s infinite;
+    }
+}
+
+@keyframes cue-bob {
+    0%, 60%, 100% { transform: translateY(-2px) rotate(45deg); }
+    30% { transform: translateY(3px) rotate(45deg); }
 }
 
 #to-top {
@@ -793,37 +889,6 @@ button:focus-visible,
         padding: 82px 22px 70px;
     }
 
-    /* Projects is the primary call to action on phones; the CV steps back */
-    #lead-content .hero-actions .hero-projects-link {
-        order: -1;
-        justify-content: center;
-        min-height: 52px;
-        padding: 13px 22px;
-        border: 1px solid var(--accent-strong);
-        border-radius: 6px;
-        background: var(--accent);
-        color: #0d1117;
-        font-size: 0.98rem;
-    }
-
-    #lead-content .hero-actions .hero-projects-link:hover,
-    #lead-content .hero-actions .hero-projects-link:focus-visible {
-        background: var(--accent-strong);
-        color: #0d1117;
-    }
-
-    #lead-content .hero-actions .btn-rounded {
-        border-color: var(--border);
-        background: transparent;
-        color: var(--text);
-    }
-
-    #lead-content .hero-actions .btn-rounded:hover {
-        border-color: var(--accent);
-        background: var(--surface-raised);
-        color: var(--text);
-    }
-
     #lead {
         grid-template-columns: 1fr;
         gap: 45px;
@@ -831,6 +896,7 @@ button:focus-visible,
 
     #lead-content h1 {
         font-size: clamp(2.8rem, 12vw, 4.3rem);
+        letter-spacing: -0.035em;   /* heavy letters need more air when small */
     }
 
     #lead-down {

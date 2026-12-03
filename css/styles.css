@@ -5,8 +5,15 @@
     box-sizing: border-box;
 }
 
+/* Nothing may widen the page sideways. clip (not hidden) makes no scroll container, so sticky headings still stick;
+   browsers without clip keep hidden on body only. */
 body {
     overflow-x: hidden;
+}
+
+html,
+body {
+    overflow-x: clip;
 }
 
 html, body {

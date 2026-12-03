@@ -130,7 +130,11 @@
     .group-head::before {
         content: "";
         position: absolute;
-        inset: -8px -100vmax -28px;
+        /* Exactly the screen's width (the heading sits centred). A wider band made phones zoom the page out. */
+        top: -8px;
+        right: calc(50% - 50vw);
+        bottom: -28px;
+        left: calc(50% - 50vw);
         z-index: -1;
         background: linear-gradient(to bottom, rgba(13, 17, 23, 0.82), rgba(13, 17, 23, 0.55) 70%, rgba(13, 17, 23, 0));
         -webkit-backdrop-filter: blur(0);
@@ -433,9 +437,12 @@
 
 .project-dialog {
     width: min(1000px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
     max-height: calc(100dvh - 32px);
     padding: 0;
+    overflow-x: hidden;
     overflow-y: auto;
+    overscroll-behavior: contain;
     border: 1px solid var(--line);
     border-radius: 20px;
     background: var(--glass-strong);
@@ -466,19 +473,28 @@
 
 .project-dialog::backdrop {
     background: rgba(1, 4, 9, 0);
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
     transition:
         background-color 300ms,
-        overlay 300ms allow-discrete,
-        display 300ms allow-discrete;
+        backdrop-filter 400ms var(--ease),
+        -webkit-backdrop-filter 400ms var(--ease),
+        overlay 400ms allow-discrete,
+        display 400ms allow-discrete;
 }
 
+/* The page behind an open project: dark and out of focus, so only the dialog reads. */
 .project-dialog[open]::backdrop {
-    background: rgba(1, 4, 9, 0.7);
+    background: rgba(1, 4, 9, 0.82);
+    -webkit-backdrop-filter: blur(14px) saturate(0.7);
+    backdrop-filter: blur(14px) saturate(0.7);
 }
 
 @starting-style {
     .project-dialog[open]::backdrop {
         background: rgba(1, 4, 9, 0);
+        -webkit-backdrop-filter: blur(0);
+        backdrop-filter: blur(0);
     }
 }
 
@@ -501,6 +517,8 @@
 .dialog-body {
     position: relative;
     display: grid;
+    /* minmax(0, …): a long word or a video's own size can't push the column wider than the dialog. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     padding: clamp(20px, 3vw, 32px);
 }
@@ -598,6 +616,8 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
+    overflow-wrap: break-word;
     padding-right: 36px;
 }
 
