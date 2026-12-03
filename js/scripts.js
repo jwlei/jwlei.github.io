@@ -275,16 +275,40 @@ function formatLocaleData() {
     }
 })();
 
-// Project groups fold open and shut from their heading. On phones the heading stays at the top while you scroll
-// through its group, so it can be folded away from anywhere in it (and you land at the next group).
+// Project groups fold open and shut from their heading: the cards slide up into it. On phones the heading stays at
+// the top while you scroll through its group, with the page behind it darkened and blurred, so it can be folded
+// from anywhere in the group (and you land at the next group).
 (function setupCollapsibleGroups() {
     const groups = Array.from(document.querySelectorAll(".project-group"));
     const motionOk = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const phone = window.matchMedia("(max-width: 760px)");
+    const FOLD_MS = 320;
+
+    // Height, fade and a small slide towards the heading; the list is hidden at the end so it leaves the page.
+    function fold(list, collapse) {
+        list.getAnimations().forEach(a => a.cancel());
+        if (!motionOk()) {
+            list.hidden = collapse;
+            return;
+        }
+        list.hidden = false;
+        const height = list.scrollHeight;
+        const open = { height: `${height}px`, opacity: 1, transform: "translateY(0)" };
+        const shut = { height: "0px", opacity: 0, transform: "translateY(-12px)" };
+        list.style.overflow = "hidden";
+        const animation = list.animate(collapse ? [open, shut] : [shut, open],
+            { duration: FOLD_MS, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+        animation.onfinish = () => {
+            list.style.overflow = "";
+            list.hidden = collapse;
+        };
+    }
 
     groups.forEach(group => {
         const heading = group.querySelector(".group-head h3");
+        const head = group.querySelector(".group-head");
         const list = group.querySelector(".project-cards");
-        if (!heading || !list) return;
+        if (!heading || !head || !list) return;
         list.id ||= `${group.id}-cards`;
 
         // The heading's own content moves into a button, so the heading stays a heading for screen readers.
@@ -301,9 +325,7 @@ function formatLocaleData() {
         heading.appendChild(button);
 
         // A tap anywhere on the heading (title, count or intro) folds the group, not only on the title.
-        const head = group.querySelector(".group-head");
         head.addEventListener("click", event => {
-            if (event.target.closest("a, button") && !button.contains(event.target)) return;
             if (!button.contains(event.target)) button.click();
         });
         button.addEventListener("click", () => {
@@ -312,8 +334,33 @@ function formatLocaleData() {
             const stuck = group.getBoundingClientRect().top < 0;
             button.setAttribute("aria-expanded", String(!collapse));
             group.classList.toggle("is-collapsed", collapse);
-            list.hidden = collapse;
+            fold(list, collapse);
             if (stuck) group.scrollIntoView({ block: "start", behavior: motionOk() ? "smooth" : "auto" });
+            updateStuck();
         });
     });
+
+    // On phones: a heading counts as stuck once its group has scrolled up under it (the backdrop fades in then).
+    let queued = false;
+    function updateStuck() {
+        queued = false;
+        groups.forEach(group => {
+            const head = group.querySelector(".group-head");
+            if (!head) return;
+            const top = group.getBoundingClientRect().top;
+            const stuck = phone.matches && top < -1 && !group.classList.contains("is-collapsed") &&
+                group.getBoundingClientRect().bottom > head.offsetHeight;
+            head.classList.toggle("is-stuck", stuck);
+        });
+    }
+    const queue = () => {
+        if (!queued) {
+            queued = true;
+            requestAnimationFrame(updateStuck);
+        }
+    };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    phone.addEventListener("change", queue);
+    updateStuck();
 })();

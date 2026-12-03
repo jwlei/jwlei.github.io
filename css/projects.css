@@ -101,6 +101,11 @@
     margin-bottom: 0;
 }
 
+/* display: grid below would otherwise beat the hidden attribute. */
+.project-cards[hidden] {
+    display: none;
+}
+
 /* The whole heading folds the group; folded, only the title row is left. */
 .group-head {
     cursor: pointer;
@@ -117,6 +122,30 @@
         top: 0;
         z-index: 5;
         padding: 8px 0;
+        isolation: isolate;
+    }
+
+    /* Behind a stuck heading: the cards scrolling under it are darkened and blurred, fading out at the bottom edge
+       instead of a hard band. Fades and sharpens in when the heading sticks. */
+    .group-head::before {
+        content: "";
+        position: absolute;
+        inset: -8px -100vmax -28px;
+        z-index: -1;
+        background: linear-gradient(to bottom, rgba(13, 17, 23, 0.82), rgba(13, 17, 23, 0.55) 70%, rgba(13, 17, 23, 0));
+        -webkit-backdrop-filter: blur(0);
+        backdrop-filter: blur(0);
+        -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+        mask-image: linear-gradient(to bottom, #000 65%, transparent);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 280ms var(--ease), backdrop-filter 420ms var(--ease), -webkit-backdrop-filter 420ms var(--ease);
+    }
+
+    .group-head.is-stuck::before {
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        opacity: 1;
     }
 
     .group-toggle {
@@ -680,6 +709,12 @@
 }
 
 /* ---------- motion; all of it is off with "reduce motion" ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .group-head::before {
+        transition: none;
+    }
+}
 
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
