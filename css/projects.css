@@ -5,7 +5,7 @@
 #projects {
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
     --glass: rgba(22, 27, 34, 0.78);
-    --glass-strong: rgba(26, 32, 40, 0.94);
+    --glass-strong: rgba(35, 42, 52, 0.97); /* #232a34: muted text still 4.7:1 */
     --line: rgba(240, 246, 252, 0.1);
     --control: #6e7681;
     /* styles.css still styles #projects as a grey inline-flex panel; this undoes it */
