@@ -100,6 +100,7 @@
   "pc-playbridge-feature-2": "Lyd per program: spillet spiller på TV-en mens skrivebordet beholder sin egen lyd.",
   "pc-playbridge-feature-3": "Innstillinger og oppsett kan brukes med håndkontroll fra sofaen, og alt programmet endrer kan angres.",
   "pc-playbridge-platform": "Windows-PC med TV over HDMI",
+  "project-download-link": "Last ned for Windows",
   "pc-llm-host-long": "Legg GGUF-modeller i en mappe og chat med dem fra hvilken som helst enhet i Tailscale-nettverket ditt. Modellene kjører på ditt eget skjermkort gjennom llama.cpp, så ingenting sendes til en skytjeneste. Den startet som chatten i gen-center og står nå på egne bein.",
   "pc-llm-host-feature-1": "Laster modellen ved første melding og gir skjermkortet tilbake etter ti minutter uten bruk.",
   "pc-llm-host-feature-2": "Strømmede svar med Markdown, bilder til modeller som kan se, og en måler for kontekstvinduet.",

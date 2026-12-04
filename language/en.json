@@ -100,6 +100,7 @@
   "pc-playbridge-feature-2": "Sound per program: the game plays on the TV while the desk keeps its own sound.",
   "pc-playbridge-feature-3": "Settings and setup work with a controller from the couch, and everything it changes can be undone.",
   "pc-playbridge-platform": "Windows PC with a TV over HDMI",
+  "project-download-link": "Download for Windows",
   "pc-llm-host-long": "Drop GGUF models in a folder and chat with them from any device on your Tailscale network. The models run on your own GPU through llama.cpp, so nothing is sent to a cloud service. It started as the chat in gen-center and now runs on its own.",
   "pc-llm-host-feature-1": "Loads the model on the first message and gives the GPU back after ten minutes idle.",
   "pc-llm-host-feature-2": "Streamed Markdown replies, images for models that can see, and a context window meter.",
