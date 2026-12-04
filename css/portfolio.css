@@ -312,13 +312,7 @@ section {
 }
 
 .project-image.project-image-markitdown img,
-.project-image.project-image-playbridge img,
-.project-image.project-image-projects-start-page img,
-.project-image.project-image-shorts img,
-.project-image.project-image-llm img,
-.project-image.project-image-deepfield img,
-.project-image.project-image-hivemind img,
-.project-image.project-image-breachline img {
+.project-image.project-image-projects-start-page img {
     padding: 22px;
     object-fit: contain;
 }
