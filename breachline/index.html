@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#0f1113" />
-    <meta name="description" content="Breachline: type the perfect movie hack at your own pace. Each phase runs the moment it is written, and plays out on the operator panels beside it." />
+    <meta name="description" content="Breachline: type the perfect movie hack at your own pace, press Enter to run each phase, and watch it play out on the operator panels beside it." />
     <title>Breachline · jleiros.com</title>
     <link rel="icon" type="image/svg+xml" href="/media/images/icons/favicon.svg" />
     <link rel="stylesheet" href="breachline.css" />
@@ -19,10 +19,10 @@
                 <span class="spacer"></span>
                 <label class="cpk">Chars/key
                     <select id="cpk">
-                        <option>3</option>
-                        <option selected>5</option>
                         <option>8</option>
-                        <option>13</option>
+                        <option selected>14</option>
+                        <option>24</option>
+                        <option>40</option>
                     </select>
                 </label>
                 <button type="button" class="btn" id="btn-kbd">Keyboard</button>
@@ -30,7 +30,7 @@
             <div class="code-scroll" id="code-scroll"><div class="code" id="code"></div></div>
             <div class="hint" id="hint">
                 <b>Start typing. Anything.</b>
-                <span>Any key writes the code for you. Each phase runs the moment it is written. Enter fast-forwards the one you are on.</span>
+                <span>Every key completes the next chunk of code. When a phase is written, press Enter to run it, and keep typing the next one while it plays.</span>
                 <small class="touch-only">Tap here to type, or open the keyboard.</small>
             </div>
             <textarea id="sink" class="sink" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Type here"></textarea>
@@ -58,6 +58,8 @@
                 <div class="panel p-phases">
                     <div class="ptitle"><span>phases</span></div>
                     <ol class="checklist" id="checklist"></ol>
+                    <span class="spacer"></span>
+                    <pre class="phase-meta" id="phase-meta"></pre>
                 </div>
                 <div class="panel p-log">
                     <div class="ptitle"><span>tail -f ghost.log</span><span class="spacer"></span><span id="log-count"></span></div>

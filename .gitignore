@@ -152,3 +152,8 @@ CVS/
 /build
 /_solution
 /.vs
+
+# Local Claude Code config #
+############################
+.claude/
+skills-lock.json

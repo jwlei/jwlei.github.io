@@ -37,7 +37,7 @@
   "garden-intro": "Små eksperimenter",
   "garden-close": "Lukk",
   "garden-breachline-platform": "Nettapp · JavaScript",
-  "garden-breachline-desc": "Skriv det perfekte filmhacket i ditt eget tempo. Hver tast skriver koden for deg i venstre halvdel, og hver fase kjører i det den er skrevet, mens du skriver den neste. Høyre halvdel er nøkterne operatørpaneler: vertsliste, portskanning, brannmurregler som patches, passordknekking, kameraer på repeat, filer som dekrypteres og sendes ut, og til slutt et root-skall.",
+  "garden-breachline-desc": "Skriv det perfekte filmhacket i ditt eget tempo. Hver tast fullfører neste bit av koden i venstre halvdel, og Enter kjører fasen når den er skrevet, mens du skriver den neste. Høyre halvdel er nøkterne operatørpaneler gjennom 14 faser: relékjede, vertsliste, portskanning, brannmurregler, passordknekking, kameraer på repeat, dører, alarmer, dekryptering, et sporingsforsøk som må ristes av, filer som sendes ut, satellittlink, sletting av spor og til slutt et root-skall.",
   "project-dwls-title": "Hjortevilt-varsling med dyplæring",
   "card-more": "Mer",
   "link-github": "Kildekode på GitHub",
