@@ -247,10 +247,25 @@
             </section>
             <section class="project-group c-desktop" id="group-desktop" aria-labelledby="group-desktop-heading" tabindex="-1">
                 <div class="group-head">
-                    <h3 id="group-desktop-heading"><span i18n-key="group-desktop">Skrivebordsapper</span> <span class="group-count">1</span></h3>
+                    <h3 id="group-desktop-heading"><span i18n-key="group-desktop">Skrivebordsapper</span> <span class="group-count">2</span></h3>
                     <p i18n-key="group-desktop-intro">Programmer som kjører på din egen Windows-PC.</p>
                 </div>
                 <ul class="project-cards">
+                <li class="project-card c-desktop" id="project-projects-start-page">
+                    <article class="card-inner" aria-labelledby="pc-projects-start-page-title">
+                        <div class="project-image project-image-projects-start-page">
+                            <img src="/media/projects/projects-start-page-logo.svg" alt="" width="320" height="220" loading="lazy" />
+                        </div>
+                        <div class="card-body">
+                            <p class="card-top"><span class="card-cat" i18n-key="group-desktop">Skrivebordsapper</span><span class="card-year">2026</span></p>
+                            <h4 id="pc-projects-start-page-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-projects-start-page" aria-haspopup="dialog">Projects Start Page</button></h4>
+                            <p class="card-short" i18n-key="pc-projects-start-page-short">En startside for VS Code: prosjektmappen din som et tre ved siden av nylige prosjekter, så alle prosjekter er ett klikk unna.</p>
+                            <div class="lang-bar" aria-hidden="true"><span style="--w: 58.6%; --lc: #4a9ae8"></span><span style="--w: 27.9%; --lc: #f1e05a"></span><span style="--w: 13.5%; --lc: #a77bdb"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #4a9ae8">TypeScript <data value="0.5859" data-percent>59%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.2790" data-percent>28%</data></li><li style="--lc: #a77bdb">CSS <data value="0.1351" data-percent>14%</data></li></ul>
+                            <p class="card-foot"><span class="status status-beta" i18n-key="status-beta">Beta</span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
+                        </div>
+                    </article>
+                </li>
                 <li class="project-card c-desktop" id="project-playbridge">
                     <article class="card-inner" aria-labelledby="pc-playbridge-title">
                         <div class="project-image project-image-playbridge">
@@ -549,6 +564,34 @@
             </div>
             <div class="dialog-foot">
                 <button type="button" class="dialog-done" command="close" commandfor="dlg-immersivehud" i18n-key="garden-close">Lukk</button>
+            </div>
+        </dialog>
+        <dialog class="project-dialog c-desktop" id="dlg-projects-start-page" aria-labelledby="dlg-projects-start-page-title" data-card="project-projects-start-page">
+            <div class="dialog-body">
+                <button type="button" class="dialog-close" command="close" commandfor="dlg-projects-start-page" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
+                <div class="dialog-side">
+                    <div data-morph-target class="project-image project-image-projects-start-page">
+                            <img src="/media/projects/projects-start-page-logo.svg" alt="" width="320" height="220" loading="lazy" />
+                        </div>
+
+                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-beta">Beta</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-projects-start-page-platform">VS Code på Windows, macOS og Linux</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>MIT</dd></div></dl>
+                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 58.6%; --lc: #4a9ae8"></span><span style="--w: 27.9%; --lc: #f1e05a"></span><span style="--w: 13.5%; --lc: #a77bdb"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #4a9ae8">TypeScript <data value="0.5859" data-percent>59%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.2790" data-percent>28%</data></li><li style="--lc: #a77bdb">CSS <data value="0.1351" data-percent>14%</data></li></ul>
+                </div>
+                <div class="dialog-main">
+                    <p class="dialog-kicker"><span i18n-key="group-desktop">Skrivebordsapper</span> · 2026</p>
+                    <h3 id="dlg-projects-start-page-title">Projects Start Page</h3>
+                    <p class="dialog-stack">TypeScript · VS Code Extension API · Webview · Node test runner</p>
+                    <p class="dialog-long" i18n-key="pc-projects-start-page-long">En VS Code-utvidelse som erstatter velkomstsiden. Venstre side speiler prosjektmappen din, så du kan åpne alt i den, ikke bare det du åpnet sist. Høyre side viser nylige prosjekter i et rutenett som fyller skjermen, med søk, festing, notater og fargemerker.</p>
+
+                    <h4 class="dialog-sub" i18n-key="meta-features">Høydepunkter</h4>
+                    <ul class="dialog-features"><li i18n-key="pc-projects-start-page-feature-1">Skiller grupper fra prosjekter ut fra innholdet: mapper med bare mapper foldes ut, mapper med kode åpnes med ett klikk.</li><li i18n-key="pc-projects-start-page-feature-2">Laget for tastaturet: 1–9 åpner et kort, piltastene flytter, og / søker i alle nylige prosjekter.</li><li i18n-key="pc-projects-start-page-feature-3">Eksterne prosjekter, WSL og arbeidsområder med flere mapper åpnes akkurat som før, og festinger og notater følger med via Settings Sync.</li></ul>
+                    <div class="project-links"><a href="https://github.com/jwlei/projects-start-page" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – Projects Start Page</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                </div>
+            </div>
+            <div class="dialog-foot">
+                <button type="button" class="dialog-done" command="close" commandfor="dlg-projects-start-page" i18n-key="garden-close">Lukk</button>
             </div>
         </dialog>
         <dialog class="project-dialog c-desktop" id="dlg-playbridge" aria-labelledby="dlg-playbridge-title" data-card="project-playbridge">
