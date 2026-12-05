@@ -4,10 +4,10 @@
  */
 #projects {
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
-    --glass: rgba(22, 27, 34, 0.78);
-    --glass-strong: rgba(35, 42, 52, 0.97); /* #232a34: muted text still 4.7:1 */
-    --line: rgba(240, 246, 252, 0.1);
-    --control: #6e7681;
+    --glass: rgba(26, 30, 36, 0.78);
+    --glass-strong: rgba(32, 36, 43, 0.97); /* #20242b: muted text 5.9:1 */
+    --line: rgba(236, 232, 225, 0.1);
+    --control: #78726b;   /* 3.3:1 against the dialog, enough for a control edge */
     /* styles.css still styles #projects as a grey inline-flex panel; this undoes it */
     display: block;
     width: 100%;
@@ -20,11 +20,12 @@
     text-align: left;
 }
 
-.c-web { --c: #79c0ff; }
-.c-ai { --c: #d2a8ff; }
-.c-mod { --c: #ffa657; }
-.c-garden { --c: #7ee787; }
-.c-desktop { --c: #f0a3d6; }
+.c-web { --c: #8fc7e8; }
+.c-ai { --c: #6fd8d2; }
+.c-mod { --c: #e8925a; }
+.c-garden { --c: #7ad69a; }
+.c-desktop { --c: #ffcf9e; }
+.c-other { --c: var(--accent); }
 
 /* ---------- category blocks: each starts on its own row ---------- */
 
@@ -191,6 +192,96 @@
     }
 }
 
+/* ---------- featured: a bento of four, big and small swapping sides each row; the text sits on the picture ---------- */
+
+.featured-cards .card-body {
+    gap: 12px;
+    padding: 18px 22px 20px;
+}
+
+.featured-cards .project-card h4 {
+    font-size: clamp(1.25rem, 2vw, 1.7rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+.featured-cards .card-short {
+    max-width: 52ch;
+    font-size: 0.92rem;
+}
+
+@media (min-width: 760px) {
+    .project-cards.featured-cards {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    /* 7 + 5, then 5 + 7: the big card alternates sides. */
+    .featured-cards > li:nth-child(4n + 1),
+    .featured-cards > li:nth-child(4n) {
+        grid-column: span 7;
+    }
+
+    .featured-cards > li:nth-child(4n + 2),
+    .featured-cards > li:nth-child(4n + 3) {
+        grid-column: span 5;
+    }
+
+    .featured-cards .card-inner {
+        min-height: 400px;
+        justify-content: flex-end;
+    }
+
+    /* The picture fills the card behind the text. z-index -1 keeps it under the card's in-flow content without
+       positioning the body, so the title button's click area (its ::after) still covers the whole card. */
+    .featured-cards .project-card .project-image {   /* outranks .project-card .project-image (16 / 9) further down */
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+
+    .featured-cards .project-card .project-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(17, 20, 24, 0) 25%, rgba(17, 20, 24, 0.72) 55%, rgba(17, 20, 24, 0.94) 100%);
+    }
+
+    .featured-cards .card-body {
+        flex: 0 0 auto;
+        padding: clamp(20px, 2.6vw, 32px);
+    }
+}
+
+/* ---------- other projects: smaller cards, picture on top, four across ---------- */
+
+@media (min-width: 1000px) {
+    .project-cards.small-cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.small-cards .card-body {
+    gap: 8px;
+    padding: 14px 16px 16px;
+}
+
+.small-cards .project-card h4 {
+    font-size: 1rem;
+}
+
+.small-cards .card-short {
+    font-size: 0.82rem;
+}
+
+/* The thesis demo loops like a GIF on its card; clicks go through it to the card. */
+.project-card .project-video.project-video-loop {   /* beats .project-card .project-video below */
+    z-index: auto;
+    pointer-events: none;
+    object-fit: cover;
+}
+
 /* ---------- card ---------- */
 
 .project-card {
@@ -255,7 +346,7 @@
 }
 
 .project-image.project-image-video {
-    background: #010409;
+    background: #0b0d10;
 }
 
 /* The demo video keeps its own controls above the card's click area. */
@@ -330,7 +421,7 @@
 
 .card-short {
     margin: 0;
-    color: #c9d1d9;
+    color: var(--text-soft);
     font-size: 0.85rem;
     line-height: 1.6;
 }
@@ -381,10 +472,10 @@
 }
 
 .status-live::before { background: var(--green); }
-.status-selfhosted::before { background: #d2a8ff; }
-.status-mod::before { background: #ffa657; }
-.status-thesis::before { background: #79c0ff; }
-.status-beta::before { background: #f0a3d6; }
+.status-selfhosted::before { background: #6fd8d2; }
+.status-mod::before { background: #e8925a; }
+.status-thesis::before { background: #8fc7e8; }
+.status-beta::before { background: #ffcf9e; }
 
 /* ---------- languages in the code ---------- */
 
@@ -409,7 +500,7 @@
     gap: 2px 14px;
     padding: 0;
     margin: 0;
-    color: #c9d1d9;
+    color: var(--text-soft);
     font-size: 0.72rem;
     list-style: none;
 }
@@ -436,7 +527,7 @@
 /* ---------- dialog ---------- */
 
 .project-dialog {
-    width: min(1000px, calc(100vw - 32px));
+    width: min(1080px, calc(100vw - 32px));
     max-width: calc(100vw - 32px);
     max-height: calc(100dvh - 32px);
     padding: 0;
@@ -520,16 +611,62 @@
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
+}
+
+/* The picture as a header, the title over its darkened lower edge. */
+.dialog-hero {
+    position: relative;
+}
+
+.dialog-hero .project-image {
+    height: clamp(220px, 38vh, 380px);
+    aspect-ratio: auto;
+}
+
+.dialog-hero .project-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(17, 20, 24, 0) 35%, rgba(32, 36, 43, 0.97) 100%);
+    pointer-events: none;
+}
+
+.dialog-title {
+    position: absolute;
+    right: clamp(20px, 4vw, 44px);
+    bottom: 22px;
+    left: clamp(20px, 4vw, 44px);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* A video keeps its controls free: no shade over it, and the title goes below. */
+.dialog-hero:has(video) .project-image::after {
+    display: none;
+}
+
+.dialog-hero:has(video) .dialog-title {
+    position: static;
+    padding: 22px clamp(20px, 4vw, 44px) 0;
+}
+
+.dialog-hero + .dialog-caption {
+    padding: 10px clamp(20px, 4vw, 44px) 0;
+}
+
+/* Text on the left, facts on the right; one column on phones. minmax(0, …): a long word can't widen a column. */
+.dialog-cols {
     display: grid;
-    /* minmax(0, …): a long word or a video's own size can't push the column wider than the dialog. */
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
-    padding: clamp(20px, 3vw, 32px);
+    padding: 24px clamp(20px, 4vw, 44px) clamp(24px, 4vw, 40px);
 }
 
 @media (min-width: 760px) {
-    .dialog-body {
-        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    .dialog-cols {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+        gap: 40px;
         align-items: start;
     }
 }
@@ -624,12 +761,15 @@
 .dialog-side {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(236, 232, 225, 0.03);
 }
 
-.dialog-side .project-image {
-    aspect-ratio: 16 / 10;
-    border-radius: 12px;
+.dialog-side .dialog-sub {
+    margin-top: 10px;
 }
 
 .dialog-caption {
@@ -649,7 +789,7 @@
     padding: 8px 12px;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: rgba(240, 246, 252, 0.03);
+    background: rgba(236, 232, 225, 0.03);
 }
 
 .meta-grid dt {
@@ -682,10 +822,9 @@
 .dialog-main {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
     min-width: 0;
     overflow-wrap: break-word;
-    padding-right: 36px;
 }
 
 .dialog-kicker {
@@ -697,10 +836,10 @@
     text-transform: uppercase;
 }
 
-.dialog-main h3 {
+.dialog-title h3 {
     margin: 0;
     color: var(--text);
-    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    font-size: clamp(1.8rem, 4.4vw, 3rem);
     font-weight: 900;
     letter-spacing: -0.03em;
     line-height: 1.15;
@@ -708,15 +847,16 @@
 
 .dialog-stack {
     margin: 0;
-    color: var(--accent);
-    font-size: 0.8rem;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    line-height: 1.6;
 }
 
 .dialog-long,
 .dialog-credit {
     margin: 0;
-    color: #c9d1d9;
-    font-size: 0.92rem;
+    color: var(--text-soft);
+    font-size: 1rem;
     line-height: 1.75;
 }
 
@@ -736,7 +876,7 @@
 .dialog-features li {
     position: relative;
     padding-left: 20px;
-    color: #c9d1d9;
+    color: var(--text-soft);
     font-size: 0.85rem;
     line-height: 1.6;
 }
@@ -783,7 +923,7 @@
 .project-dialog .project-links a.project-play-link {
     border-color: var(--accent-strong);
     background: var(--accent-strong);
-    color: #0d1117;
+    color: var(--on-accent);
 }
 
 .project-dialog .project-links a.project-play-link:hover {
@@ -830,6 +970,7 @@
     }
 
     /* The dialog's text slides in a little after the dialog itself. */
+    .project-dialog[open] .dialog-title > *,
     .project-dialog[open] .dialog-main > * {
         animation: project-rise 600ms var(--ease) both;
     }
@@ -873,15 +1014,5 @@
 
     .card-open:focus-visible::after {
         outline-color: Highlight;
-    }
-}
-
-@media (max-width: 760px) {
-    .dialog-main {
-        padding-right: 0;
-    }
-
-    .dialog-side {
-        padding-top: 36px;
     }
 }
