@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" content="#111418" />
     <meta name="description" content="Se prosjektene til Joachim Leiros: nettspill, spillmodifikasjoner og programvare for dyrelivsgjenkjenning. Les om erfaring, teknologier og CV." i18n-content="meta-description" />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
@@ -48,6 +48,46 @@
                 EN
             </button>
         </nav>
+        <div class="hero-wall">
+            <ul class="hero-wall-grid" aria-label="Noen av prosjektene mine" i18n-aria-label="hero-wall-label">
+                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-tycoon" aria-haspopup="dialog">
+                    <img src="/media/projects/tycoon.webp" alt="" width="1280" height="723" decoding="async" />
+                    <span class="hero-wall-tip"><strong i18n-key="project-norwegian-tycoon">Boms og president</strong><span i18n-key="pc-tycoon-short">Norsk kortspill for 2–4 spillere, rett i nettleseren. Spill med venner eller mot roboter.</span></span>
+                </button></li>
+                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-gen-center" aria-haspopup="dialog">
+                    <img src="/media/projects/gen-center.webp" alt="" width="1280" height="725" decoding="async" />
+                    <span class="hero-wall-tip"><strong>gen-center</strong><span i18n-key="pc-gen-center-short">Selvhostet studio for KI-generering av bilder og video, styrt fra mobilen.</span></span>
+                </button></li>
+                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-playbridge" aria-haspopup="dialog">
+                    <img src="/media/projects/playbridge.webp" alt="" width="1280" height="725" decoding="async" />
+                    <span class="hero-wall-tip"><strong>PlayBridge</strong><span i18n-key="pc-playbridge-short">Gjør PC-en til en spillkonsoll på TV-en. Spill, lyd og spillmenyen flyttes til TV-en når den viser PC-en, og tilbake når den ikke gjør det.</span></span>
+                </button></li>
+                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-deepfield" aria-haspopup="dialog">
+                    <img src="/media/projects/deepfield.webp" alt="" width="1280" height="725" decoding="async" />
+                    <span class="hero-wall-tip"><strong>Deep Field</strong><span i18n-key="pc-deepfield-short">Utforsk det observerbare universet i nettleseren, bygget på ekte stjernekataloger.</span></span>
+                </button></li>
+                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-radial" aria-haspopup="dialog">
+                    <img src="/media/projects/radial-queue.webp" alt="" width="1280" height="723" decoding="async" />
+                    <span class="hero-wall-tip"><strong>Radial Queue</strong><span i18n-key="pc-radial-short">Setter handlinger i kø i Monster Hunter Wilds, så knappetrykk ikke går tapt.</span></span>
+                </button></li>
+                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-llm-host" aria-haspopup="dialog">
+                    <img src="/media/projects/local-llm-host.webp" alt="" width="1280" height="725" decoding="async" />
+                    <span class="hero-wall-tip"><strong>local-llm-host</strong><span i18n-key="pc-llm-host-short">Selvhostet chat med lokale språkmodeller, fra PC eller mobil.</span></span>
+                </button></li>
+                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-projects-start-page" aria-haspopup="dialog">
+                    <img src="/media/projects/projects-start-page.webp" alt="" width="1600" height="730" decoding="async" />
+                    <span class="hero-wall-tip"><strong>Projects Start Page</strong><span i18n-key="pc-projects-start-page-short">En startside for VS Code: prosjektmappen din som et tre ved siden av nylige prosjekter, så alle prosjekter er ett klikk unna.</span></span>
+                </button></li>
+                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-ezbuild" aria-haspopup="dialog">
+                    <img src="/media/projects/ezbuild.webp" alt="" width="1280" height="723" decoding="async" />
+                    <span class="hero-wall-tip"><strong>EZBuild</strong><span i18n-key="pc-ezbuild-short">Enklere bygging i Valheim: pipette, automatisk verktøyvalg og hurtigtaster.</span></span>
+                </button></li>
+                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-immersivehud" aria-haspopup="dialog">
+                    <img src="/media/projects/immersivehud.webp" alt="" width="1280" height="723" decoding="async" />
+                    <span class="hero-wall-tip"><strong>ImmersiveHud</strong><span i18n-key="pc-immersivehud-short">Skjuler HUD-elementer i Valheim automatisk, ut fra betingelser du velger selv.</span></span>
+                </button></li>
+            </ul>
+        </div>
         <div id="lead">
             <div id="lead-content">
                 <h1 id="hero-heading" tabindex="-1" i18n-key="name">Joachim Leiros</h1>
@@ -96,16 +136,12 @@
             <div class="projects-head">
                 <h2 id="projects-heading" i18n-key="projects" class="heading">Prosjekter</h2>
             </div>
-            <section class="project-group c-web" id="group-web" aria-labelledby="group-web-heading" tabindex="-1">
-                <div class="group-head">
-                    <h3 id="group-web-heading"><span i18n-key="group-web">Nettapper</span> <span class="group-count">2</span></h3>
-                    <p i18n-key="group-web-intro">Ting du kan åpne og bruke med en gang.</p>
-                </div>
-                <ul class="project-cards">
+            <div class="project-featured">
+                <ul class="project-cards featured-cards">
                 <li class="project-card c-web" id="project-norwegian-tycoon">
                     <article class="card-inner" aria-labelledby="pc-tycoon-title">
-                        <div class="project-image project-image-tycoon">
-                            <div class="tycoon-neon" data-neon-logo="card" aria-hidden="true"></div>
+                        <div class="project-image">
+                            <img src="/media/projects/tycoon.webp" alt="" width="1280" height="723" loading="lazy" />
                         </div>
                         <div class="card-body">
                             <p class="card-top"><span class="card-cat" i18n-key="group-web">Nettapper</span><span class="card-year">2026</span></p>
@@ -114,6 +150,70 @@
                             <div class="lang-bar" aria-hidden="true"><span style="--w: 77.4%; --lc: #f1e05a"></span><span style="--w: 13.7%; --lc: #e96d4c"></span><span style="--w: 8.8%; --lc: #a77bdb"></span></div>
                             <ul class="lang-legend"><li style="--lc: #f1e05a">JavaScript <data value="0.7742" data-percent>77%</data></li><li style="--lc: #e96d4c">HTML <data value="0.1374" data-percent>14%</data></li><li style="--lc: #a77bdb">CSS <data value="0.0885" data-percent>9%</data></li></ul>
                             <p class="card-foot"><span class="status status-live" i18n-key="status-live">Live</span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
+                        </div>
+                    </article>
+                </li>
+                <li class="project-card c-ai" id="project-gen-center">
+                    <article class="card-inner" aria-labelledby="pc-gen-center-title">
+                        <div class="project-image project-image-shorts">
+                            <img src="/media/projects/gen-center.webp" alt="" width="1280" height="725" loading="lazy" />
+                        </div>
+                        <div class="card-body">
+                            <p class="card-top"><span class="card-cat" i18n-key="group-ai">KI og maskinlæring</span><span class="card-year">2026</span></p>
+                            <h4 id="pc-gen-center-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-gen-center" aria-haspopup="dialog">gen-center</button></h4>
+                            <p class="card-short" i18n-key="pc-gen-center-short">Selvhostet studio for KI-generering av bilder og video, styrt fra mobilen.</p>
+                            <div class="lang-bar" aria-hidden="true"><span style="--w: 63.0%; --lc: #5b9bd5"></span><span style="--w: 28.3%; --lc: #f1e05a"></span><span style="--w: 5.4%; --lc: #a77bdb"></span><span style="--w: 3.2%; --lc: #e96d4c"></span><span style="--w: 0.1%; --lc: #6e7681"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #5b9bd5">Python <data value="0.6301" data-percent>63%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.2832" data-percent>28%</data></li><li style="--lc: #a77bdb">CSS <data value="0.0538" data-percent>5%</data></li></ul>
+                            <p class="card-foot"><span class="status status-selfhosted" i18n-key="status-selfhosted">Selvhostet</span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
+                        </div>
+                    </article>
+                </li>
+                <li class="project-card c-desktop" id="project-playbridge">
+                    <article class="card-inner" aria-labelledby="pc-playbridge-title">
+                        <div class="project-image project-image-playbridge">
+                            <img src="/media/projects/playbridge.webp" alt="" width="1280" height="725" loading="lazy" />
+                        </div>
+                        <div class="card-body">
+                            <p class="card-top"><span class="card-cat" i18n-key="group-desktop">Skrivebordsapper</span><span class="card-year">2026</span></p>
+                            <h4 id="pc-playbridge-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-playbridge" aria-haspopup="dialog">PlayBridge</button></h4>
+                            <p class="card-short" i18n-key="pc-playbridge-short">Gjør PC-en til en spillkonsoll på TV-en. Spill, lyd og spillmenyen flyttes til TV-en når den viser PC-en, og tilbake når den ikke gjør det.</p>
+                            <div class="lang-bar" aria-hidden="true"><span style="--w: 96.3%; --lc: #3fb950"></span><span style="--w: 2.3%; --lc: #e96d4c"></span><span style="--w: 1.4%; --lc: #6e7681"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="0.9631" data-percent>96%</data></li>
+                <li class="project-card c-web" id="project-deepfield">
+                    <article class="card-inner" aria-labelledby="pc-deepfield-title">
+                        <div class="project-image project-image-deepfield">
+                            <img src="/media/projects/deepfield.webp" alt="" width="1280" height="725" loading="lazy" />
+                        </div>
+                        <div class="card-body">
+                            <p class="card-top"><span class="card-cat" i18n-key="group-web">Nettapper</span><span class="card-year">2026</span></p>
+                            <h4 id="pc-deepfield-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-deepfield" aria-haspopup="dialog">Deep Field</button></h4>
+                            <p class="card-short" i18n-key="pc-deepfield-short">Utforsk det observerbare universet i nettleseren, bygget på ekte stjernekataloger.</p>
+                            <div class="lang-bar" aria-hidden="true"><span style="--w: 74.9%; --lc: #4a9ae8"></span><span style="--w: 12.6%; --lc: #7fb2c9"></span><span style="--w: 4.1%; --lc: #f1e05a"></span><span style="--w: 3.8%; --lc: #5b9bd5"></span><span style="--w: 4.6%; --lc: #6e7681"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #4a9ae8">TypeScript <data value="0.7487" data-percent>75%</data></li><li style="--lc: #e96d4c">HTML <data value="0.0234" data-percent>2%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0135" data-percent>1%</data></li></ul>
+                            <p class="card-foot"><span class="status status-beta" i18n-key="status-beta">Beta</span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
+                        </div>
+                    </article>
+                </li>
+                </ul>
+            </div>
+            <section class="project-group c-other" id="group-other" aria-labelledby="group-other-heading" tabindex="-1">
+                <div class="group-head">
+                    <h3 id="group-other-heading"><span i18n-key="group-other">Andre prosjekter</span> <span class="group-count">7</span></h3>
+                    <p i18n-key="group-other-intro">Verktøy, selvhostet KI og spillmods med over 13 000 nedlastinger.</p>
+                </div>
+                <ul class="project-cards small-cards">
+                <li class="project-card c-mod" id="project-radial-queue">
+                    <article class="card-inner" aria-labelledby="pc-radial-title">
+                        <div class="project-image">
+                            <img src="/media/projects/radial-queue.webp" alt="" width="1280" height="723" loading="lazy" />
+                        </div>
+                        <div class="card-body">
+                            <p class="card-top"><span class="card-cat" i18n-key="group-mod">Spillmods</span><span class="card-year">2025</span></p>
+                            <h4 id="pc-radial-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-radial" aria-haspopup="dialog">Radial Queue</button></h4>
+                            <p class="card-short" i18n-key="pc-radial-short">Setter handlinger i kø i Monster Hunter Wilds, så knappetrykk ikke går tapt.</p>
+                            <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #8a8aff"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #8a8aff">Lua <data value="1.0000" data-percent>100%</data></li></ul>
+                            <p class="card-foot"><span class="status status-mod" i18n-key="status-mod">På Nexus Mods</span><span class="card-stat"><strong i18n-key="pc-radial-downloads">11,2k</strong> <span i18n-key="meta-downloads-short">nedlastinger</span></span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
                         </div>
                     </article>
                 </li>
@@ -132,29 +232,6 @@
                         </div>
                     </article>
                 </li>
-                </ul>
-            </section>
-            <section class="project-group c-ai" id="group-ai" aria-labelledby="group-ai-heading" tabindex="-1">
-                <div class="group-head">
-                    <h3 id="group-ai-heading"><span i18n-key="group-ai">KI og maskinlæring</span> <span class="group-count">3</span></h3>
-                    <p i18n-key="group-ai-intro">Selvhostet KI og dyplæring, på egen maskin.</p>
-                </div>
-                <ul class="project-cards">
-                <li class="project-card c-ai" id="project-gen-center">
-                    <article class="card-inner" aria-labelledby="pc-gen-center-title">
-                        <div class="project-image project-image-shorts">
-                            <img src="/media/projects/gen-center.webp" alt="" width="1280" height="725" loading="lazy" />
-                        </div>
-                        <div class="card-body">
-                            <p class="card-top"><span class="card-cat" i18n-key="group-ai">KI og maskinlæring</span><span class="card-year">2026</span></p>
-                            <h4 id="pc-gen-center-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-gen-center" aria-haspopup="dialog">gen-center</button></h4>
-                            <p class="card-short" i18n-key="pc-gen-center-short">Selvhostet studio for KI-generering av bilder og video, styrt fra mobilen.</p>
-                            <div class="lang-bar" aria-hidden="true"><span style="--w: 63.0%; --lc: #5b9bd5"></span><span style="--w: 28.3%; --lc: #f1e05a"></span><span style="--w: 5.4%; --lc: #a77bdb"></span><span style="--w: 3.2%; --lc: #e96d4c"></span><span style="--w: 0.1%; --lc: #6e7681"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #5b9bd5">Python <data value="0.6301" data-percent>63%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.2832" data-percent>28%</data></li><li style="--lc: #a77bdb">CSS <data value="0.0538" data-percent>5%</data></li></ul>
-                            <p class="card-foot"><span class="status status-selfhosted" i18n-key="status-selfhosted">Selvhostet</span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
-                        </div>
-                    </article>
-                </li>
                 <li class="project-card c-ai" id="project-local-llm-host">
                     <article class="card-inner" aria-labelledby="pc-llm-host-title">
                         <div class="project-image project-image-llm">
@@ -170,87 +247,6 @@
                         </div>
                     </article>
                 </li>
-                <li class="project-card c-ai" id="project-wildlife-detection">
-                    <article class="card-inner" aria-labelledby="pc-wildlife-title">
-                        <div class="project-image project-image-video">
-                            <video class="project-video" controls playsinline preload="metadata"
-                                   aria-label="Demonstrasjonsvideo for dyrelivsgjenkjenning"
-                                   i18n-aria-label="project-dwls-video-label">
-                                <source src="/media/projects/video/dwls-demo.webm" type="video/webm" />
-                                <span i18n-key="project-video-unavailable">Nettleseren din støtter ikke WebM-video.</span>
-                            </video>
-                        </div>
-                        <div class="card-body">
-                            <p class="card-top"><span class="card-cat" i18n-key="group-ai">KI og maskinlæring</span><span class="card-year">2022</span></p>
-                            <h4 id="pc-wildlife-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-wildlife" aria-haspopup="dialog"><span i18n-key="project-dwls-title">Hjortevilt-varsling med dyplæring</span></button></h4>
-                            <p class="card-short" i18n-key="pc-wildlife-short">Bacheloroppgave: oppdager hjortevilt nær veien i sanntid og varsler om det.</p>
-                            <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #5b9bd5"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #5b9bd5">Python <data value="1.0000" data-percent>100%</data></li></ul>
-                            <p class="card-foot"><span class="status status-thesis" i18n-key="status-thesis">Bacheloroppgave</span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
-                        </div>
-                    </article>
-                </li>
-                </ul>
-            </section>
-            <section class="project-group c-mod" id="group-mod" aria-labelledby="group-mod-heading" tabindex="-1">
-                <div class="group-head">
-                    <h3 id="group-mod-heading"><span i18n-key="group-mod">Spillmods</span> <span class="group-count">3</span></h3>
-                    <p i18n-key="group-mod-intro">Til sammen over 13 000 nedlastinger på Nexus Mods.</p>
-                </div>
-                <ul class="project-cards">
-                <li class="project-card c-mod" id="project-radial-queue">
-                    <article class="card-inner" aria-labelledby="pc-radial-title">
-                        <div class="project-image project-image-wilds">
-                            <img src="/media/projects/monster-hunter-wilds-logo.png" alt="" width="640" height="360" loading="lazy" />
-                        </div>
-                        <div class="card-body">
-                            <p class="card-top"><span class="card-cat" i18n-key="group-mod">Spillmods</span><span class="card-year">2025</span></p>
-                            <h4 id="pc-radial-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-radial" aria-haspopup="dialog">Radial Queue</button></h4>
-                            <p class="card-short" i18n-key="pc-radial-short">Setter handlinger i kø i Monster Hunter Wilds, så knappetrykk ikke går tapt.</p>
-                            <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #8a8aff"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #8a8aff">Lua <data value="1.0000" data-percent>100%</data></li></ul>
-                            <p class="card-foot"><span class="status status-mod" i18n-key="status-mod">På Nexus Mods</span><span class="card-stat"><strong i18n-key="pc-radial-downloads">11,2k</strong> <span i18n-key="meta-downloads-short">nedlastinger</span></span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
-                        </div>
-                    </article>
-                </li>
-                <li class="project-card c-mod" id="project-ezbuild">
-                    <article class="card-inner" aria-labelledby="pc-ezbuild-title">
-                        <div class="project-image project-image-valheim">
-                            <img src="/media/projects/valheim-wordmark.svg" alt="" width="2086" height="751" loading="lazy" />
-                        </div>
-                        <div class="card-body">
-                            <p class="card-top"><span class="card-cat" i18n-key="group-mod">Spillmods</span><span class="card-year">2022</span></p>
-                            <h4 id="pc-ezbuild-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-ezbuild" aria-haspopup="dialog">EZBuild</button></h4>
-                            <p class="card-short" i18n-key="pc-ezbuild-short">Enklere bygging i Valheim: pipette, automatisk verktøyvalg og hurtigtaster.</p>
-                            <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #3fb950"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="1.0000" data-percent>100%</data></li></ul>
-                            <p class="card-foot"><span class="status status-mod" i18n-key="status-mod">På Nexus Mods</span><span class="card-stat"><strong i18n-key="pc-ezbuild-downloads">1,7k</strong> <span i18n-key="meta-downloads-short">nedlastinger</span></span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
-                        </div>
-                    </article>
-                </li>
-                <li class="project-card c-mod" id="project-immersivehud">
-                    <article class="card-inner" aria-labelledby="pc-immersivehud-title">
-                        <div class="project-image project-image-valheim">
-                            <img src="/media/projects/valheim-wordmark.svg" alt="" width="2086" height="751" loading="lazy" />
-                        </div>
-                        <div class="card-body">
-                            <p class="card-top"><span class="card-cat" i18n-key="group-mod">Spillmods</span><span class="card-year">2024</span></p>
-                            <h4 id="pc-immersivehud-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-immersivehud" aria-haspopup="dialog">ImmersiveHud</button></h4>
-                            <p class="card-short" i18n-key="pc-immersivehud-short">Skjuler HUD-elementer i Valheim automatisk, ut fra betingelser du velger selv.</p>
-                            <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #3fb950"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="1.0000" data-percent>100%</data></li></ul>
-                            <p class="card-foot"><span class="status status-mod" i18n-key="status-mod">På Nexus Mods</span><span class="card-stat"><strong i18n-key="pc-immersivehud-downloads">598</strong> <span i18n-key="meta-downloads-short">nedlastinger</span></span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
-                        </div>
-                    </article>
-                </li>
-                </ul>
-            </section>
-            <section class="project-group c-desktop" id="group-desktop" aria-labelledby="group-desktop-heading" tabindex="-1">
-                <div class="group-head">
-                    <h3 id="group-desktop-heading"><span i18n-key="group-desktop">Skrivebordsapper</span> <span class="group-count">2</span></h3>
-                    <p i18n-key="group-desktop-intro">Programmer som kjører på din egen Windows-PC.</p>
-                </div>
-                <ul class="project-cards">
                 <li class="project-card c-desktop" id="project-projects-start-page">
                     <article class="card-inner" aria-labelledby="pc-projects-start-page-title">
                         <div class="project-image project-image-projects-start-page">
@@ -266,18 +262,50 @@
                         </div>
                     </article>
                 </li>
-                <li class="project-card c-desktop" id="project-playbridge">
-                    <article class="card-inner" aria-labelledby="pc-playbridge-title">
-                        <div class="project-image project-image-playbridge">
-                            <img src="/media/projects/playbridge.webp" alt="" width="1280" height="725" loading="lazy" />
+                <li class="project-card c-mod" id="project-ezbuild">
+                    <article class="card-inner" aria-labelledby="pc-ezbuild-title">
+                        <div class="project-image">
+                            <img src="/media/projects/ezbuild.webp" alt="" width="1280" height="723" loading="lazy" />
                         </div>
                         <div class="card-body">
-                            <p class="card-top"><span class="card-cat" i18n-key="group-desktop">Skrivebordsapper</span><span class="card-year">2026</span></p>
-                            <h4 id="pc-playbridge-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-playbridge" aria-haspopup="dialog">PlayBridge</button></h4>
-                            <p class="card-short" i18n-key="pc-playbridge-short">Gjør PC-en til en spillkonsoll på TV-en. Spill, lyd og spillmenyen flyttes til TV-en når den viser PC-en, og tilbake når den ikke gjør det.</p>
-                            <div class="lang-bar" aria-hidden="true"><span style="--w: 96.3%; --lc: #3fb950"></span><span style="--w: 2.3%; --lc: #e96d4c"></span><span style="--w: 1.4%; --lc: #6e7681"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="0.9631" data-percent>96%</data></li><li style="--lc: #e96d4c">HTML <data value="0.0234" data-percent>2%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0135" data-percent>1%</data></li></ul>
-                            <p class="card-foot"><span class="status status-beta" i18n-key="status-beta">Beta</span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
+                            <p class="card-top"><span class="card-cat" i18n-key="group-mod">Spillmods</span><span class="card-year">2022</span></p>
+                            <h4 id="pc-ezbuild-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-ezbuild" aria-haspopup="dialog">EZBuild</button></h4>
+                            <p class="card-short" i18n-key="pc-ezbuild-short">Enklere bygging i Valheim: pipette, automatisk verktøyvalg og hurtigtaster.</p>
+                            <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #3fb950"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="1.0000" data-percent>100%</data></li></ul>
+                            <p class="card-foot"><span class="status status-mod" i18n-key="status-mod">På Nexus Mods</span><span class="card-stat"><strong i18n-key="pc-ezbuild-downloads">1,7k</strong> <span i18n-key="meta-downloads-short">nedlastinger</span></span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
+                        </div>
+                    </article>
+                </li>
+                <li class="project-card c-mod" id="project-immersivehud">
+                    <article class="card-inner" aria-labelledby="pc-immersivehud-title">
+                        <div class="project-image">
+                            <img src="/media/projects/immersivehud.webp" alt="" width="1280" height="723" loading="lazy" />
+                        </div>
+                        <div class="card-body">
+                            <p class="card-top"><span class="card-cat" i18n-key="group-mod">Spillmods</span><span class="card-year">2024</span></p>
+                            <h4 id="pc-immersivehud-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-immersivehud" aria-haspopup="dialog">ImmersiveHud</button></h4>
+                            <p class="card-short" i18n-key="pc-immersivehud-short">Skjuler HUD-elementer i Valheim automatisk, ut fra betingelser du velger selv.</p>
+                            <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #3fb950"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="1.0000" data-percent>100%</data></li></ul>
+                            <p class="card-foot"><span class="status status-mod" i18n-key="status-mod">På Nexus Mods</span><span class="card-stat"><strong i18n-key="pc-immersivehud-downloads">598</strong> <span i18n-key="meta-downloads-short">nedlastinger</span></span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
+                        </div>
+                    </article>
+                </li>
+                <li class="project-card c-ai" id="project-wildlife-detection">
+                    <article class="card-inner" aria-labelledby="pc-wildlife-title">
+                        <div class="project-image project-image-video">
+                            <video class="project-video project-video-loop" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                                <source src="/media/projects/video/dwls-demo.webm" type="video/webm" />
+                            </video>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-top"><span class="card-cat" i18n-key="group-ai">KI og maskinlæring</span><span class="card-year">2022</span></p>
+                            <h4 id="pc-wildlife-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-wildlife" aria-haspopup="dialog"><span i18n-key="project-dwls-title">Hjortevilt-varsling med dyplæring</span></button></h4>
+                            <p class="card-short" i18n-key="pc-wildlife-short">Bacheloroppgave: oppdager hjortevilt nær veien i sanntid og varsler om det.</p>
+                            <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #5b9bd5"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #5b9bd5">Python <data value="1.0000" data-percent>100%</data></li></ul>
+                            <p class="card-foot"><span class="status status-thesis" i18n-key="status-thesis">Bacheloroppgave</span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
                         </div>
                     </article>
                 </li>
@@ -285,21 +313,10 @@
             </section>
             <section class="project-group c-garden" id="garden-section" aria-labelledby="garden-section-heading" tabindex="-1">
                 <span id="funzone-section" class="anchor-alias" aria-hidden="true"></span><div class="group-head">
-                    <h3 id="garden-section-heading"><span i18n-key="garden">Digital hage</span> <span class="group-count">3</span></h3>
-                    <p i18n-key="garden-intro">Små eksperimenter</p>
+                    <h3 id="garden-section-heading"><span i18n-key="garden">Eksperimenter</span> <span class="group-count">2</span></h3>
+                    <p i18n-key="garden-intro">Små ting laget for moro skyld, rett i nettleseren.</p>
                 </div>
-                <ul class="project-cards">
-                <li class="project-card c-garden" id="project-deepfield">
-                    <article class="card-inner" aria-labelledby="pc-deepfield-title">
-                        <div class="project-image project-image-deepfield">
-                            <img src="/media/projects/deepfield.webp" alt="" width="1280" height="725" loading="lazy" />
-                        </div>
-                        <div class="card-body">
-                            <p class="card-top"><span class="card-cat" i18n-key="garden">Digital hage</span><span class="card-year">2026</span></p>
-                            <h4 id="pc-deepfield-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-deepfield" aria-haspopup="dialog">Deep Field</button></h4>
-                            <p class="card-short" i18n-key="pc-deepfield-short">Utforsk det observerbare universet i nettleseren, bygget på ekte stjernekataloger.</p>
-                            <div class="lang-bar" aria-hidden="true"><span style="--w: 74.9%; --lc: #4a9ae8"></span><span style="--w: 12.6%; --lc: #7fb2c9"></span><span style="--w: 4.1%; --lc: #f1e05a"></span><span style="--w: 3.8%; --lc: #5b9bd5"></span><span style="--w: 4.6%; --lc: #6e7681"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #4a9ae8">TypeScript <data value="0.7487" data-percent>75%</data></li><li style="--lc: #7fb2c9">GLSL <data value="0.1256" data-percent>13%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.0413" data-percent>4%</data></li></ul>
+                <ul class="project-cards"><li style="--lc: #7fb2c9">GLSL <data value="0.1256" data-percent>13%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.0413" data-percent>4%</data></li></ul>
                             <p class="card-foot"><span class="status status-live" i18n-key="status-live">Live</span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
                         </div>
                     </article>
@@ -340,25 +357,30 @@
         <dialog class="project-dialog c-web" id="dlg-tycoon" aria-labelledby="dlg-tycoon-title" data-card="project-norwegian-tycoon">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-tycoon" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
-                    <div data-morph-target class="project-image project-image-tycoon">
-                            <div class="tycoon-neon" data-neon-logo="dialog" aria-hidden="true"></div>
+                <div class="dialog-hero">
+                    <div data-morph-target class="project-image">
+                            <img src="/media/projects/tycoon.webp" alt="" width="1280" height="723" loading="lazy" />
                         </div>
-                    
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-10" data-month>2026-10</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-live">Live</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-tycoon-platform">Nettleser og mobil</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
-                    <div class="lang-bar" aria-hidden="true"><span style="--w: 77.4%; --lc: #f1e05a"></span><span style="--w: 13.7%; --lc: #e96d4c"></span><span style="--w: 8.8%; --lc: #a77bdb"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #f1e05a">JavaScript <data value="0.7742" data-percent>77%</data></li><li style="--lc: #e96d4c">HTML <data value="0.1374" data-percent>14%</data></li><li style="--lc: #a77bdb">CSS <data value="0.0885" data-percent>9%</data></li></ul>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="group-web">Nettapper</span> · 2026</p>
+                        <h3 id="dlg-tycoon-title"><span i18n-key="project-norwegian-tycoon">Boms og president</span></h3>
+                    </div>
                 </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="group-web">Nettapper</span> · 2026</p>
-                    <h3 id="dlg-tycoon-title"><span i18n-key="project-norwegian-tycoon">Boms og president</span></h3>
-                    <p class="dialog-stack" i18n-key="project-norwegian-tycoon-platform">Nettleserspill · Firebase · Mobil</p>
-                    <p class="dialog-long" i18n-key="pc-tycoon-long">Boms og president er et gratis kortspill der målet er å bli kvitt kortene først og bli president, og å unngå å havne sist som boms. Opprett offentlige eller private rom og inviter venner med lenke eller romkode, eller start et hurtigspill mot roboter. Alt kjører i nettleseren uten installasjon, og Firebase Realtime Database holder spillerne synkronisert.</p>
-                    
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="pc-tycoon-long">Boms og president er et gratis kortspill der målet er å bli kvitt kortene først og bli president, og å unngå å havne sist som boms. Opprett offentlige eller private rom og inviter venner med lenke eller romkode, eller start et hurtigspill mot roboter. Alt kjører i nettleseren uten installasjon, og Firebase Realtime Database holder spillerne synkronisert.</p>
                     <h4 class="dialog-sub" i18n-key="meta-features">Høydepunkter</h4>
                     <ul class="dialog-features"><li i18n-key="pc-tycoon-feature-1">Roboter på flere nivåer, fra en enkel strategi til korttelling og søk gjennom mulige sluttspill.</li><li i18n-key="pc-tycoon-feature-2">Tilskuermodus, gjenoppkobling til et pågående spill, toppliste og egne regelvarianter.</li><li i18n-key="pc-tycoon-feature-3">Ren JavaScript uten rammeverk, med automatiske tester for regler, roboter og tilkobling.</li></ul>
                     <div class="project-links"><a class="project-play-link" href="https://playboms.eu/"><span i18n-key="project-play-link">Spill i nettleseren</span><span class="visually-hidden"> – <span i18n-key="project-norwegian-tycoon">Boms og president</span></span></a><a href="https://github.com/jwlei/Norwegian-tycoon" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – <span i18n-key="project-norwegian-tycoon">Boms og president</span></span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-10" data-month>2026-10</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-live">Live</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-tycoon-platform">Nettleser og mobil</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack" i18n-key="project-norwegian-tycoon-platform">Nettleserspill · Firebase · Mobil</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 77.4%; --lc: #f1e05a"></span><span style="--w: 13.7%; --lc: #e96d4c"></span><span style="--w: 8.8%; --lc: #a77bdb"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #f1e05a">JavaScript <data value="0.7742" data-percent>77%</data></li><li style="--lc: #e96d4c">HTML <data value="0.1374" data-percent>14%</data></li><li style="--lc: #a77bdb">CSS <data value="0.0885" data-percent>9%</data></li></ul>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">
@@ -368,25 +390,30 @@
         <dialog class="project-dialog c-web" id="dlg-markitdown" aria-labelledby="dlg-markitdown-title" data-card="project-markitdown-web">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-markitdown" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
+                <div class="dialog-hero">
                     <div data-morph-target class="project-image project-image-markitdown">
                             <img src="/media/projects/markitdown-web-logo.svg" alt="" width="320" height="220" loading="lazy" />
                         </div>
-                    
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-10" data-month>2026-10</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-10" data-month>2026-10</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-live">Live</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-markitdown-platform">Nettleser</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>MIT</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
-                    <div class="lang-bar" aria-hidden="true"><span style="--w: 96.8%; --lc: #5b9bd5"></span><span style="--w: 3.2%; --lc: #6e7681"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #5b9bd5">Python <data value="0.9684" data-percent>97%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0316" data-percent>3%</data></li></ul>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="group-web">Nettapper</span> · 2026</p>
+                        <h3 id="dlg-markitdown-title">MarkItDown Web</h3>
+                    </div>
                 </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="group-web">Nettapper</span> · 2026</p>
-                    <h3 id="dlg-markitdown-title">MarkItDown Web</h3>
-                    <p class="dialog-stack" i18n-key="project-markitdown-platform">Nettapp · Python · Pyodide · WebAssembly</p>
-                    <p class="dialog-long" i18n-key="pc-markitdown-long">En nettleserversjon av Microsofts MarkItDown. Python-biblioteket kjører i nettleseren gjennom Pyodide (CPython kompilert til WebAssembly), så det finnes ingen server og ingenting lastes opp. Resultatet er ren Markdown, klar for språkmodeller, RAG og tekstanalyse.</p>
-                    
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="pc-markitdown-long">En nettleserversjon av Microsofts MarkItDown. Python-biblioteket kjører i nettleseren gjennom Pyodide (CPython kompilert til WebAssembly), så det finnes ingen server og ingenting lastes opp. Resultatet er ren Markdown, klar for språkmodeller, RAG og tekstanalyse.</p>
                     <h4 class="dialog-sub" i18n-key="meta-features">Høydepunkter</h4>
                     <ul class="dialog-features"><li i18n-key="pc-markitdown-feature-1">Konverterer flere filer samtidig. Kopier resultatet eller last ned hver fil som .md.</li><li i18n-key="pc-markitdown-feature-2">Konverteringen kjører i en Web Worker, så siden holder seg rask mens den jobber.</li><li i18n-key="pc-markitdown-feature-3">Etter første besøk ligger Python-miljøet i hurtigbufferen, så neste gang starter den raskt.</li></ul>
                     <div class="project-links"><a class="project-play-link" href="https://jwlei.github.io/markitdownweb/"><span i18n-key="project-open-link">Åpne i nettleseren</span><span class="visually-hidden"> – MarkItDown Web</span></a><a href="https://github.com/jwlei/markitdownweb" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – MarkItDown Web</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-10" data-month>2026-10</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-10" data-month>2026-10</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-live">Live</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-markitdown-platform">Nettleser</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>MIT</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack" i18n-key="project-markitdown-platform">Nettapp · Python · Pyodide · WebAssembly</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 96.8%; --lc: #5b9bd5"></span><span style="--w: 3.2%; --lc: #6e7681"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #5b9bd5">Python <data value="0.9684" data-percent>97%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0316" data-percent>3%</data></li></ul>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">
@@ -396,25 +423,30 @@
         <dialog class="project-dialog c-ai" id="dlg-gen-center" aria-labelledby="dlg-gen-center-title" data-card="project-gen-center">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-gen-center" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
+                <div class="dialog-hero">
                     <div data-morph-target class="project-image project-image-shorts">
                             <img src="/media/projects/gen-center.webp" alt="" width="1280" height="725" loading="lazy" />
                         </div>
-                    
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-selfhosted">Selvhostet</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-gen-center-platform">Windows-PC, styres fra mobil</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>MIT</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
-                    <div class="lang-bar" aria-hidden="true"><span style="--w: 63.0%; --lc: #5b9bd5"></span><span style="--w: 28.3%; --lc: #f1e05a"></span><span style="--w: 5.4%; --lc: #a77bdb"></span><span style="--w: 3.2%; --lc: #e96d4c"></span><span style="--w: 0.1%; --lc: #6e7681"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #5b9bd5">Python <data value="0.6301" data-percent>63%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.2832" data-percent>28%</data></li><li style="--lc: #a77bdb">CSS <data value="0.0538" data-percent>5%</data></li><li style="--lc: #e96d4c">HTML <data value="0.0317" data-percent>3%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0011" data-percent>&lt;1%</data></li></ul>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="group-ai">KI og maskinlæring</span> · 2026</p>
+                        <h3 id="dlg-gen-center-title">gen-center</h3>
+                    </div>
                 </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="group-ai">KI og maskinlæring</span> · 2026</p>
-                    <h3 id="dlg-gen-center-title">gen-center</h3>
-                    <p class="dialog-stack">Python · Flask · JavaScript · ComfyUI · Gemini · FFmpeg</p>
-                    <p class="dialog-long" i18n-key="pc-gen-center-long">Ett webpanel styrer ComfyUI på ditt eget skjermkort. Det skriver promptene, setter jobbene i kø, henter seg inn igjen etter krasj og viser resultatene i et galleri som fungerer like godt på mobil som på PC. ComfyUI-arbeidsflytene du allerede har, blir automatisk til skjemaer uten ny kode.</p>
-                    
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="pc-gen-center-long">Ett webpanel styrer ComfyUI på ditt eget skjermkort. Det skriver promptene, setter jobbene i kø, henter seg inn igjen etter krasj og viser resultatene i et galleri som fungerer like godt på mobil som på PC. ComfyUI-arbeidsflytene du allerede har, blir automatisk til skjemaer uten ny kode.</p>
                     <h4 class="dialog-sub" i18n-key="meta-features">Høydepunkter</h4>
                     <ul class="dialog-features"><li i18n-key="pc-gen-center-feature-1">En språkmodell (Gemini eller en lokal modell) gjør en kort beskrivelse om til én prompt per bilde eller scene.</li><li i18n-key="pc-gen-center-feature-2">Lager YouTube Shorts fra start til slutt: manus, opplesning, klipp og redigering med FFmpeg.</li><li i18n-key="pc-gen-center-feature-3">Én felles GPU-kø med sjekkpunkter, så stoppede jobber fortsetter der de slapp. Rundt tusen automatiske tester.</li></ul>
                     <div class="project-links"><a href="https://github.com/jwlei/gen-center" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – gen-center</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-selfhosted">Selvhostet</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-gen-center-platform">Windows-PC, styres fra mobil</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>MIT</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack">Python · Flask · JavaScript · ComfyUI · Gemini · FFmpeg</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 63.0%; --lc: #5b9bd5"></span><span style="--w: 28.3%; --lc: #f1e05a"></span><span style="--w: 5.4%; --lc: #a77bdb"></span><span style="--w: 3.2%; --lc: #e96d4c"></span><span style="--w: 0.1%; --lc: #6e7681"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #5b9bd5">Python <data value="0.6301" data-percent>63%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.2832" data-percent>28%</data></li><li style="--lc: #a77bdb">CSS <data value="0.0538" data-percent>5%</data></li><li style="--lc: #e96d4c">HTML <data value="0.0317" data-percent>3%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0011" data-percent>&lt;1%</data></li></ul>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">
@@ -424,25 +456,30 @@
         <dialog class="project-dialog c-ai" id="dlg-llm-host" aria-labelledby="dlg-llm-host-title" data-card="project-local-llm-host">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-llm-host" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
+                <div class="dialog-hero">
                     <div data-morph-target class="project-image project-image-llm">
                             <img src="/media/projects/local-llm-host.webp" alt="" width="1280" height="725" loading="lazy" />
                         </div>
-                    
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-selfhosted">Selvhostet</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-llm-host-platform">Windows-PC, styres fra mobil</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>MIT</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
-                    <div class="lang-bar" aria-hidden="true"><span style="--w: 56.7%; --lc: #5b9bd5"></span><span style="--w: 26.2%; --lc: #f1e05a"></span><span style="--w: 9.9%; --lc: #a77bdb"></span><span style="--w: 4.4%; --lc: #e96d4c"></span><span style="--w: 2.8%; --lc: #6e7681"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #5b9bd5">Python <data value="0.5673" data-percent>57%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.2624" data-percent>26%</data></li><li style="--lc: #a77bdb">CSS <data value="0.0988" data-percent>10%</data></li><li style="--lc: #e96d4c">HTML <data value="0.0437" data-percent>4%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0278" data-percent>3%</data></li></ul>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="group-ai">KI og maskinlæring</span> · 2026</p>
+                        <h3 id="dlg-llm-host-title">local-llm-host</h3>
+                    </div>
                 </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="group-ai">KI og maskinlæring</span> · 2026</p>
-                    <h3 id="dlg-llm-host-title">local-llm-host</h3>
-                    <p class="dialog-stack">Python · Flask · JavaScript · llama.cpp · Tailscale</p>
-                    <p class="dialog-long" i18n-key="pc-llm-host-long">Legg GGUF-modeller i en mappe og chat med dem fra hvilken som helst enhet i Tailscale-nettverket ditt. Modellene kjører på ditt eget skjermkort gjennom llama.cpp, så ingenting sendes til en skytjeneste. Den startet som chatten i gen-center og står nå på egne bein.</p>
-                    
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="pc-llm-host-long">Legg GGUF-modeller i en mappe og chat med dem fra hvilken som helst enhet i Tailscale-nettverket ditt. Modellene kjører på ditt eget skjermkort gjennom llama.cpp, så ingenting sendes til en skytjeneste. Den startet som chatten i gen-center og står nå på egne bein.</p>
                     <h4 class="dialog-sub" i18n-key="meta-features">Høydepunkter</h4>
                     <ul class="dialog-features"><li i18n-key="pc-llm-host-feature-1">Laster modellen ved første melding og gir skjermkortet tilbake etter ti minutter uten bruk.</li><li i18n-key="pc-llm-host-feature-2">Strømmede svar med Markdown, bilder til modeller som kan se, og en måler for kontekstvinduet.</li><li i18n-key="pc-llm-host-feature-3">Samtalene lagres på serveren og er like på alle enheter. Kan starte i bakgrunnen når du logger på Windows.</li></ul>
                     <div class="project-links"><a href="https://github.com/jwlei/local-llm-host" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – local-llm-host</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-selfhosted">Selvhostet</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-llm-host-platform">Windows-PC, styres fra mobil</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>MIT</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack">Python · Flask · JavaScript · llama.cpp · Tailscale</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 56.7%; --lc: #5b9bd5"></span><span style="--w: 26.2%; --lc: #f1e05a"></span><span style="--w: 9.9%; --lc: #a77bdb"></span><span style="--w: 4.4%; --lc: #e96d4c"></span><span style="--w: 2.8%; --lc: #6e7681"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #5b9bd5">Python <data value="0.5673" data-percent>57%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.2624" data-percent>26%</data></li><li style="--lc: #a77bdb">CSS <data value="0.0988" data-percent>10%</data></li><li style="--lc: #e96d4c">HTML <data value="0.0437" data-percent>4%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0278" data-percent>3%</data></li></ul>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">
@@ -452,7 +489,7 @@
         <dialog class="project-dialog c-ai" id="dlg-wildlife" aria-labelledby="dlg-wildlife-title" data-card="project-wildlife-detection">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-wildlife" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
+                <div class="dialog-hero">
                     <div data-morph-target class="project-image project-image-video">
                             <video class="project-video" controls playsinline preload="none"
                                    aria-label="Demonstrasjonsvideo for dyrelivsgjenkjenning"
@@ -461,21 +498,27 @@
                                 <span i18n-key="project-video-unavailable">Nettleseren din støtter ikke WebM-video.</span>
                             </video>
                         </div>
-                    <p class="dialog-caption" id="dlg-wildlife-caption" i18n-key="project-dwls-demo-caption">Demonstrasjonsvideo: modellen analyserer video og viser hjortevilt som oppdages i sanntid.</p>
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2022-04" data-month>2022-04</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2022-05" data-month>2022-05</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-thesis">Bacheloroppgave</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-wildlife-platform">PC med Python</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
-                    <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #5b9bd5"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #5b9bd5">Python <data value="1.0000" data-percent>100%</data></li></ul>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="group-ai">KI og maskinlæring</span> · 2022</p>
+                        <h3 id="dlg-wildlife-title"><span i18n-key="project-2">Detektering og varsling av hjortevilt ved veibane ved bruk av dyplæring</span></h3>
+                    </div>
                 </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="group-ai">KI og maskinlæring</span> · 2022</p>
-                    <h3 id="dlg-wildlife-title"><span i18n-key="project-2">Detektering og varsling av hjortevilt ved veibane ved bruk av dyplæring</span></h3>
-                    <p class="dialog-stack">B.Sc thesis · Python · PyTorch · YOLOv5 · OpenCV</p>
-                    <p class="dialog-long" i18n-key="pc-wildlife-long">Målet med bacheloroppgaven var å utvikle en dyplæringsmodell og et program som oppdager hjortevilt nær offentlige veier og varsler om det. Programmet bruker PyTorch med en egentrent YOLOv5s-modell og behandler video med OpenCV i sanntid.</p>
-                    
+                <p class="dialog-caption" id="dlg-wildlife-caption" i18n-key="project-dwls-demo-caption">Demonstrasjonsvideo: modellen analyserer video og viser hjortevilt som oppdages i sanntid.</p>
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="pc-wildlife-long">Målet med bacheloroppgaven var å utvikle en dyplæringsmodell og et program som oppdager hjortevilt nær offentlige veier og varsler om det. Programmet bruker PyTorch med en egentrent YOLOv5s-modell og behandler video med OpenCV i sanntid.</p>
                     <h4 class="dialog-sub" i18n-key="meta-features">Høydepunkter</h4>
                     <ul class="dialog-features"><li i18n-key="pc-wildlife-feature-1">Tar imot video fra en nettadresse, et lokalt kamera eller en videofil.</li><li i18n-key="pc-wildlife-feature-2">Sender varsler til andre enheter over MQTT, så behandlingen kan skje lokalt eller eksternt.</li><li i18n-key="pc-wildlife-feature-3">Lagrer bilder av funn som nye treningsdata, og kan hente en ny modell når den sendes i en melding.</li></ul>
                     <div class="project-links"><a href="https://github.com/jwlei/real-time-object-detection-YOLOv5-cv2" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – <span i18n-key="project-dwls-title">Hjortevilt-varsling med dyplæring</span></span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2022-04" data-month>2022-04</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2022-05" data-month>2022-05</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-thesis">Bacheloroppgave</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-wildlife-platform">PC med Python</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack">B.Sc thesis · Python · PyTorch · YOLOv5 · OpenCV</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #5b9bd5"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #5b9bd5">Python <data value="1.0000" data-percent>100%</data></li></ul>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">
@@ -485,25 +528,30 @@
         <dialog class="project-dialog c-mod" id="dlg-radial" aria-labelledby="dlg-radial-title" data-card="project-radial-queue">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-radial" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
-                    <div data-morph-target class="project-image project-image-wilds">
-                            <img src="/media/projects/monster-hunter-wilds-logo.png" alt="" width="640" height="360" loading="lazy" />
+                <div class="dialog-hero">
+                    <div data-morph-target class="project-image">
+                            <img src="/media/projects/radial-queue.webp" alt="" width="1280" height="723" loading="lazy" />
                         </div>
-                    
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2025-04" data-month>2025-04</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2025-12" data-month>2025-12</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-mod">På Nexus Mods</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-radial-platform">Monster Hunter Wilds (PC)</dd></div><div><dt i18n-key="meta-downloads">Nedlastinger</dt><dd class="good" i18n-key="pc-radial-downloads">11,2k</dd></div><div><dt i18n-key="meta-endorsements">Anbefalinger</dt><dd class="good">207</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
-                    <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #8a8aff"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #8a8aff">Lua <data value="1.0000" data-percent>100%</data></li></ul>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="group-mod">Spillmods</span> · 2025</p>
+                        <h3 id="dlg-radial-title">Radial Queue</h3>
+                    </div>
                 </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="group-mod">Spillmods</span> · 2025</p>
-                    <h3 id="dlg-radial-title">Radial Queue</h3>
-                    <p class="dialog-stack">Monster Hunter Wilds · Lua · REFramework</p>
-                    <p class="dialog-long" i18n-key="pc-radial-long">Setter handlinger fra radialmenyen og snarveier i kø til de kan utføres, slik at du slipper tapte inndata og gjentatte trykk under animasjoner. Skrevet i Lua for REFramework.</p>
-                    
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="pc-radial-long">Setter handlinger fra radialmenyen og snarveier i kø til de kan utføres, slik at du slipper tapte inndata og gjentatte trykk under animasjoner. Skrevet i Lua for REFramework.</p>
                     <h4 class="dialog-sub" i18n-key="meta-reception">Hva spillerne sier</h4>
                     <ul class="dialog-features"><li i18n-key="pc-radial-feature-1">Spillere setter pris på at handlinger legges i kø, og at det blir mindre knappemas.</li></ul>
                     <div class="project-links"><a href="https://www.nexusmods.com/monsterhunterwilds/mods/2040" target="_blank" rel="noopener noreferrer"><span i18n-key="project-nexus-link">Nexus Mods</span><span class="visually-hidden"> – Radial Queue</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a><a href="https://github.com/jwlei/radial_queue" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – Radial Queue</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2025-04" data-month>2025-04</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2025-12" data-month>2025-12</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-mod">På Nexus Mods</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-radial-platform">Monster Hunter Wilds (PC)</dd></div><div><dt i18n-key="meta-downloads">Nedlastinger</dt><dd class="good" i18n-key="pc-radial-downloads">11,2k</dd></div><div><dt i18n-key="meta-endorsements">Anbefalinger</dt><dd class="good">207</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack">Monster Hunter Wilds · Lua · REFramework</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #8a8aff"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #8a8aff">Lua <data value="1.0000" data-percent>100%</data></li></ul>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">
@@ -513,25 +561,30 @@
         <dialog class="project-dialog c-mod" id="dlg-ezbuild" aria-labelledby="dlg-ezbuild-title" data-card="project-ezbuild">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-ezbuild" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
-                    <div data-morph-target class="project-image project-image-valheim">
-                            <img src="/media/projects/valheim-wordmark.svg" alt="" width="2086" height="751" loading="lazy" />
+                <div class="dialog-hero">
+                    <div data-morph-target class="project-image">
+                            <img src="/media/projects/ezbuild.webp" alt="" width="1280" height="723" loading="lazy" />
                         </div>
-                    
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2022-01" data-month>2022-01</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2024-04" data-month>2024-04</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-mod">På Nexus Mods</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-ezbuild-platform">Valheim (PC)</dd></div><div><dt i18n-key="meta-downloads">Nedlastinger</dt><dd class="good" i18n-key="pc-ezbuild-downloads">1,7k</dd></div><div><dt i18n-key="meta-endorsements">Anbefalinger</dt><dd class="good">57</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
-                    <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #3fb950"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="1.0000" data-percent>100%</data></li></ul>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="group-mod">Spillmods</span> · 2022</p>
+                        <h3 id="dlg-ezbuild-title">EZBuild</h3>
+                    </div>
                 </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="group-mod">Spillmods</span> · 2022</p>
-                    <h3 id="dlg-ezbuild-title">EZBuild</h3>
-                    <p class="dialog-stack">Valheim · C# · BepInEx · Harmony</p>
-                    <p class="dialog-long" i18n-key="pc-ezbuild-long">En Valheim-mod som gjør byggingen raskere. Den har pipette for bygging og ressursinnsamling, velger riktig verktøy automatisk, lar deg samhandle med ting mens du bygger og gir hurtigtaster for hammer og reparasjon. Også utgitt på Thunderstore.</p>
-                    
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="pc-ezbuild-long">En Valheim-mod som gjør byggingen raskere. Den har pipette for bygging og ressursinnsamling, velger riktig verktøy automatisk, lar deg samhandle med ting mens du bygger og gir hurtigtaster for hammer og reparasjon. Også utgitt på Thunderstore.</p>
                     <h4 class="dialog-sub" i18n-key="meta-reception">Hva spillerne sier</h4>
                     <ul class="dialog-features"><li i18n-key="pc-ezbuild-feature-1">Spillere setter pris på nyttige byggeverktøy og en smidigere spillopplevelse.</li></ul>
                     <div class="project-links"><a href="https://www.nexusmods.com/valheim/mods/1518" target="_blank" rel="noopener noreferrer"><span i18n-key="project-nexus-link">Nexus Mods</span><span class="visually-hidden"> – EZBuild</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a><a href="https://github.com/jwlei/EZBuild" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – EZBuild</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2022-01" data-month>2022-01</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2024-04" data-month>2024-04</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-mod">På Nexus Mods</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-ezbuild-platform">Valheim (PC)</dd></div><div><dt i18n-key="meta-downloads">Nedlastinger</dt><dd class="good" i18n-key="pc-ezbuild-downloads">1,7k</dd></div><div><dt i18n-key="meta-endorsements">Anbefalinger</dt><dd class="good">57</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack">Valheim · C# · BepInEx · Harmony</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #3fb950"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="1.0000" data-percent>100%</data></li></ul>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">
@@ -541,25 +594,30 @@
         <dialog class="project-dialog c-mod" id="dlg-immersivehud" aria-labelledby="dlg-immersivehud-title" data-card="project-immersivehud">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-immersivehud" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
-                    <div data-morph-target class="project-image project-image-valheim">
-                            <img src="/media/projects/valheim-wordmark.svg" alt="" width="2086" height="751" loading="lazy" />
+                <div class="dialog-hero">
+                    <div data-morph-target class="project-image">
+                            <img src="/media/projects/immersivehud.webp" alt="" width="1280" height="723" loading="lazy" />
                         </div>
-                    
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2024-03" data-month>2024-03</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2025-03" data-month>2025-03</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-mod">På Nexus Mods</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-immersivehud-platform">Valheim (PC)</dd></div><div><dt i18n-key="meta-downloads">Nedlastinger</dt><dd class="good" i18n-key="pc-immersivehud-downloads">598</dd></div><div><dt i18n-key="meta-endorsements">Anbefalinger</dt><dd class="good">15</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
-                    <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #3fb950"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="1.0000" data-percent>100%</data></li></ul>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="group-mod">Spillmods</span> · 2024</p>
+                        <h3 id="dlg-immersivehud-title">ImmersiveHud</h3>
+                    </div>
                 </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="group-mod">Spillmods</span> · 2024</p>
-                    <h3 id="dlg-immersivehud-title">ImmersiveHud</h3>
-                    <p class="dialog-stack">Valheim · C# · BepInEx</p>
-                    <p class="dialog-long" i18n-key="pc-immersivehud-long">En Valheim-mod som skjuler HUD-elementer automatisk basert på betingelser du kan stille inn, for en mer oppslukende spillopplevelse.</p>
-                    
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="pc-immersivehud-long">En Valheim-mod som skjuler HUD-elementer automatisk basert på betingelser du kan stille inn, for en mer oppslukende spillopplevelse.</p>
                     <h4 class="dialog-sub" i18n-key="meta-reception">Hva spillerne sier</h4>
                     <ul class="dialog-features"><li i18n-key="pc-immersivehud-feature-1">Spillere setter pris på den dynamiske HUD-en og takker for at modden fortsatt vedlikeholdes.</li></ul>
                     <div class="project-links"><a href="https://www.nexusmods.com/valheim/mods/2732" target="_blank" rel="noopener noreferrer"><span i18n-key="project-nexus-link">Nexus Mods</span><span class="visually-hidden"> – ImmersiveHud</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a><a href="https://github.com/jwlei/ImmersiveHud" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – ImmersiveHud</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2024-03" data-month>2024-03</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2025-03" data-month>2025-03</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-mod">På Nexus Mods</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-immersivehud-platform">Valheim (PC)</dd></div><div><dt i18n-key="meta-downloads">Nedlastinger</dt><dd class="good" i18n-key="pc-immersivehud-downloads">598</dd></div><div><dt i18n-key="meta-endorsements">Anbefalinger</dt><dd class="good">15</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack">Valheim · C# · BepInEx</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #3fb950"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="1.0000" data-percent>100%</data></li></ul>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">
@@ -569,25 +627,30 @@
         <dialog class="project-dialog c-desktop" id="dlg-projects-start-page" aria-labelledby="dlg-projects-start-page-title" data-card="project-projects-start-page">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-projects-start-page" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
+                <div class="dialog-hero">
                     <div data-morph-target class="project-image project-image-projects-start-page">
                             <img src="/media/projects/projects-start-page.webp" alt="" width="1600" height="730" loading="lazy" />
                         </div>
-
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-beta">Beta</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-projects-start-page-platform">VS Code på Windows, macOS og Linux</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>MIT</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
-                    <div class="lang-bar" aria-hidden="true"><span style="--w: 58.6%; --lc: #4a9ae8"></span><span style="--w: 27.9%; --lc: #f1e05a"></span><span style="--w: 13.5%; --lc: #a77bdb"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #4a9ae8">TypeScript <data value="0.5859" data-percent>59%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.2790" data-percent>28%</data></li><li style="--lc: #a77bdb">CSS <data value="0.1351" data-percent>14%</data></li></ul>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="group-desktop">Skrivebordsapper</span> · 2026</p>
+                        <h3 id="dlg-projects-start-page-title">Projects Start Page</h3>
+                    </div>
                 </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="group-desktop">Skrivebordsapper</span> · 2026</p>
-                    <h3 id="dlg-projects-start-page-title">Projects Start Page</h3>
-                    <p class="dialog-stack">TypeScript · VS Code Extension API · Webview · Node test runner</p>
-                    <p class="dialog-long" i18n-key="pc-projects-start-page-long">En VS Code-utvidelse som erstatter velkomstsiden. Venstre side speiler prosjektmappen din, så du kan åpne alt i den, ikke bare det du åpnet sist. Høyre side viser nylige prosjekter i et rutenett som fyller skjermen, med søk, festing, notater og fargemerker.</p>
-
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="pc-projects-start-page-long">En VS Code-utvidelse som erstatter velkomstsiden. Venstre side speiler prosjektmappen din, så du kan åpne alt i den, ikke bare det du åpnet sist. Høyre side viser nylige prosjekter i et rutenett som fyller skjermen, med søk, festing, notater og fargemerker.</p>
                     <h4 class="dialog-sub" i18n-key="meta-features">Høydepunkter</h4>
                     <ul class="dialog-features"><li i18n-key="pc-projects-start-page-feature-1">Skiller grupper fra prosjekter ut fra innholdet: mapper med bare mapper foldes ut, mapper med kode åpnes med ett klikk.</li><li i18n-key="pc-projects-start-page-feature-2">Laget for tastaturet: 1–9 åpner et kort, piltastene flytter, og / søker i alle nylige prosjekter.</li><li i18n-key="pc-projects-start-page-feature-3">Eksterne prosjekter, WSL og arbeidsområder med flere mapper åpnes akkurat som før, og festinger og notater følger med via Settings Sync.</li></ul>
                     <div class="project-links"><a href="https://github.com/jwlei/projects-start-page" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – Projects Start Page</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-beta">Beta</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-projects-start-page-platform">VS Code på Windows, macOS og Linux</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>MIT</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack">TypeScript · VS Code Extension API · Webview · Node test runner</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 58.6%; --lc: #4a9ae8"></span><span style="--w: 27.9%; --lc: #f1e05a"></span><span style="--w: 13.5%; --lc: #a77bdb"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #4a9ae8">TypeScript <data value="0.5859" data-percent>59%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.2790" data-percent>28%</data></li><li style="--lc: #a77bdb">CSS <data value="0.1351" data-percent>14%</data></li></ul>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">
@@ -597,53 +660,64 @@
         <dialog class="project-dialog c-desktop" id="dlg-playbridge" aria-labelledby="dlg-playbridge-title" data-card="project-playbridge">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-playbridge" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
+                <div class="dialog-hero">
                     <div data-morph-target class="project-image project-image-playbridge">
                             <img src="/media/projects/playbridge.webp" alt="" width="1280" height="725" loading="lazy" />
                         </div>
-
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-beta">Beta</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-playbridge-platform">Windows-PC med TV over HDMI</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>MIT</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
-                    <div class="lang-bar" aria-hidden="true"><span style="--w: 96.3%; --lc: #3fb950"></span><span style="--w: 2.3%; --lc: #e96d4c"></span><span style="--w: 1.4%; --lc: #6e7681"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="0.9631" data-percent>96%</data></li><li style="--lc: #e96d4c">HTML <data value="0.0234" data-percent>2%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0135" data-percent>1%</data></li></ul>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="group-desktop">Skrivebordsapper</span> · 2026</p>
+                        <h3 id="dlg-playbridge-title">PlayBridge</h3>
+                    </div>
                 </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="group-desktop">Skrivebordsapper</span> · 2026</p>
-                    <h3 id="dlg-playbridge-title">PlayBridge</h3>
-                    <p class="dialog-stack">C# · .NET 10 · WPF · Windows API · ADB</p>
-                    <p class="dialog-long" i18n-key="pc-playbridge-long">Et lite program i systemfeltet for en PC som er koblet til en TV. Det merker når TV-en faktisk viser PC-en, sender spill, emulatorer og Playnite eller Steam Big Picture til TV-en med lyden, og setter alt tilbake ved skrivebordet når TV-en bytter kilde. Skrivebordet kan brukes som vanlig hele tiden.</p>
-
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="pc-playbridge-long">Et lite program i systemfeltet for en PC som er koblet til en TV. Det merker når TV-en faktisk viser PC-en, sender spill, emulatorer og Playnite eller Steam Big Picture til TV-en med lyden, og setter alt tilbake ved skrivebordet når TV-en bytter kilde. Skrivebordet kan brukes som vanlig hele tiden.</p>
                     <h4 class="dialog-sub" i18n-key="meta-features">Høydepunkter</h4>
                     <ul class="dialog-features"><li i18n-key="pc-playbridge-feature-1">Spør Android TV, Roku, LG og HDMI-CEC hvilken kilde TV-en viser. Xbox- eller PS-knappen kan slå på TV-en og bytte den til PC-en.</li><li i18n-key="pc-playbridge-feature-2">Lyd per program: spillet spiller på TV-en mens skrivebordet beholder sin egen lyd.</li><li i18n-key="pc-playbridge-feature-3">Innstillinger og oppsett kan brukes med håndkontroll fra sofaen, og alt programmet endrer kan angres.</li></ul>
                     <div class="project-links"><a class="project-play-link" href="https://github.com/jwlei/pc-tv-console-bridge/releases/latest" target="_blank" rel="noopener noreferrer"><span i18n-key="project-download-link">Last ned for Windows</span><span class="visually-hidden"> – PlayBridge</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span></a><a href="https://github.com/jwlei/pc-tv-console-bridge" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – PlayBridge</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-beta">Beta</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-playbridge-platform">Windows-PC med TV over HDMI</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>MIT</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack">C# · .NET 10 · WPF · Windows API · ADB</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 96.3%; --lc: #3fb950"></span><span style="--w: 2.3%; --lc: #e96d4c"></span><span style="--w: 1.4%; --lc: #6e7681"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #3fb950">C# <data value="0.9631" data-percent>96%</data></li><li style="--lc: #e96d4c">HTML <data value="0.0234" data-percent>2%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0135" data-percent>1%</data></li></ul>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">
                 <button type="button" class="dialog-done" command="close" commandfor="dlg-playbridge" i18n-key="garden-close">Lukk</button>
             </div>
         </dialog>
-        <dialog class="project-dialog c-garden" id="dlg-deepfield" aria-labelledby="dlg-deepfield-title" data-card="project-deepfield">
+        <dialog class="project-dialog c-web" id="dlg-deepfield" aria-labelledby="dlg-deepfield-title" data-card="project-deepfield">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-deepfield" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
+                <div class="dialog-hero">
                     <div data-morph-target class="project-image project-image-deepfield">
                             <img src="/media/projects/deepfield.webp" alt="" width="1280" height="725" loading="lazy" />
                         </div>
-                    
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-live">Live</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-deepfield-platform">Nettleser (WebGL)</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>AGPL-3.0</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
-                    <div class="lang-bar" aria-hidden="true"><span style="--w: 74.9%; --lc: #4a9ae8"></span><span style="--w: 12.6%; --lc: #7fb2c9"></span><span style="--w: 4.1%; --lc: #f1e05a"></span><span style="--w: 3.8%; --lc: #5b9bd5"></span><span style="--w: 4.6%; --lc: #6e7681"></span></div>
-                            <ul class="lang-legend"><li style="--lc: #4a9ae8">TypeScript <data value="0.7487" data-percent>75%</data></li><li style="--lc: #7fb2c9">GLSL <data value="0.1256" data-percent>13%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.0413" data-percent>4%</data></li><li style="--lc: #5b9bd5">Python <data value="0.0382" data-percent>4%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0462" data-percent>5%</data></li></ul>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="group-web">Nettapper</span> · 2026</p>
+                        <h3 id="dlg-deepfield-title">Deep Field</h3>
+                    </div>
                 </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="garden">Digital hage</span> · 2026</p>
-                    <h3 id="dlg-deepfield-title">Deep Field</h3>
-                    <p class="dialog-stack" i18n-key="garden-deepfield-platform">Nettapp · TypeScript · Three.js · WebGL</p>
-                    <p class="dialog-long" i18n-key="garden-deepfield-desc">Utforsk det observerbare universet i nettleseren. Fly fra Solsystemet til kanten av det kosmiske nettet, med 2,8 millioner ekte stjerner, 6 400 eksoplaneter, 284 000 asteroider og kometer, 44 000 galakser og sanntids strålesporede sorte hull. Spol tiden, land på planeter og planlegg romferder.</p>
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="garden-deepfield-desc">Utforsk det observerbare universet i nettleseren. Fly fra Solsystemet til kanten av det kosmiske nettet, med 2,8 millioner ekte stjerner, 6 400 eksoplaneter, 284 000 asteroider og kometer, 44 000 galakser og sanntids strålesporede sorte hull. Spol tiden, land på planeter og planlegg romferder.</p>
                     <p class="dialog-credit"><span i18n-key="garden-deepfield-credit">Basert på</span> <a href="https://github.com/berkcomba/youreyesinspace" target="_blank" rel="noopener noreferrer">Your Eyes In Space<span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span></a> <span i18n-key="garden-deepfield-credit-by">av BigBrains (AGPL-3.0).</span></p>
                     <h4 class="dialog-sub" i18n-key="meta-features">Høydepunkter</h4>
                     <ul class="dialog-features"><li i18n-key="pc-deepfield-feature-1">En videreutviklet fork av Your Eyes In Space, med eget navn og egen logo.</li><li i18n-key="pc-deepfield-feature-2">Skrevet om til engelsk som kildespråk og bygget for statisk hosting på GitHub Pages.</li></ul>
                     <div class="project-links"><a class="project-play-link" href="/deepfield/"><span i18n-key="project-open-link">Åpne i nettleseren</span><span class="visually-hidden"> – Deep Field</span></a><a href="https://github.com/jwlei/deepfield" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – Deep Field</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-live">Live</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-deepfield-platform">Nettleser (WebGL)</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>AGPL-3.0</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack" i18n-key="garden-deepfield-platform">Nettapp · TypeScript · Three.js · WebGL</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 74.9%; --lc: #4a9ae8"></span><span style="--w: 12.6%; --lc: #7fb2c9"></span><span style="--w: 4.1%; --lc: #f1e05a"></span><span style="--w: 3.8%; --lc: #5b9bd5"></span><span style="--w: 4.6%; --lc: #6e7681"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #4a9ae8">TypeScript <data value="0.7487" data-percent>75%</data></li><li style="--lc: #7fb2c9">GLSL <data value="0.1256" data-percent>13%</data></li><li style="--lc: #f1e05a">JavaScript <data value="0.0413" data-percent>4%</data></li><li style="--lc: #5b9bd5">Python <data value="0.0382" data-percent>4%</data></li><li style="--lc: #6e7681"><span i18n-key="lang-other">Annet</span> <data value="0.0462" data-percent>5%</data></li></ul>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">
@@ -653,24 +727,28 @@
         <dialog class="project-dialog c-garden" id="dlg-hivemind" aria-labelledby="dlg-hivemind-title" data-card="project-hivemind">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-hivemind" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
+                <div class="dialog-hero">
                     <div data-morph-target class="project-image project-image-hivemind">
                             <img src="/media/projects/hivemind.webp" alt="" width="1280" height="725" loading="lazy" />
                         </div>
-                    
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-live">Live</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-hivemind-platform">Nettleser</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="garden">Digital hage</span> · 2026</p>
+                        <h3 id="dlg-hivemind-title">Hivemind</h3>
+                    </div>
+                </div>
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="garden-hivemind-desc">En interaktiv fullskjermsimulering av KI-agenter og nevrale nett i arbeid. Agentene tenker, sender meldinger, legger planer, stemmer seg fram til enighet og varsler trender før markedet ser dem. Gi dem et mål, dra agenter sammen så de begynner å snakke, prioriter oppgaver, utløs avstemninger, rekrutter nye agenter og zoom inn på det som skjer.</p>
+                    <div class="project-links"><a class="project-play-link" href="/hivemind/"><span i18n-key="project-open-link">Åpne i nettleseren</span><span class="visually-hidden"> – Hivemind</span></a><a href="https://github.com/jwlei/jwlei.github.io/tree/master/hivemind" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – Hivemind</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-live">Live</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-hivemind-platform">Nettleser</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack" i18n-key="garden-hivemind-platform">Nettapp · JavaScript · Canvas</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
                     <div class="lang-bar" aria-hidden="true"><span style="--w: 91.5%; --lc: #f1e05a"></span><span style="--w: 5.3%; --lc: #a77bdb"></span><span style="--w: 3.1%; --lc: #e96d4c"></span></div>
                             <ul class="lang-legend"><li style="--lc: #f1e05a">JavaScript <data value="0.9155" data-percent>92%</data></li><li style="--lc: #a77bdb">CSS <data value="0.0531" data-percent>5%</data></li><li style="--lc: #e96d4c">HTML <data value="0.0315" data-percent>3%</data></li></ul>
-                </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="garden">Digital hage</span> · 2026</p>
-                    <h3 id="dlg-hivemind-title">Hivemind</h3>
-                    <p class="dialog-stack" i18n-key="garden-hivemind-platform">Nettapp · JavaScript · Canvas</p>
-                    <p class="dialog-long" i18n-key="garden-hivemind-desc">En interaktiv fullskjermsimulering av KI-agenter og nevrale nett i arbeid. Agentene tenker, sender meldinger, legger planer, stemmer seg fram til enighet og varsler trender før markedet ser dem. Gi dem et mål, dra agenter sammen så de begynner å snakke, prioriter oppgaver, utløs avstemninger, rekrutter nye agenter og zoom inn på det som skjer.</p>
-                    
-                    
-                    <div class="project-links"><a class="project-play-link" href="/hivemind/"><span i18n-key="project-open-link">Åpne i nettleseren</span><span class="visually-hidden"> – Hivemind</span></a><a href="https://github.com/jwlei/jwlei.github.io/tree/master/hivemind" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – Hivemind</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">
@@ -680,24 +758,28 @@
         <dialog class="project-dialog c-garden" id="dlg-breachline" aria-labelledby="dlg-breachline-title" data-card="project-breachline">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-breachline" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
-                <div class="dialog-side">
+                <div class="dialog-hero">
                     <div data-morph-target class="project-image project-image-breachline">
                             <img src="/media/projects/breachline.webp" alt="" width="1280" height="725" loading="lazy" />
                         </div>
-                    
-                    <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-live">Live</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-breachline-platform">Nettleser</dd></div></dl>
-                    <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="garden">Digital hage</span> · 2026</p>
+                        <h3 id="dlg-breachline-title">Breachline</h3>
+                    </div>
+                </div>
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="garden-breachline-desc">Skriv det perfekte filmhacket i ditt eget tempo. Hver tast fullfører neste bit av koden i venstre halvdel, og Enter kjører fasen når den er skrevet, mens du skriver den neste. Høyre halvdel er nøkterne operatørpaneler gjennom 14 faser: relékjede, vertsliste, portskanning, brannmurregler, passordknekking, kameraer på repeat, dører, alarmer, dekryptering, et sporingsforsøk som må ristes av, filer som sendes ut, satellittlink, sletting av spor og til slutt et root-skall.</p>
+                    <div class="project-links"><a class="project-play-link" href="/breachline/"><span i18n-key="project-open-link">Åpne i nettleseren</span><span class="visually-hidden"> – Breachline</span></a><a href="https://github.com/jwlei/jwlei.github.io/tree/master/breachline" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – Breachline</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-11" data-month>2026-11</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-live">Live</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-breachline-platform">Nettleser</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack" i18n-key="garden-breachline-platform">Nettapp · JavaScript</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
                     <div class="lang-bar" aria-hidden="true"><span style="--w: 78.6%; --lc: #f1e05a"></span><span style="--w: 15.3%; --lc: #a77bdb"></span><span style="--w: 6.2%; --lc: #e96d4c"></span></div>
                             <ul class="lang-legend"><li style="--lc: #f1e05a">JavaScript <data value="0.7857" data-percent>79%</data></li><li style="--lc: #a77bdb">CSS <data value="0.1525" data-percent>15%</data></li><li style="--lc: #e96d4c">HTML <data value="0.0618" data-percent>6%</data></li></ul>
-                </div>
-                <div class="dialog-main">
-                    <p class="dialog-kicker"><span i18n-key="garden">Digital hage</span> · 2026</p>
-                    <h3 id="dlg-breachline-title">Breachline</h3>
-                    <p class="dialog-stack" i18n-key="garden-breachline-platform">Nettapp · JavaScript</p>
-                    <p class="dialog-long" i18n-key="garden-breachline-desc">Skriv det perfekte filmhacket i ditt eget tempo. Hver tast fullfører neste bit av koden i venstre halvdel, og Enter kjører fasen når den er skrevet, mens du skriver den neste. Høyre halvdel er nøkterne operatørpaneler gjennom 14 faser: relékjede, vertsliste, portskanning, brannmurregler, passordknekking, kameraer på repeat, dører, alarmer, dekryptering, et sporingsforsøk som må ristes av, filer som sendes ut, satellittlink, sletting av spor og til slutt et root-skall.</p>
-                    
-                    
-                    <div class="project-links"><a class="project-play-link" href="/breachline/"><span i18n-key="project-open-link">Åpne i nettleseren</span><span class="visually-hidden"> – Breachline</span></a><a href="https://github.com/jwlei/jwlei.github.io/tree/master/breachline" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – Breachline</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
                 </div>
             </div>
             <div class="dialog-foot">

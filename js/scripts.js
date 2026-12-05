@@ -189,7 +189,24 @@ function formatLocaleData() {
 
 
 // -----------------------------------------------------------------------------------
-// PROJECTS: each card opens its dialog; the card's picture morphs into the dialog's
+// HERO WALL: six of the projects' renders, a different six on each visit
+// -----------------------------------------------------------------------------------
+(function setupHeroWall() {
+    const grid = document.querySelector(".hero-wall-grid");
+    if (!grid) return;
+    const SHOWN = 6;
+
+    // Fisher-Yates shuffle: every order is equally likely.
+    const items = Array.from(grid.children);
+    for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((item, i) => (i < SHOWN ? grid.appendChild(item) : item.remove()));
+})();
+
+// -----------------------------------------------------------------------------------
+// PROJECTS: each card (or hero picture) opens its dialog; the picture clicked morphs into the dialog's
 // -----------------------------------------------------------------------------------
 (function setupProjectDialogs() {
     const dialogs = Array.from(document.querySelectorAll(".project-dialog"));
@@ -216,10 +233,14 @@ function formatLocaleData() {
         });
     }
 
-    function open(dialog) {
+    // The picture a dialog was opened from, so closing morphs back to the same place (a card or the hero wall).
+    const openedFrom = new WeakMap();
+
+    function open(dialog, from = pictureOf(dialog)) {
         if (dialog.open) return;
+        openedFrom.set(dialog, from);
         if (canMorph()) {
-            morph(pictureOf(dialog), targetOf(dialog), () => dialog.showModal());
+            morph(from, targetOf(dialog), () => dialog.showModal());
         } else {
             dialog.showModal();
         }
@@ -228,7 +249,8 @@ function formatLocaleData() {
     function close(dialog) {
         if (!dialog.open) return;
         if (canMorph()) {
-            morph(targetOf(dialog), pictureOf(dialog), () => dialog.close());
+            const back = openedFrom.get(dialog) || pictureOf(dialog);
+            morph(targetOf(dialog), back, () => dialog.close());
         } else {
             dialog.close();
         }
@@ -236,15 +258,24 @@ function formatLocaleData() {
 
     // Card buttons carry command="show-modal", which opens the dialog without JavaScript in current browsers.
     // Here the click is taken over so the picture can morph, and older browsers get the same behaviour.
-    document.querySelectorAll(".card-open[commandfor]").forEach(button => {
+    document.querySelectorAll(".card-open[commandfor], .hero-wall-open[commandfor]").forEach(button => {
         button.addEventListener("click", event => {
             const dialog = document.getElementById(button.getAttribute("commandfor"));
             if (!dialog) return;
             if (supportsCommands && !canMorph()) return; // the browser opens it itself
             event.preventDefault();
-            open(dialog);
+            const wallPicture = button.classList.contains("hero-wall-open") ? button.querySelector("img") : null;
+            open(dialog, wallPicture || pictureOf(dialog));
         });
     });
+
+    // The thesis demo loops on its card like a GIF, unless motion is turned down.
+    if (!motionOk()) {
+        document.querySelectorAll(".project-video-loop").forEach(video => {
+            video.removeAttribute("autoplay");
+            video.pause();
+        });
+    }
 
     dialogs.forEach(dialog => {
         dialog.querySelectorAll(".dialog-close, .dialog-done").forEach(closeButton => {
