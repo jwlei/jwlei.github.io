@@ -96,6 +96,7 @@ section {
 
 #lead-content {
     position: relative;   /* above the picture wall; its own layout is unchanged */
+    inset: auto;          /* styles.css still sets top/left: 50%, which would shift a positioned box */
     z-index: 1;
     width: fit-content;   /* only as wide as the text, so the wall beside it can be pointed at */
     max-width: 100%;
@@ -537,6 +538,7 @@ html.is-scrolled #lead-down:not(:focus-within) {
 
 .project-image {
     display: flex;
+    float: none;   /* styles.css floats it; harmless in a flex or grid parent, but it collapses a dialog's picture header */
     width: 100%;
     aspect-ratio: 4 / 3;
     height: auto;
