@@ -968,6 +968,24 @@
     background: var(--accent);
 }
 
+/* Phones: the project's links come straight after the title, on screen as the dialog opens (open, download or see the
+   source without scrolling). A shorter picture header leaves room for them. */
+@media (max-width: 760px) {
+    .dialog-hero .project-image {
+        height: clamp(170px, 28vh, 240px);
+    }
+
+    .dialog-main .project-links {
+        order: -1;
+        margin-top: 0;
+    }
+
+    .dialog-main .project-links a {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
 .dialog-credit a {
     color: var(--accent-strong);
 }

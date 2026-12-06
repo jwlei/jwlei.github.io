@@ -232,36 +232,10 @@ section {
     translate: 0 0;
 }
 
-/* Phones: the wall becomes a flat row of three pictures under the text. It stays in the page's flow (the hero is a
-   column there, in the phone rules further down), so longer text pushes it down instead of running into it. */
+/* Phones: no wall, only the text. Its pictures load lazily, so hidden here they are never downloaded. */
 @media (max-width: 760px) {
     .hero-wall {
-        position: relative;
-        top: auto;
-        right: auto;
-        order: 1;
-        width: 100%;
-        translate: none;
-        perspective: none;
-        -webkit-mask-image: none;
-        mask-image: none;
-    }
-
-    .hero-wall-grid {
-        gap: 14px;
-        transform: none;
-    }
-
-    .hero-wall-item:nth-child(3n + 2) {
-        translate: 0 14px;
-    }
-
-    .hero-wall-item:nth-child(n + 4) {
         display: none;
-    }
-
-    .hero-wall-open {
-        border-radius: 8px;
     }
 }
 
@@ -907,12 +881,6 @@ button:focus-visible,
     to { transform: translate3d(6px, 9px, 0); }
 }
 
-/* Smaller pictures sit closer together on phones, so they drift less. */
-@keyframes wall-drift-small {
-    from { transform: translate3d(-4px, -5px, 0); }
-    to { transform: translate3d(4px, 5px, 0); }
-}
-
 @keyframes intro-drop {
     from {
         opacity: 0;
@@ -1002,12 +970,6 @@ button:focus-visible,
     .hero-wall-item:nth-child(5) { animation-duration: 12s; animation-delay: -10s; }
     .hero-wall-item:nth-child(6) { animation-duration: 17s; animation-delay: -6s; }
 
-    @media (max-width: 760px) {
-        .hero-wall-item {
-            animation-name: wall-drift-small;
-        }
-    }
-
     /* Hold still while pointed at, so the picture is easy to click. */
     .hero-wall-item:hover {
         animation-play-state: paused;
@@ -1067,15 +1029,12 @@ button:focus-visible,
         right: 14px;
     }
 
-    /* Hero fills the first screen so projects start just below the fold: the text, then the row of pictures. */
+    /* Hero fills the first screen so projects start just below the fold */
     #lead-section {
         display: flex;
         min-height: 100vh;
         min-height: 100svh;
-        flex-direction: column;
-        justify-content: center;
         align-items: center;
-        gap: 40px;
         padding: 82px 22px 56px;
     }
 
