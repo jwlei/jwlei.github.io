@@ -1,35 +1,23 @@
-(function($) {
+(function setupPageBasics() {
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+    document.documentElement.classList.remove("no-js");
 
-    // Show current year
-    $("#current-year").text(new Date().getFullYear());
+    // One native smooth scroll. jQuery stepped scrollTop every few milliseconds while styles.css sets
+    // scroll-behavior: smooth, so each step started a new smooth scroll that the next step cut short: a stutter.
+    const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const scrollToY = top => window.scrollTo({ top, behavior: reducedMotion() ? "instant" : "smooth" });
 
-    // Remove no-js class
-    $('html').removeClass('no-js');
-
-    // Scroll to top
-    $('#to-top').click(function() {
-        animateScroll(0, 200);
-        document.getElementById('hero-heading').focus({preventScroll: true});
-    });
-    
-
-    // Scroll to first element
-    $('#lead-down button').click(function() {
-        var target = $('#lead-section').next()[0];
-        var scrollDistance = $(target).offset().top;
-        animateScroll(scrollDistance, 200);
-        target.focus({preventScroll: true});
+    document.getElementById("to-top")?.addEventListener("click", () => {
+        scrollToY(0);
+        document.getElementById("hero-heading").focus({ preventScroll: true });
     });
 
-    function animateScroll(position, duration) {
-        var reducedMotion = window.matchMedia &&
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        $('html, body').stop().animate({
-            scrollTop: position
-        }, reducedMotion ? 0 : duration);
-    }
-
-})(jQuery);
+    document.querySelector("#lead-down button")?.addEventListener("click", () => {
+        const target = document.getElementById("lead-section").nextElementSibling;
+        scrollToY(target.getBoundingClientRect().top + window.scrollY);
+        target.focus({ preventScroll: true });
+    });
+})();
 
 
 
@@ -373,17 +361,20 @@ function formatLocaleData() {
     });
 
     // On phones: a heading counts as stuck once its group has scrolled up under it (the backdrop fades in then).
+    // Measure every group first, then change classes. Toggling a class and then measuring the next group made the
+    // browser redo layout once per group, on every scroll frame.
     let queued = false;
     function updateStuck() {
         queued = false;
-        groups.forEach(group => {
+        const states = groups.map(group => {
             const head = group.querySelector(".group-head");
-            if (!head) return;
-            const top = group.getBoundingClientRect().top;
-            const stuck = phone.matches && top < -1 && !group.classList.contains("is-collapsed") &&
-                group.getBoundingClientRect().bottom > head.offsetHeight;
-            head.classList.toggle("is-stuck", stuck);
+            if (!head) return null;
+            const box = group.getBoundingClientRect();
+            const stuck = phone.matches && box.top < -1 && !group.classList.contains("is-collapsed") &&
+                box.bottom > head.offsetHeight;
+            return [head, stuck];
         });
+        states.forEach(state => state && state[0].classList.toggle("is-stuck", state[1]));
     }
     const queue = () => {
         if (!queued) {

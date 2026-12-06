@@ -158,7 +158,9 @@ section {
     text-align: left;
     cursor: pointer;
     pointer-events: auto;
-    transition: scale 450ms var(--intro-ease), box-shadow 300ms;
+    /* Only scale is animated: it runs on the compositor. The shadow switches on at once; animating it would repaint
+       the picture on every frame. */
+    transition: scale 450ms var(--intro-ease);
 }
 
 .hero-wall-open img {
@@ -169,11 +171,25 @@ section {
     object-fit: cover;
 }
 
-.hero-wall-open:hover,
+/* Hover only where there is a pointer: on a touch screen a tap would leave the picture enlarged after the dialog
+   closes. Keyboard focus shows the same state everywhere. */
 .hero-wall-open:focus-visible {
     z-index: 1;
     scale: 1.06;
     box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.8), 0 0 0 2px var(--accent);
+}
+
+@media (hover: hover) {
+    .hero-wall-open:hover {
+        z-index: 1;
+        scale: 1.06;
+        box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.8), 0 0 0 2px var(--accent);
+    }
+
+    .hero-wall-open:hover .hero-wall-tip {
+        opacity: 1;
+        translate: 0 0;
+    }
 }
 
 .hero-wall-open:focus-visible {
@@ -211,31 +227,41 @@ section {
     -webkit-line-clamp: 2;
 }
 
-.hero-wall-open:hover .hero-wall-tip,
 .hero-wall-open:focus-visible .hero-wall-tip {
     opacity: 1;
     translate: 0 0;
 }
 
-/* Phones: the wall becomes a band of three pictures under the text (the hero's bottom padding makes room for it,
-   in the phone rules further down). */
+/* Phones: the wall becomes a flat row of three pictures under the text. It stays in the page's flow (the hero is a
+   column there, in the phone rules further down), so longer text pushes it down instead of running into it. */
 @media (max-width: 760px) {
     .hero-wall {
+        position: relative;
         top: auto;
-        right: -12%;
-        bottom: 36px;
-        width: 116%;
+        right: auto;
+        order: 1;
+        width: 100%;
         translate: none;
-        -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-        mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+        perspective: none;
+        -webkit-mask-image: none;
+        mask-image: none;
     }
 
     .hero-wall-grid {
-        transform: rotateY(-12deg);
+        gap: 14px;
+        transform: none;
+    }
+
+    .hero-wall-item:nth-child(3n + 2) {
+        translate: 0 14px;
     }
 
     .hero-wall-item:nth-child(n + 4) {
         display: none;
+    }
+
+    .hero-wall-open {
+        border-radius: 8px;
     }
 }
 
@@ -337,6 +363,8 @@ section {
     font-size: 0.98rem;
     font-weight: 700;
     text-decoration: none;
+    /* styles.css animates "all", which also slides padding and size around when the screen crosses a breakpoint. */
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 #lead-content .btn-rounded:hover {
@@ -835,16 +863,17 @@ button:focus-visible,
     }
 }
 
+/* Every intro moves only opacity and transform, which the browser animates on the compositor, off the main thread
+   that is busy loading the page at the same moment. Blur filters and letter-spacing are redrawn or laid out again on
+   every frame, and a fill of "both" kept their last value for good. */
 @keyframes intro-rise {
     from {
         opacity: 0;
-        filter: blur(6px);
         transform: translateY(22px);
     }
 
     to {
         opacity: 1;
-        filter: blur(0);
         transform: none;
     }
 }
@@ -852,15 +881,11 @@ button:focus-visible,
 @keyframes intro-focus {
     from {
         opacity: 0;
-        filter: blur(14px);
-        letter-spacing: 0.02em;
         transform: translateY(18px) scale(0.97);
     }
 
     to {
         opacity: 1;
-        filter: blur(0);
-        letter-spacing: -0.07em;
         transform: none;
     }
 }
@@ -873,13 +898,19 @@ button:focus-visible,
 @keyframes wall-in {
     from {
         opacity: 0;
-        filter: brightness(0.3);
+        transform: scale(1.08);
     }
 }
 
 @keyframes wall-drift {
     from { transform: translate3d(-6px, -9px, 0); }
     to { transform: translate3d(6px, 9px, 0); }
+}
+
+/* Smaller pictures sit closer together on phones, so they drift less. */
+@keyframes wall-drift-small {
+    from { transform: translate3d(-4px, -5px, 0); }
+    to { transform: translate3d(4px, 5px, 0); }
 }
 
 @keyframes intro-drop {
@@ -958,8 +989,11 @@ button:focus-visible,
     .hero-wall-item:nth-child(5) img { animation-delay: 500ms; }
     .hero-wall-item:nth-child(6) img { animation-delay: 580ms; }
 
+    /* will-change puts each picture on its own layer from the start: the slow drift then moves by fractions of a pixel
+       instead of jumping a whole pixel at a time, and no layer is created mid-animation. */
     .hero-wall-item {
         animation: wall-drift 13s ease-in-out infinite alternate;
+        will-change: transform;
     }
 
     .hero-wall-item:nth-child(2) { animation-duration: 16s; animation-delay: -5s; }
@@ -967,6 +1001,12 @@ button:focus-visible,
     .hero-wall-item:nth-child(4) { animation-duration: 15s; animation-delay: -2s; }
     .hero-wall-item:nth-child(5) { animation-duration: 12s; animation-delay: -10s; }
     .hero-wall-item:nth-child(6) { animation-duration: 17s; animation-delay: -6s; }
+
+    @media (max-width: 760px) {
+        .hero-wall-item {
+            animation-name: wall-drift-small;
+        }
+    }
 
     /* Hold still while pointed at, so the picture is easy to click. */
     .hero-wall-item:hover {
@@ -1027,13 +1067,16 @@ button:focus-visible,
         right: 14px;
     }
 
-    /* Hero fills the first screen so projects start just below the fold */
+    /* Hero fills the first screen so projects start just below the fold: the text, then the row of pictures. */
     #lead-section {
         display: flex;
         min-height: 100vh;
         min-height: 100svh;
+        flex-direction: column;
+        justify-content: center;
         align-items: center;
-        padding: 82px 22px calc(96px + 22vw);   /* room for the picture band */
+        gap: 40px;
+        padding: 82px 22px 56px;
     }
 
     #lead {

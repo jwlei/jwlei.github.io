@@ -138,19 +138,21 @@
         left: calc(50% - 50vw);
         z-index: -1;
         background: linear-gradient(to bottom, rgba(13, 17, 23, 0.82), rgba(13, 17, 23, 0.55) 70%, rgba(13, 17, 23, 0));
-        -webkit-backdrop-filter: blur(0);
-        backdrop-filter: blur(0);
         -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
         mask-image: linear-gradient(to bottom, #000 65%, transparent);
         opacity: 0;
         pointer-events: none;
-        transition: opacity 280ms var(--ease), backdrop-filter 420ms var(--ease), -webkit-backdrop-filter 420ms var(--ease);
+        /* Unsticking: fade out first, then drop the blur (a 0s step once the fade is done). */
+        transition: opacity 280ms var(--ease), -webkit-backdrop-filter 0s 280ms, backdrop-filter 0s 280ms;
     }
 
+    /* The blur is only on while stuck (no blur pass while hidden), and it never animates its radius: the fade in
+       opacity carries the change, on the compositor. */
     .group-head.is-stuck::before {
         -webkit-backdrop-filter: blur(12px);
         backdrop-filter: blur(12px);
         opacity: 1;
+        transition: opacity 280ms var(--ease);
     }
 
     .group-toggle {
@@ -286,11 +288,16 @@
 
 .project-card {
     position: relative;
+    isolation: isolate;   /* keeps the glow below (z-index: -1) inside the card, not behind the page */
     min-width: 0;
 }
 
+/* No backdrop blur: behind the cards is a smooth gradient, so it looked the same, yet it was blurred again on every
+   frame a card moved and on every scroll. isolation keeps the stacking context the blur used to create: the featured
+   cards' picture (z-index: -1) stays inside the card. */
 .card-inner {
     position: relative;
+    isolation: isolate;
     display: flex;
     height: 100%;
     flex-direction: column;
@@ -298,9 +305,23 @@
     border: 1px solid var(--line);
     border-radius: 14px;
     background: var(--glass);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    transition: transform 350ms var(--ease), border-color 250ms, box-shadow 350ms var(--ease);
+    transition: transform 350ms var(--ease);
+}
+
+/* The coloured glow under a lifted card is a layer of its own that fades and lifts with the card: opacity and
+   transform animate on the compositor, where a box-shadow transition repaints the whole card on every frame. */
+.project-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 14px;
+    box-shadow:
+        0 18px 50px -18px color-mix(in srgb, var(--c) 45%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 350ms var(--ease), transform 350ms var(--ease);
 }
 
 /* category line along the top edge; grows on hover */
@@ -317,18 +338,35 @@
     transition: width 450ms var(--ease);
 }
 
-.card-inner:hover,
+/* Lifted by keyboard focus anywhere, by hover only where there is a pointer (a tap would leave it stuck lifted). */
 .card-inner:focus-within {
     border-color: color-mix(in srgb, var(--c) 55%, transparent);
-    box-shadow:
-        0 18px 50px -18px color-mix(in srgb, var(--c) 45%, transparent),
-        0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent);
     transform: translateY(-6px);
 }
 
-.card-inner:hover::before,
+.project-card:focus-within::after {
+    opacity: 1;
+    transform: translateY(-6px);
+}
+
 .card-inner:focus-within::before {
     width: 100%;
+}
+
+@media (hover: hover) {
+    .card-inner:hover {
+        border-color: color-mix(in srgb, var(--c) 55%, transparent);
+        transform: translateY(-6px);
+    }
+
+    .project-card:hover::after {
+        opacity: 1;
+        transform: translateY(-6px);
+    }
+
+    .card-inner:hover::before {
+        width: 100%;
+    }
 }
 
 .project-card .project-image {
@@ -340,9 +378,15 @@
     transition: transform 600ms var(--ease);
 }
 
-.card-inner:hover .project-image img,
-.card-inner:hover .project-image .tycoon-neon {
-    transform: scale(1.05);
+@media (hover: hover) {
+    .card-inner:hover .project-image img,
+    .card-inner:hover .project-image .tycoon-neon {
+        transform: scale(1.05);
+    }
+
+    .card-inner:hover .card-more {
+        transform: translateX(4px);
+    }
 }
 
 .project-image.project-image-video {
@@ -451,10 +495,6 @@
     transition: transform 300ms var(--ease);
 }
 
-.card-inner:hover .card-more {
-    transform: translateX(4px);
-}
-
 .status {
     display: inline-flex;
     align-items: center;
@@ -534,9 +574,9 @@
     overflow: hidden;   /* the body scrolls, not the dialog: the close bar stays put below it */
     border: 1px solid var(--line);
     border-radius: 20px;
+    /* 97% opaque over a backdrop that is already dark and blurred: a blur of its own showed nothing, but it had to be
+       redone on every frame of the opening slide. */
     background: var(--glass-strong);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
     color: var(--text);
     box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
     opacity: 0;
@@ -562,30 +602,27 @@
     }
 }
 
+/* The page behind an open project: dark and out of focus, so only the dialog reads. The blur stays the same and the
+   whole layer fades in: opacity runs on the compositor, while a changing blur radius had to be recomputed on the main
+   thread for every frame. */
 .project-dialog::backdrop {
-    background: rgba(1, 4, 9, 0);
-    -webkit-backdrop-filter: blur(0);
-    backdrop-filter: blur(0);
+    background: rgba(1, 4, 9, 0.82);
+    -webkit-backdrop-filter: blur(14px) saturate(0.7);
+    backdrop-filter: blur(14px) saturate(0.7);
+    opacity: 0;
     transition:
-        background-color 300ms,
-        backdrop-filter 400ms var(--ease),
-        -webkit-backdrop-filter 400ms var(--ease),
+        opacity 350ms var(--ease),
         overlay 400ms allow-discrete,
         display 400ms allow-discrete;
 }
 
-/* The page behind an open project: dark and out of focus, so only the dialog reads. */
 .project-dialog[open]::backdrop {
-    background: rgba(1, 4, 9, 0.82);
-    -webkit-backdrop-filter: blur(14px) saturate(0.7);
-    backdrop-filter: blur(14px) saturate(0.7);
+    opacity: 1;
 }
 
 @starting-style {
     .project-dialog[open]::backdrop {
-        background: rgba(1, 4, 9, 0);
-        -webkit-backdrop-filter: blur(0);
-        backdrop-filter: blur(0);
+        opacity: 0;
     }
 }
 
