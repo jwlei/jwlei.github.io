@@ -8,7 +8,7 @@
     --border: #343a44;
     --text: #ece8e1;
     --text-soft: #d6d1c9;
-    --muted: #a39e97;          /* 6.9:1 on --page, 5.9:1 on the dialog */
+    --muted: #a39e97;          /* 6.9:1 on --page, 5.05:1 on the dialog */
     --accent: #f2b45a;
     --accent-strong: #ffcd85;
     --on-accent: #111418;      /* text on an accent-filled button */
@@ -111,12 +111,16 @@ section {
     overflow-x: clip;
 }
 
+/* The mask clips everything drawn outside this box, so the padding is room for what reaches past the grid: the
+   lowered middle column, the drift, the near side of the tilt, and a picture's hover zoom and shadow. right: 0 keeps
+   the whole wall on screen (the hero clips sideways overflow). */
 .hero-wall {
     position: absolute;
     top: 50%;
-    right: -8%;
+    right: 0;
     z-index: 0;
-    width: 58%;
+    width: 60%;
+    padding: 72px 56px 72px 0;
     translate: 0 -50%;
     perspective: 1800px;
     pointer-events: none;
@@ -230,6 +234,20 @@ section {
 .hero-wall-open:focus-visible .hero-wall-tip {
     opacity: 1;
     translate: 0 0;
+}
+
+/* Touch screens can't hover, so each picture always shows its project's name (the one-line summary is left out to
+   keep the pictures visible). */
+@media (hover: none) {
+    .hero-wall-tip {
+        padding: 22px 10px 8px;
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    .hero-wall-tip > span {
+        display: none;
+    }
 }
 
 /* Phones: no wall, only the text. Its pictures load lazily, so hidden here they are never downloaded. */

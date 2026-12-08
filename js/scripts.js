@@ -31,7 +31,9 @@
 // -----------------------------------------------------------------------------------
 // LANGUAGE
 // -----------------------------------------------------------------------------------
-const defaultLocale = 'no';
+// English is the default; Norwegian is ?lang=no. The HTML itself is written in Norwegian, so the text stays hidden
+// (class i18n-pending, set by the script in <head>) until the chosen language is in place.
+const defaultLocale = 'en';
 const supportedLocales = ['en', 'no'];
 // The active locale
 let locale;
@@ -42,7 +44,9 @@ let translations = {};
 // When the page content is ready...
 document.addEventListener("DOMContentLoaded", () => {
     const requestedLocale = new URLSearchParams(window.location.search).get("lang");
-    setLocale(isSupported(requestedLocale) ? requestedLocale : defaultLocale);
+    setLocale(isSupported(requestedLocale) ? requestedLocale : defaultLocale)
+        .catch(error => console.error(error))
+        .finally(() => document.documentElement.classList.remove("i18n-pending"));
 });
 
 
@@ -72,14 +76,14 @@ async function setLocale(newLocale) {
     });
 
     const pageUrl = new URL(window.location.href);
-    if (newLocale === "en") {
-        pageUrl.searchParams.set("lang", "en");
-    } else {
+    if (newLocale === defaultLocale) {
         pageUrl.searchParams.delete("lang");
+    } else {
+        pageUrl.searchParams.set("lang", newLocale);
     }
     window.history.replaceState(null, "", `${pageUrl.pathname}${pageUrl.search}${pageUrl.hash}`);
 
-    const canonicalUrl = `${pageUrl.origin}${pageUrl.pathname}${newLocale === "en" ? "?lang=en" : ""}`;
+    const canonicalUrl = `${pageUrl.origin}${pageUrl.pathname}${newLocale === defaultLocale ? "" : `?lang=${newLocale}`}`;
     document.querySelector('link[rel="canonical"]').setAttribute("href", canonicalUrl);
     document.querySelector('meta[property="og:url"]').setAttribute("content", canonicalUrl);
 

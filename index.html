@@ -5,27 +5,47 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111418" />
-    <meta name="description" content="Se prosjektene til Joachim Leiros: nettspill, spillmodifikasjoner og programvare for dyrelivsgjenkjenning. Les om erfaring, teknologier og CV." i18n-content="meta-description" />
+    <meta name="description" content="Explore projects by Joachim Leiros, Senior Project Consultant at Hansen Technologies: browser games, game mods, and wildlife detection software." i18n-content="meta-description" />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
-      <meta property="og:locale" content="nb_NO" i18n-content="og-locale" />
+      <meta property="og:locale" content="en_US" i18n-content="og-locale" />
     <meta property="og:site_name" content="Joachim Leiros" />
     <meta property="og:url" content="https://www.jleiros.com/" />
-    <meta property="og:title" content="Joachim Leiros – programvareutvikler | Prosjekter og CV" i18n-content="title" />
-    <meta property="og:description" content="Se prosjektene til Joachim Leiros: nettspill, spillmodifikasjoner og programvare for dyrelivsgjenkjenning." i18n-content="meta-description" />
+    <meta property="og:title" content="Joachim Leiros – Software Engineer | Projects and CV" i18n-content="title" />
+    <meta property="og:description" content="Explore projects by Joachim Leiros, Senior Project Consultant at Hansen Technologies: browser games, game mods, and wildlife detection software." i18n-content="meta-description" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Joachim Leiros – programvareutvikler | Prosjekter og CV" i18n-content="title" />
-    <meta name="twitter:description" content="Se prosjektene til Joachim Leiros: nettspill, spillmodifikasjoner og programvare for dyrelivsgjenkjenning." i18n-content="meta-description" />
+    <meta name="twitter:title" content="Joachim Leiros – Software Engineer | Projects and CV" i18n-content="title" />
+    <meta name="twitter:description" content="Explore projects by Joachim Leiros, Senior Project Consultant at Hansen Technologies: browser games, game mods, and wildlife detection software." i18n-content="meta-description" />
 
-    <title i18n-key="title">Joachim Leiros – programvareutvikler | Prosjekter og CV</title>
+    <title i18n-key="title">Joachim Leiros – Software Engineer | Projects and CV</title>
 
+    <!-- English is the default, but the HTML is written in Norwegian: hide the text that will be translated until
+         js/scripts.js has put the chosen language in place (it removes the class), so English visitors never see
+         Norwegian first. The translation starts downloading now, and the text shows after 3 s whatever happens. -->
+    <script>
+        (function () {
+            if (new URLSearchParams(location.search).get("lang") === "no") return;
+            var root = document.documentElement;
+            root.classList.add("i18n-pending");
+            var preload = document.createElement("link");
+            preload.rel = "preload";
+            preload.as = "fetch";
+            preload.crossOrigin = "anonymous";
+            preload.href = "/language/en.json";
+            document.head.appendChild(preload);
+            setTimeout(function () { root.classList.remove("i18n-pending"); }, 3000);
+        })();
+    </script>
+    <style>
+        .i18n-pending [i18n-key] { visibility: hidden; }
+    </style>
     <link rel="apple-touch-icon" sizes="180x180" href="/media/images/icons/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/media/images/icons/favicon.svg" />
     <link rel="manifest" href="/media/images/icons/site.web-manifest" />
     <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900&display=swap" rel="stylesheet" />
     <link rel="canonical" href="https://www.jleiros.com/" />
-    <link rel="alternate" href="https://www.jleiros.com/" hreflang="nb" />
-    <link rel="alternate" href="https://www.jleiros.com/?lang=en" hreflang="en" />
+    <link rel="alternate" href="https://www.jleiros.com/" hreflang="en" />
+    <link rel="alternate" href="https://www.jleiros.com/?lang=no" hreflang="nb" />
     <link rel="alternate" href="https://www.jleiros.com/" hreflang="x-default" />
     <link href="css/bootstrap.min.css" rel="stylesheet" />
     <link href="css/styles.css" rel="stylesheet" />

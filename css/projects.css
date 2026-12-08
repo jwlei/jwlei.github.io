@@ -5,9 +5,9 @@
 #projects {
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
     --glass: rgba(26, 30, 36, 0.78);
-    --glass-strong: rgba(32, 36, 43, 0.97); /* #20242b: muted text 5.9:1 */
+    --glass-strong: rgba(42, 47, 56, 0.98); /* #2a2f38, a step lighter than the page so the dialog stands apart: muted text 5.05:1 */
     --line: rgba(236, 232, 225, 0.1);
-    --control: #78726b;   /* 3.3:1 against the dialog, enough for a control edge */
+    --control: #837d76;   /* 3.3:1 against the dialog, enough for a control edge */
     /* styles.css still styles #projects as a grey inline-flex panel; this undoes it */
     display: block;
     width: 100%;
@@ -664,7 +664,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(17, 20, 24, 0) 35%, rgba(32, 36, 43, 0.97) 100%);
+    background: linear-gradient(180deg, rgba(17, 20, 24, 0) 35%, rgba(42, 47, 56, 0.98) 100%);   /* ends in the dialog's colour */
     pointer-events: none;
 }
 
