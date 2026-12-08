@@ -8,7 +8,7 @@
     --border: #343a44;
     --text: #ece8e1;
     --text-soft: #d6d1c9;
-    --muted: #a39e97;          /* 6.9:1 on --page, 5.05:1 on the dialog */
+    --muted: #a39e97;          /* 6.9:1 on --page (the dialog sets a lighter one of its own) */
     --accent: #f2b45a;
     --accent-strong: #ffcd85;
     --on-accent: #111418;      /* text on an accent-filled button */

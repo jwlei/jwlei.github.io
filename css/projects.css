@@ -5,9 +5,9 @@
 #projects {
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
     --glass: rgba(26, 30, 36, 0.78);
-    --glass-strong: rgba(42, 47, 56, 0.98); /* #2a2f38, a step lighter than the page so the dialog stands apart: muted text 5.05:1 */
+    --glass-strong: rgba(52, 58, 69, 0.98); /* #343a45: clearly lighter than the darkened page, so the dialog stands apart */
     --line: rgba(236, 232, 225, 0.1);
-    --control: #837d76;   /* 3.3:1 against the dialog, enough for a control edge */
+    --control: #918b83;   /* 3.4:1 against the dialog, enough for a control edge */
     /* styles.css still styles #projects as a grey inline-flex panel; this undoes it */
     display: block;
     width: 100%;
@@ -572,12 +572,15 @@
     max-height: calc(100dvh - 32px);
     padding: 0;
     overflow: hidden;   /* the body scrolls, not the dialog: the close bar stays put below it */
-    border: 1px solid var(--line);
+    /* A light edge, 3.4:1 against the darkened page, so the dialog's outline is clear. */
+    border: 1px solid rgba(236, 232, 225, 0.24);
     border-radius: 20px;
-    /* 97% opaque over a backdrop that is already dark and blurred: a blur of its own showed nothing, but it had to be
-       redone on every frame of the opening slide. */
+    /* Opaque enough that no blur of its own is needed: one would show nothing over the blurred backdrop, but it had
+       to be redone on every frame of the opening slide. */
     background: var(--glass-strong);
     color: var(--text);
+    /* The page's muted grey is 4.3:1 on this lighter background; this one is 5.2:1. */
+    --muted: #b3aea7;
     box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
     opacity: 0;
     transform: translateY(16px) scale(0.97);
@@ -664,7 +667,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(17, 20, 24, 0) 35%, rgba(42, 47, 56, 0.98) 100%);   /* ends in the dialog's colour */
+    background: linear-gradient(180deg, rgba(17, 20, 24, 0) 35%, rgba(52, 58, 69, 0.98) 100%);   /* ends in the dialog's colour */
     pointer-events: none;
 }
 
@@ -742,7 +745,7 @@
     padding: 0 22px;
     border: 1px solid var(--control);
     border-radius: 999px;
-    background: var(--surface-raised);
+    background: rgba(236, 232, 225, 0.06);   /* a tint of the dialog, not the page's darker surface */
     color: var(--text);
     font: inherit;
     font-size: 0.85rem;
@@ -753,7 +756,7 @@
 
 .dialog-done:hover {
     border-color: var(--accent-strong);
-    background: var(--surface-hover);
+    background: rgba(236, 232, 225, 0.12);
 }
 
 /* Content fades out at the top and bottom edges as it scrolls past them. Each edge fades only while there is more
@@ -953,7 +956,7 @@
 
 .project-dialog .project-links a:hover {
     border-color: var(--accent-strong);
-    background: var(--surface-raised);
+    background: rgba(236, 232, 225, 0.08);
     transform: translateY(-1px);
 }
 
