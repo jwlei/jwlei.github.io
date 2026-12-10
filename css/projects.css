@@ -25,6 +25,7 @@
 .c-mod { --c: #e8925a; }
 .c-garden { --c: #7ad69a; }
 .c-desktop { --c: #ffcf9e; }
+.c-mobile { --c: #c9a8ff; }
 .c-other { --c: var(--accent); }
 
 /* ---------- category blocks: each starts on its own row ---------- */
@@ -226,6 +227,11 @@
     .featured-cards > li:nth-child(4n + 2),
     .featured-cards > li:nth-child(4n + 3) {
         grid-column: span 5;
+    }
+
+    /* An odd card out in the last row fills it instead of leaving a gap. */
+    .featured-cards > li:last-child:nth-child(4n + 1) {
+        grid-column: span 12;
     }
 
     .featured-cards .card-inner {

@@ -472,6 +472,12 @@ section {
         linear-gradient(135deg, #241a22, #111418);
 }
 
+.project-image.project-image-nebula {
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(176, 102, 255, 0.2), transparent 70%),
+        linear-gradient(135deg, #1a1228, #0c0a12);
+}
+
 .project-image.project-image-markitdown img,
 .project-image.project-image-projects-start-page img {
     padding: 22px;

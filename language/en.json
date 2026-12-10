@@ -107,6 +107,7 @@
   "pc-playbridge-feature-3": "Settings and setup work with a controller from the couch, and everything it changes can be undone.",
   "pc-playbridge-platform": "Windows PC with a TV over HDMI",
   "project-download-link": "Download for Windows",
+  "project-download-apk-link": "Download the APK",
   "pc-llm-host-long": "Drop GGUF models in a folder and chat with them from any device on your Tailscale network. The models run on your own GPU through llama.cpp, so nothing is sent to a cloud service. It started as the chat in gen-center and now runs on its own.",
   "pc-llm-host-feature-1": "Loads the model on the first message and gives the GPU back after ten minutes idle.",
   "pc-llm-host-feature-2": "Streamed Markdown replies, images for models that can see, and a context window meter.",
@@ -131,5 +132,12 @@
   "pc-deepfield-platform": "Browser (WebGL)",
   "pc-hivemind-platform": "Browser",
   "pc-breachline-platform": "Browser",
+  "group-mobile": "Mobile apps",
+  "pc-nebula-short": "An Android home screen with no ads or tracking. Other apps and edge gestures can open search, the app drawer and more.",
+  "pc-nebula-long": "Nebula is a fork of the Supernova launcher. It follows Supernova's updates and installs as its own app, so both can sit on your phone at once. Like Supernova, it has no ads, no tracking and no internet access.",
+  "pc-nebula-feature-1": "Tasker, edge gestures and Quick Settings tiles can open search, the app drawer, the feed or notifications.",
+  "pc-nebula-feature-2": "A Search shortcut when you long-press the app icon, and a picker that makes home-screen shortcuts for each action.",
+  "pc-nebula-feature-3": "Bring your Supernova setup across by exporting a backup there and importing it in Nebula.",
+  "pc-nebula-platform": "Android",
   "meta-reception": "What players say"
 }

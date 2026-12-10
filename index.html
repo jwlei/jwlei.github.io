@@ -158,6 +158,21 @@
             </div>
             <div class="project-featured">
                 <ul class="project-cards featured-cards">
+                <li class="project-card c-mobile" id="project-nebula-launcher">
+                    <article class="card-inner" aria-labelledby="pc-nebula-title">
+                        <div class="project-image project-image-nebula">
+                            <img src="/media/projects/nebula.webp" alt="" width="1280" height="720" loading="lazy" />
+                        </div>
+                        <div class="card-body">
+                            <p class="card-top"><span class="card-cat" i18n-key="group-mobile">Mobilapper</span><span class="card-year">2026</span></p>
+                            <h4 id="pc-nebula-title"><button type="button" class="card-open" command="show-modal" commandfor="dlg-nebula" aria-haspopup="dialog">Nebula</button></h4>
+                            <p class="card-short" i18n-key="pc-nebula-short">En Android-hjemskjerm uten reklame eller sporing. Andre apper og kantbevegelser kan åpne søk, appskuffen og mer.</p>
+                            <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #a97bff"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #a97bff">Kotlin <data value="0.9996" data-percent>100%</data></li></ul>
+                            <p class="card-foot"><span class="status status-beta" i18n-key="status-beta">Beta</span><span class="card-more" aria-hidden="true"><span i18n-key="card-more">Mer</span> →</span></p>
+                        </div>
+                    </article>
+                </li>
                 <li class="project-card c-web" id="project-norwegian-tycoon">
                     <article class="card-inner" aria-labelledby="pc-tycoon-title">
                         <div class="project-image">
@@ -473,7 +488,40 @@
                 <button type="button" class="dialog-done" command="close" commandfor="dlg-gen-center" i18n-key="garden-close">Lukk</button>
             </div>
         </dialog>
-        <dialog class="project-dialog c-ai" id="dlg-llm-host" aria-labelledby="dlg-llm-host-title" data-card="project-local-llm-host">
+        <dialog class="project-dialog c-mobile" id="dlg-nebula" aria-labelledby="dlg-nebula-title" data-card="project-nebula-launcher">
+            <div class="dialog-body">
+                <button type="button" class="dialog-close" command="close" commandfor="dlg-nebula" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
+                <div class="dialog-hero">
+                    <div data-morph-target class="project-image project-image-nebula">
+                            <img src="/media/projects/nebula.webp" alt="" width="1280" height="720" loading="lazy" />
+                        </div>
+                    <div class="dialog-title">
+                        <p class="dialog-kicker"><span i18n-key="group-mobile">Mobilapper</span> · 2026</p>
+                        <h3 id="dlg-nebula-title">Nebula</h3>
+                    </div>
+                </div>
+                <div class="dialog-cols">
+                    <div class="dialog-main">
+                        <p class="dialog-long" i18n-key="pc-nebula-long">Nebula er en fork av hjemskjermen Supernova. Den følger oppdateringene til Supernova og installeres som en egen app, så begge kan ligge på telefonen samtidig. Som Supernova har den ingen reklame, ingen sporing og ingen internettilgang.</p>
+                    <h4 class="dialog-sub" i18n-key="meta-features">Høydepunkter</h4>
+                    <ul class="dialog-features"><li i18n-key="pc-nebula-feature-1">Tasker, kantbevegelser og hurtiginnstillinger kan åpne søk, appskuffen, feeden eller varslene.</li><li i18n-key="pc-nebula-feature-2">En søkesnarvei når du holder inne app-ikonet, og en velger som lager snarveier på hjemskjermen for hver handling.</li><li i18n-key="pc-nebula-feature-3">Ta med oppsettet fra Supernova ved å eksportere en sikkerhetskopi der og importere den i Nebula.</li></ul>
+                    <div class="project-links"><a class="project-play-link" href="https://github.com/jwlei/nebula-launcher/releases/latest" target="_blank" rel="noopener noreferrer"><span i18n-key="project-download-apk-link">Last ned APK</span><span class="visually-hidden"> – Nebula</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span></a><a href="https://github.com/jwlei/nebula-launcher" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – Nebula</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="dialog-side">
+                        <dl class="meta-grid"><div><dt i18n-key="meta-started">Startet</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-updated">Sist oppdatert</dt><dd><time datetime="2026-12" data-month>2026-12</time></dd></div><div><dt i18n-key="meta-status">Status</dt><dd i18n-key="status-live">Live</dd></div><div><dt i18n-key="meta-platform">Kjører på</dt><dd i18n-key="pc-nebula-platform">Android</dd></div><div><dt i18n-key="meta-license">Lisens</dt><dd>AGPL-3.0</dd></div></dl>
+                        <p class="dialog-sub" i18n-key="meta-stack">Bygget med</p>
+                        <p class="dialog-stack">Kotlin · Android SDK · DataStore · Gradle</p>
+                        <p class="dialog-sub" i18n-key="meta-languages">Språk i koden</p>
+                    <div class="lang-bar" aria-hidden="true"><span style="--w: 100.0%; --lc: #a97bff"></span></div>
+                            <ul class="lang-legend"><li style="--lc: #a97bff">Kotlin <data value="0.9996" data-percent>100%</data></li></ul>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-foot">
+                <button type="button" class="dialog-done" command="close" commandfor="dlg-nebula" i18n-key="garden-close">Lukk</button>
+            </div>
+        </dialog>
+        <dialog class="project-dialog c-ai" id="dlg-llm-host"aria-labelledby="dlg-llm-host-title" data-card="project-local-llm-host">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-llm-host" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
                 <div class="dialog-hero">

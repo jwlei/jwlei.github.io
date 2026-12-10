@@ -107,6 +107,7 @@
   "pc-playbridge-feature-3": "Innstillinger og oppsett kan brukes med håndkontroll fra sofaen, og alt programmet endrer kan angres.",
   "pc-playbridge-platform": "Windows-PC med TV over HDMI",
   "project-download-link": "Last ned for Windows",
+  "project-download-apk-link": "Last ned APK",
   "pc-llm-host-long": "Legg GGUF-modeller i en mappe og chat med dem fra hvilken som helst enhet i Tailscale-nettverket ditt. Modellene kjører på ditt eget skjermkort gjennom llama.cpp, så ingenting sendes til en skytjeneste. Den startet som chatten i gen-center og står nå på egne bein.",
   "pc-llm-host-feature-1": "Laster modellen ved første melding og gir skjermkortet tilbake etter ti minutter uten bruk.",
   "pc-llm-host-feature-2": "Strømmede svar med Markdown, bilder til modeller som kan se, og en måler for kontekstvinduet.",
@@ -131,5 +132,12 @@
   "pc-deepfield-platform": "Nettleser (WebGL)",
   "pc-hivemind-platform": "Nettleser",
   "pc-breachline-platform": "Nettleser",
+  "group-mobile": "Mobilapper",
+  "pc-nebula-short": "En Android-hjemskjerm uten reklame eller sporing. Andre apper og kantbevegelser kan åpne søk, appskuffen og mer.",
+  "pc-nebula-long": "Nebula er en fork av hjemskjermen Supernova. Den følger oppdateringene til Supernova og installeres som en egen app, så begge kan ligge på telefonen samtidig. Som Supernova har den ingen reklame, ingen sporing og ingen internettilgang.",
+  "pc-nebula-feature-1": "Tasker, kantbevegelser og hurtiginnstillinger kan åpne søk, appskuffen, feeden eller varslene.",
+  "pc-nebula-feature-2": "En søkesnarvei når du holder inne app-ikonet, og en velger som lager snarveier på hjemskjermen for hver handling.",
+  "pc-nebula-feature-3": "Ta med oppsettet fra Supernova ved å eksportere en sikkerhetskopi der og importere den i Nebula.",
+  "pc-nebula-platform": "Android",
   "meta-reception": "Hva spillerne sier"
 }
