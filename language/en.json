@@ -133,11 +133,11 @@
   "pc-hivemind-platform": "Browser",
   "pc-breachline-platform": "Browser",
   "group-mobile": "Mobile apps",
-  "pc-nebula-short": "An Android home screen with no ads or tracking. Other apps and edge gestures can open search, the app drawer and more.",
-  "pc-nebula-long": "Nebula is a fork of the Supernova launcher. It follows Supernova's updates and installs as its own app, so both can sit on your phone at once. Like Supernova, it has no ads, no tracking and no internet access.",
-  "pc-nebula-feature-1": "Tasker, edge gestures and Quick Settings tiles can open search, the app drawer, the feed or notifications.",
-  "pc-nebula-feature-2": "A Search shortcut when you long-press the app icon, and a picker that makes home-screen shortcuts for each action.",
-  "pc-nebula-feature-3": "Bring your Supernova setup across by exporting a backup there and importing it in Nebula.",
+  "pc-nebula-short": "A privacy-first, feature-packed Android launcher. Fork of Supernova.",
+  "pc-nebula-long": "Nebula is an Android launcher built on Supernova that puts privacy and customization first. It has no ads, no tracking and no internet access, and it follows and expands on Supernova.",
+  "pc-nebula-feature-1": "Search by index: tap a first letter at the bottom of the drawer, then tap the app.",
+  "pc-nebula-feature-2": "Exposed app shortcuts: Tasker, edge gestures and Quick Settings tiles can open search, the drawer, the feed or notifications.",
+  "pc-nebula-feature-3": "Blur behind the dock, folders, drawer, menus, search bar and feed cards.",
   "pc-nebula-platform": "Android",
   "meta-reception": "What players say"
 }

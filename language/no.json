@@ -133,11 +133,11 @@
   "pc-hivemind-platform": "Nettleser",
   "pc-breachline-platform": "Nettleser",
   "group-mobile": "Mobilapper",
-  "pc-nebula-short": "En Android-hjemskjerm uten reklame eller sporing. Andre apper og kantbevegelser kan åpne søk, appskuffen og mer.",
-  "pc-nebula-long": "Nebula er en fork av hjemskjermen Supernova. Den følger oppdateringene til Supernova og installeres som en egen app, så begge kan ligge på telefonen samtidig. Som Supernova har den ingen reklame, ingen sporing og ingen internettilgang.",
-  "pc-nebula-feature-1": "Tasker, kantbevegelser og hurtiginnstillinger kan åpne søk, appskuffen, feeden eller varslene.",
-  "pc-nebula-feature-2": "En søkesnarvei når du holder inne app-ikonet, og en velger som lager snarveier på hjemskjermen for hver handling.",
-  "pc-nebula-feature-3": "Ta med oppsettet fra Supernova ved å eksportere en sikkerhetskopi der og importere den i Nebula.",
+  "pc-nebula-short": "En Android-launcher med personvern først og fullpakket med funksjoner. Fork av Supernova.",
+  "pc-nebula-long": "Nebula er en Android-launcher bygget på Supernova, med personvern og tilpasning i første rekke. Den har ingen reklame, ingen sporing og ingen internettilgang, og den følger og bygger videre på Supernova.",
+  "pc-nebula-feature-1": "Indekssøk: trykk på en forbokstav nederst i appskuffen, og trykk så på appen.",
+  "pc-nebula-feature-2": "Åpne app-snarveier: Tasker, kantbevegelser og hurtiginnstillinger kan åpne søk, appskuffen, feeden eller varslene.",
+  "pc-nebula-feature-3": "Blur bak dokken, mapper, appskuffen, menyer, søkefeltet og kortene i feeden.",
   "pc-nebula-platform": "Android",
   "meta-reception": "Hva spillerne sier"
 }
