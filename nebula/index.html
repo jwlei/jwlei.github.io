@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A081C" />
+    <meta name="description" content="Nebula is a free Android home screen: tap a letter to find any app, color it from your wallpaper, and pick from eleven ready-made looks. No ads, no tracking, no internet access." />
+    <meta property="og:title" content="Nebula, an Android launcher" />
+    <meta property="og:description" content="Tap a letter, there's your app. Material You colors, eleven presets, any icon pack. No ads, no tracking." />
+    <meta property="og:image" content="https://www.jleiros.com/nebula/media/h_5.webp" />
+    <title>Nebula · Android launcher</title>
+    <link rel="icon" type="image/svg+xml" href="/media/images/icons/favicon.svg" />
+    <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="nebula.css" />
+</head>
+<body>
+    <nav class="rail" aria-label="Sections">
+        <a href="#index" title="Search by index">I</a>
+        <a href="#material" title="Material You">M</a>
+        <a href="#presets" title="Presets">P</a>
+        <a href="#yours" title="Make it yours">Y</a>
+        <a href="#styles" title="Launcher styles">L</a>
+        <a href="#start" title="First run">F</a>
+        <a href="#get" title="Get Nebula">G</a>
+    </nav>
+
+    <header class="top">
+        <a class="back" href="/#garden-section">← jleiros.com</a>
+        <a class="top-get" href="https://github.com/jwlei/nebula-launcher/releases/latest">Download</a>
+    </header>
+
+    <main>
+        <section class="hero" id="index" aria-labelledby="hero-title">
+            <div class="hero-text">
+                <p class="wordmark"><img src="nebula-mark.svg" alt="" width="44" height="44" /> Nebula</p>
+                <h1 id="hero-title">Tap a letter.<br />There's your&nbsp;app.</h1>
+                <p class="lede">Search by index puts the alphabet under your thumb. Tap S and you see only the apps that start with S, laid out big enough to hit without looking. No typing, no keyboard, no scrolling through a drawer.</p>
+                <p class="cta">
+                    <a class="button" href="https://github.com/jwlei/nebula-launcher/releases/latest">Get the APK</a>
+                    <a class="button ghost" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/jwlei/nebula-launcher">Add to Obtainium</a>
+                </p>
+                <p class="fine">Free and open source. No ads, no tracking, no internet access.</p>
+            </div>
+            <figure class="phone phone-hero">
+                <video data-auto muted loop playsinline preload="metadata" poster="media/index_search_poster.webp" aria-label="Opening Search by index from the app drawer and tapping S, M, G and B to see each letter's apps">
+                    <source src="media/index_search.webm" type="video/webm" />
+                    <source src="media/index_search.mp4" type="video/mp4" />
+                </video>
+            </figure>
+        </section>
+
+        <section class="band index-detail" aria-label="Search by index, in detail">
+            <div class="pair">
+                <figure class="phone">
+                    <video data-auto muted loop playsinline preload="none" poster="media/alphabet_scroll_poster.webp" aria-label="Sliding a finger down the alphabet bar in the app drawer">
+                        <source src="media/alphabet_scroll.webm" type="video/webm" />
+                        <source src="media/alphabet_scroll.mp4" type="video/mp4" />
+                    </video>
+                </figure>
+                <div class="note">
+                    <h2>Or slide along the letters</h2>
+                    <p>The app drawer has an alphabet bar of its own. Slide down it and the drawer follows your finger, letter by letter.</p>
+                    <ul class="facts">
+                        <li>Hold the index button for your hidden and private apps.</li>
+                        <li>Put the button and the letters on the left or the right, for either hand.</li>
+                        <li>Lock apps behind your fingerprint, face or PIN.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" id="material" aria-labelledby="material-title">
+            <div class="pair flip">
+                <div class="note">
+                    <h2 id="material-title">Your wallpaper picks the colors</h2>
+                    <p>Nebula reads your wallpaper the way Android's Material You does, and colors the whole launcher from it: the search bar, the dock, the drawer, menus and folders. Turn on themed icons and every icon follows too.</p>
+                    <p>Change the wallpaper and the launcher changes with it, as here. Or pick your own color.</p>
+                    <div class="swatches" aria-hidden="true"><span style="--c:#8B6BE0"></span><span style="--c:#2FB5A8"></span><span style="--c:#E0663A"></span><span style="--c:#3D7BE0"></span></div>
+                </div>
+                <figure class="phone">
+                    <video data-auto muted loop playsinline preload="none" poster="media/material_you_poster.webp" aria-label="The wallpaper changing from violet to teal, ember and blue, with the search bar and themed icons changing color each time">
+                        <source src="media/material_you.webm" type="video/webm" />
+                        <source src="media/material_you.mp4" type="video/mp4" />
+                    </video>
+                </figure>
+            </div>
+        </section>
+
+        <section class="band presets" id="presets" aria-labelledby="presets-title">
+            <div class="section-head">
+                <h2 id="presets-title">Eleven looks, one tap each</h2>
+                <p>Every preset restyles the dock, the drawer, menus, folders and Search by index together. Each one is a starting point: change any color, blur or border after.</p>
+            </div>
+            <div class="picker" role="radiogroup" aria-label="Preset">
+                <!-- filled by nebula.js from PRESETS -->
+            </div>
+            <div class="trio" aria-live="polite">
+                <figure><img id="pv-home" src="media/h_5.webp" alt="" width="540" height="1176" /><figcaption>Home</figcaption></figure>
+                <figure><img id="pv-drawer" src="media/d_5.webp" alt="" width="540" height="1176" /><figcaption>App drawer</figcaption></figure>
+                <figure><img id="pv-index" src="media/x_5.webp" alt="" width="540" height="1176" /><figcaption>Search by index</figcaption></figure>
+            </div>
+            <p class="preset-about" id="pv-about"></p>
+        </section>
+
+        <section class="band" id="yours" aria-labelledby="yours-title">
+            <div class="section-head">
+                <h2 id="yours-title">Make it yours</h2>
+                <p>The same launcher, set up four ways. Everything here is a setting, and every setting shows you the result before you leave the page.</p>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Customization">
+                <button role="tab" aria-selected="true" aria-controls="tab-layouts" id="t-layouts">Layouts</button>
+                <button role="tab" aria-selected="false" aria-controls="tab-packs" id="t-packs" tabindex="-1">Icon packs</button>
+                <button role="tab" aria-selected="false" aria-controls="tab-sizes" id="t-sizes" tabindex="-1">Icon sizes</button>
+                <button role="tab" aria-selected="false" aria-controls="tab-shapes" id="t-shapes" tabindex="-1">Icon shapes</button>
+            </div>
+            <div class="strip" role="tabpanel" id="tab-layouts" aria-labelledby="t-layouts">
+                <figure><img loading="lazy" src="media/l_minimal.webp" alt="Four big round icons and a dock, no labels, on a blue wallpaper" width="540" height="1176" /><figcaption>Minimal: four columns, big round icons, no names</figcaption></figure>
+                <figure><img loading="lazy" src="media/l_dense.webp" alt="Six columns of smaller icons with a pill-shaped dock" width="540" height="1176" /><figcaption>Packed: six columns and a pill dock</figcaption></figure>
+                <figure><img loading="lazy" src="media/l_dock3.webp" alt="A dock with three rows of apps on a blurred panel" width="540" height="1176" /><figcaption>A dock of three rows, on blur</figcaption></figure>
+                <figure><img loading="lazy" src="media/l_themed.webp" alt="Themed icons tinted orange from the wallpaper" width="540" height="1176" /><figcaption>Themed icons in the wallpaper's color</figcaption></figure>
+            </div>
+            <div class="strip" role="tabpanel" id="tab-packs" aria-labelledby="t-packs" hidden>
+                <figure><img loading="lazy" src="media/p_natewren.webp" alt="White line-drawn icons" width="540" height="1176" /><figcaption>Lines, by Nate Wren</figcaption></figure>
+                <figure><img loading="lazy" src="media/p_jndapp.webp" alt="Pastel round icons" width="540" height="1176" /><figcaption>You Icons, by JNDApp</figcaption></figure>
+                <figure><img loading="lazy" src="media/p_pashapuma.webp" alt="Dark icons with colored outlines" width="540" height="1176" /><figcaption>Pix Material Dark, by Pashapuma</figcaption></figure>
+                <figure><img loading="lazy" src="media/p_bandot.webp" alt="Bright, flat round icons" width="540" height="1176" /><figcaption>Pastello You, by Bandot</figcaption></figure>
+            </div>
+            <div class="strip" role="tabpanel" id="tab-sizes" aria-labelledby="t-sizes" hidden>
+                <figure><img loading="lazy" src="media/z_0_75.webp" alt="Icons at 75 percent" width="540" height="1176" /><figcaption>75%</figcaption></figure>
+                <figure><img loading="lazy" src="media/z_1_0.webp" alt="Icons at 100 percent" width="540" height="1176" /><figcaption>100%</figcaption></figure>
+                <figure><img loading="lazy" src="media/z_1_25.webp" alt="Icons at 125 percent" width="540" height="1176" /><figcaption>125%</figcaption></figure>
+            </div>
+            <div class="strip" role="tabpanel" id="tab-shapes" aria-labelledby="t-shapes" hidden>
+                <figure><img loading="lazy" src="media/s_circle.webp" alt="Circle icons" width="540" height="1176" /><figcaption>Circle</figcaption></figure>
+                <figure><img loading="lazy" src="media/s_teardrop.webp" alt="Teardrop icons" width="540" height="1176" /><figcaption>Teardrop</figcaption></figure>
+                <figure><img loading="lazy" src="media/s_flower.webp" alt="Flower-shaped icons" width="540" height="1176" /><figcaption>Flower</figcaption></figure>
+                <figure><img loading="lazy" src="media/s_hexagon_rounded.webp" alt="Rounded hexagon icons" width="540" height="1176" /><figcaption>Rounded hexagon</figcaption></figure>
+            </div>
+            <p class="also">Also: your own font for app names, widget stacks you swipe through, Clock and Calendar widgets, blur behind every surface, and a pill, rounded or square dock.</p>
+        </section>
+
+        <section class="band" id="styles" aria-labelledby="styles-title">
+            <div class="pair">
+                <figure class="phone">
+                    <video data-auto muted loop playsinline preload="none" poster="media/az_list_poster.webp" aria-label="An A to Z list as the home screen, with a finger sliding down its letters">
+                        <source src="media/az_list.webm" type="video/webm" />
+                        <source src="media/az_list.mp4" type="video/mp4" />
+                    </video>
+                </figure>
+                <div class="note">
+                    <h2 id="styles-title">Or skip the grid</h2>
+                    <p>Two more home screens to try, in Labs: an alphabet list of your apps with its letters down the side, or Search by index as the home screen itself. Your grid waits where you left it for when you switch back.</p>
+                    <p class="beta">Beta. Turn them on in Settings, Labs.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" id="start" aria-labelledby="start-title">
+            <div class="pair flip">
+                <div class="note">
+                    <h2 id="start-title">See it before you choose it</h2>
+                    <p>The first run sets up your home screen in six taps: a starting point, a theme, a color, an icon shape, a material and how much fits on a page. Each one is drawn on your own wallpaper as you tap it.</p>
+                    <p>Moving from Supernova or another launcher? Import its backup and keep your setup.</p>
+                </div>
+                <figure class="phone">
+                    <video data-auto muted loop playsinline preload="none" poster="media/presets_wizard_poster.webp" aria-label="The first run's Pick a theme step, with the home screen preview changing as each theme is tapped">
+                        <source src="media/presets_wizard.webm" type="video/webm" />
+                        <source src="media/presets_wizard.mp4" type="video/mp4" />
+                    </video>
+                </figure>
+            </div>
+        </section>
+
+        <section class="get" id="get" aria-labelledby="get-title">
+            <h2 id="get-title">Get Nebula</h2>
+            <p>Android 9 or newer. Installs beside Supernova, so you can try it without giving anything up.</p>
+            <p class="cta">
+                <a class="button" href="https://github.com/jwlei/nebula-launcher/releases/latest">Get the APK from GitHub</a>
+                <a class="button ghost" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/jwlei/nebula-launcher">Add to Obtainium</a>
+            </p>
+            <p class="fine">Nebula collects no data. Nothing leaves your phone. It is a fork of <a href="https://github.com/tanujnotes/Supernova">Supernova</a> by tanujnotes, under the AGPL-3.0. <a href="https://github.com/jwlei/nebula-launcher">Source on GitHub</a>.</p>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <p>Screens recorded on a OnePlus phone running Nebula 0.3.5. Icon packs shown belong to their authors. Wallpapers made for this page.</p>
+    </footer>
+
+    <script src="nebula.js" defer></script>
+</body>
+</html>

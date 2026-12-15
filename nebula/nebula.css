@@ -1,0 +1,327 @@
+/* Nebula's own Deep Space preset, as the launcher wears it at night. */
+@font-face {
+    font-family: "Bricolage";
+    src: url("fonts/bricolage.woff2") format("woff2");
+    font-weight: 200 800;
+    font-stretch: 75% 100%;
+    font-display: swap;
+}
+
+:root {
+    --void: #0A081C;
+    --deep: #1D1347;
+    --deeper: #140E33;
+    --violet: #592ACB;
+    --flare: #FF4AA2;
+    --haze: #F1ECFF;
+    --dust: #A79FC9;
+    --line: rgba(241, 236, 255, 0.12);
+    --screen-radius: 34px;
+    --measure: 34rem;
+    color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(60rem 40rem at 85% -10%, rgba(89, 42, 203, 0.35), transparent 70%),
+        radial-gradient(40rem 30rem at -10% 30%, rgba(255, 74, 162, 0.10), transparent 70%),
+        var(--void);
+    background-attachment: fixed;
+    color: var(--haze);
+    font-family: "Bricolage", "Segoe UI", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-variation-settings: "opsz" 14;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--flare);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+img, video { display: block; max-width: 100%; }
+
+/* The alphabet rail: Nebula's own scroll bar, as the page's contents. */
+.rail {
+    position: fixed;
+    right: clamp(0.5rem, 1.5vw, 1.5rem);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+}
+.rail a {
+    display: block;
+    width: 1.9rem;
+    line-height: 1.9rem;
+    text-decoration: none;
+    color: var(--dust);
+    border-radius: 50%;
+    transition: color 150ms, background-color 150ms, transform 150ms;
+}
+.rail a:hover { color: var(--haze); }
+.rail a[aria-current="true"] {
+    color: var(--flare);
+    transform: scale(1.35);
+}
+
+.top {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.25rem clamp(1.25rem, 5vw, 3rem) 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+}
+.top a { color: var(--dust); text-decoration: none; }
+.top a:hover { color: var(--haze); }
+.top .top-get { color: var(--haze); font-weight: 600; }
+
+main, .foot {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 5vw, 3rem);
+}
+
+/* Type scale: a fifth (1.5) from the 17px body. */
+h1, h2 {
+    font-stretch: 75%;
+    font-weight: 750;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    margin: 0 0 1.1rem;
+    font-variation-settings: "opsz" 96;
+}
+h1 { font-size: clamp(3.2rem, 8.5vw, 6.4rem); }
+h2 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
+p { margin: 0 0 1rem; max-width: var(--measure); }
+
+.wordmark {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 650;
+    font-size: 1.35rem;
+    margin-bottom: 2rem;
+}
+
+/* A phone screen: the recording's own corners, no fake bezel. */
+.phone {
+    margin: 0;
+    border-radius: var(--screen-radius);
+    overflow: hidden;
+    background: var(--deeper);
+    aspect-ratio: 540 / 1176;
+    box-shadow:
+        0 0 0 1px var(--line),
+        0 2.5rem 5rem -1.5rem rgba(89, 42, 203, 0.55);
+}
+.phone video { width: 100%; height: 100%; object-fit: cover; }
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+    padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(3rem, 8vw, 6rem);
+}
+.phone-hero { max-width: 21rem; justify-self: center; width: 100%; }
+.lede { font-size: 1.2rem; color: var(--haze); }
+
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 1rem; max-width: none; }
+.button {
+    display: inline-block;
+    padding: 0.85rem 1.4rem;
+    border-radius: 999px;
+    background: var(--haze);
+    color: var(--void);
+    font-weight: 650;
+    text-decoration: none;
+    transition: transform 120ms, background-color 120ms;
+}
+.button:hover { background: #fff; }
+.button:active { transform: scale(0.97); }
+.button.ghost {
+    background: transparent;
+    color: var(--haze);
+    box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.button.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--dust); }
+.fine { font-size: 0.9rem; color: var(--dust); }
+.fine a { color: var(--haze); }
+
+.band { padding: clamp(3rem, 8vw, 6.5rem) 0; border-top: 1px solid var(--line); }
+
+.pair {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: clamp(2rem, 7vw, 6rem);
+    align-items: center;
+}
+.pair.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); }
+.pair .phone { width: 100%; }
+
+.facts { padding: 0; margin: 1.5rem 0 0; list-style: none; max-width: var(--measure); }
+.facts li {
+    padding: 0.7rem 0 0.7rem 1.4rem;
+    border-top: 1px solid var(--line);
+    position: relative;
+}
+.facts li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.35rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--violet);
+}
+
+.swatches { display: flex; gap: 0.5rem; margin-top: 1.75rem; }
+.swatches span {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 0 3px var(--void), 0 0 0 4px var(--line);
+}
+
+.section-head { margin-bottom: 2.25rem; }
+.section-head p { color: var(--haze); }
+
+/* Presets: names to pick from, and the three screens in that look. */
+.picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+.picker button {
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 550;
+    color: var(--haze);
+    background: rgba(241, 236, 255, 0.05);
+    border: 0;
+    box-shadow: inset 0 0 0 1px var(--line);
+    border-radius: 999px;
+    padding: 0.5rem 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.picker button:hover { background: rgba(241, 236, 255, 0.1); }
+.picker button[aria-checked="true"] {
+    background: var(--haze);
+    color: var(--void);
+    box-shadow: none;
+}
+.picker .dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--d);
+    box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.5);
+}
+.trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2.5vw, 2rem);
+    max-width: 56rem;
+}
+.trio figure, .strip figure { margin: 0; }
+.trio img, .strip img {
+    width: 100%;
+    height: auto;
+    border-radius: calc(var(--screen-radius) * 0.85);
+    box-shadow: 0 0 0 1px var(--line);
+    background: var(--deeper);
+}
+.trio img { transition: opacity 160ms; }
+.trio.swapping img { opacity: 0.35; }
+figcaption {
+    font-size: 0.9rem;
+    color: var(--dust);
+    margin-top: 0.7rem;
+}
+.preset-about { margin-top: 1.5rem; color: var(--dust); min-height: 1.6em; }
+
+/* Make it yours: a row of screens per tab, scrolling sideways on a phone. */
+.tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+}
+.tabs button {
+    font: inherit;
+    font-weight: 600;
+    color: var(--dust);
+    background: none;
+    border: 0;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+}
+.tabs button:hover { color: var(--haze); }
+.tabs button[aria-selected="true"] { color: var(--haze); border-bottom-color: var(--flare); }
+.strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(12rem, 1fr);
+    gap: clamp(0.75rem, 2.5vw, 1.75rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+}
+.strip[hidden] { display: none; }
+.strip figure { scroll-snap-align: start; }
+.also { margin-top: 2.5rem; color: var(--dust); }
+
+.beta { color: var(--dust); font-size: 0.95rem; }
+
+.get {
+    text-align: left;
+    padding: clamp(3.5rem, 9vw, 7rem) 0;
+    border-top: 1px solid var(--line);
+}
+.get h2 { font-size: clamp(3rem, 8vw, 5.5rem); }
+
+.foot {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    border-top: 1px solid var(--line);
+    color: var(--dust);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 52rem) {
+    .hero { grid-template-columns: 1fr; }
+    .phone-hero { max-width: 17rem; }
+    .pair, .pair.flip { grid-template-columns: 1fr; }
+    .pair .phone { max-width: 17rem; justify-self: center; }
+    .pair.flip .phone { order: -1; }
+    .trio { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 70%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .trio figure { scroll-snap-align: start; }
+    .strip { grid-auto-columns: 70%; }
+    .rail { display: none; }
+}
