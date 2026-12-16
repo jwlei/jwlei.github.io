@@ -12,6 +12,7 @@ const FACTS = {
 
 // The hero's phone: one home screen per finish. n names media/h_<n>.webp.
 const HERO = [
+    { n: "widgets", name: "Frosted, with widgets to match" },
     { n: "7", name: "Clear glass" },
     { n: "9", name: "Frosted blur" },
     { n: "4", name: "Material You, tonal" },

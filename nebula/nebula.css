@@ -405,6 +405,9 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
     padding-bottom: 0.5rem;
 }
 .strip[hidden] { display: none; }
+/* A row of screens under a pair or a heading, two or three at phone size. */
+.strip.more { margin-top: 2.5rem; grid-auto-columns: minmax(12rem, 17rem); }
+.strip.more.lead { margin: 0 0 2.5rem; }
 .strip figure { scroll-snap-align: start; }
 .also { margin-top: 2.5rem; color: var(--dust); }
 
