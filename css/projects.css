@@ -701,6 +701,76 @@
     padding: 10px clamp(20px, 4vw, 44px) 0;
 }
 
+/* Screenshots of the real thing, between the picture header and the text: one row, every picture at the same
+   height and its own width, so a wide desktop window and a phone screen sit side by side uncropped. A row wider than
+   the dialog scrolls sideways and snaps to a picture. Each picture links to its full-size file. */
+.dialog-shots {
+    --shot-height: clamp(180px, 28vh, 250px);
+    display: flex;
+    gap: 14px;
+    padding: 20px clamp(20px, 4vw, 44px) 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: clamp(20px, 4vw, 44px);
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--control) transparent;
+    scrollbar-width: thin;
+}
+
+/* Phone screens are tall and narrow: they need more height to be readable. */
+.dialog-shots-tall {
+    --shot-height: clamp(240px, 38vh, 360px);
+}
+
+/* width: min-content makes the figure as wide as its picture, so a long caption wraps under it instead of widening
+   the figure. */
+.shot {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+    width: min-content;
+    margin: 0;
+    scroll-snap-align: start;
+}
+
+.shot a {
+    display: block;
+    border-radius: 10px;
+    cursor: zoom-in;
+}
+
+.shot img {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: var(--shot-height);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--page);
+    transition: border-color 200ms;
+}
+
+.shot a:hover img {
+    border-color: var(--accent-strong);
+}
+
+.shot a:focus-visible {
+    outline: 3px solid var(--accent-strong);
+    outline-offset: 3px;
+}
+
+.shot figcaption {
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+/* With screenshots under it, the cover picture is a shorter header: the text still starts on the first screen. */
+.project-dialog:has(.dialog-shots) .dialog-hero .project-image {
+    height: clamp(170px, 26vh, 260px);
+}
+
 /* Text on the left, facts on the right; one column on phones. minmax(0, …): a long word can't widen a column. */
 .dialog-cols {
     display: grid;
@@ -977,16 +1047,26 @@
     background: var(--accent);
 }
 
-/* Phones: the project's links come straight after the title, on screen as the dialog opens (open, download or see the
-   source without scrolling). A shorter picture header leaves room for them. */
+/* The project's links come first in the text column, on screen as the dialog opens (open, download or see the
+   source without scrolling). */
+.dialog-main .project-links {
+    order: -1;
+    margin-top: 0;
+}
+
+/* Phones: a shorter picture header leaves room for the links, and they share the width. */
 @media (max-width: 760px) {
-    .dialog-hero .project-image {
-        height: clamp(170px, 28vh, 240px);
+    .dialog-hero .project-image,
+    .project-dialog:has(.dialog-shots) .dialog-hero .project-image {
+        height: clamp(150px, 24vh, 220px);
     }
 
-    .dialog-main .project-links {
-        order: -1;
-        margin-top: 0;
+    .dialog-shots {
+        --shot-height: clamp(160px, 26vh, 220px);
+    }
+
+    .dialog-shots-tall {
+        --shot-height: clamp(240px, 40vh, 340px);
     }
 
     .dialog-main .project-links a {
@@ -1071,6 +1151,7 @@
     .card-inner,
     .project-dialog,
     .dialog-done,
+    .shot img,
     .meta-grid div,
     .project-dialog .project-links a {
         border: 1px solid CanvasText;

@@ -68,46 +68,6 @@
                 EN
             </button>
         </nav>
-        <div class="hero-wall">
-            <ul class="hero-wall-grid" aria-label="Noen av prosjektene mine" i18n-aria-label="hero-wall-label">
-                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-tycoon" aria-haspopup="dialog">
-                    <img src="/media/projects/tycoon.webp" alt="" width="1280" height="723" loading="lazy" decoding="async" />
-                    <span class="hero-wall-tip"><strong i18n-key="project-norwegian-tycoon">Boms og president</strong><span i18n-key="pc-tycoon-short">Norsk kortspill for 2–4 spillere, rett i nettleseren. Spill med venner eller mot roboter.</span></span>
-                </button></li>
-                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-gen-center" aria-haspopup="dialog">
-                    <img src="/media/projects/gen-center.webp" alt="" width="1280" height="725" loading="lazy" decoding="async" />
-                    <span class="hero-wall-tip"><strong>gen-center</strong><span i18n-key="pc-gen-center-short">Selvhostet studio for KI-generering av bilder og video, styrt fra mobilen.</span></span>
-                </button></li>
-                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-playbridge" aria-haspopup="dialog">
-                    <img src="/media/projects/playbridge.webp" alt="" width="1280" height="725" loading="lazy" decoding="async" />
-                    <span class="hero-wall-tip"><strong>PlayBridge</strong><span i18n-key="pc-playbridge-short">Gjør PC-en til en spillkonsoll på TV-en. Spill, lyd og spillmenyen flyttes til TV-en når den viser PC-en, og tilbake når den ikke gjør det.</span></span>
-                </button></li>
-                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-deepfield" aria-haspopup="dialog">
-                    <img src="/media/projects/deepfield.webp" alt="" width="1280" height="725" loading="lazy" decoding="async" />
-                    <span class="hero-wall-tip"><strong>Deep Field</strong><span i18n-key="pc-deepfield-short">Utforsk det observerbare universet i nettleseren, bygget på ekte stjernekataloger.</span></span>
-                </button></li>
-                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-radial" aria-haspopup="dialog">
-                    <img src="/media/projects/radial-queue.webp" alt="" width="1280" height="723" loading="lazy" decoding="async" />
-                    <span class="hero-wall-tip"><strong>Radial Queue</strong><span i18n-key="pc-radial-short">Setter handlinger i kø i Monster Hunter Wilds, så knappetrykk ikke går tapt.</span></span>
-                </button></li>
-                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-llm-host" aria-haspopup="dialog">
-                    <img src="/media/projects/local-llm-host.webp" alt="" width="1280" height="725" loading="lazy" decoding="async" />
-                    <span class="hero-wall-tip"><strong>local-llm-host</strong><span i18n-key="pc-llm-host-short">Selvhostet chat med lokale språkmodeller, fra PC eller mobil.</span></span>
-                </button></li>
-                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-projects-start-page" aria-haspopup="dialog">
-                    <img src="/media/projects/projects-start-page.webp" alt="" width="1600" height="730" loading="lazy" decoding="async" />
-                    <span class="hero-wall-tip"><strong>Projects Start Page</strong><span i18n-key="pc-projects-start-page-short">En startside for VS Code: prosjektmappen din som et tre ved siden av nylige prosjekter, så alle prosjekter er ett klikk unna.</span></span>
-                </button></li>
-                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-ezbuild" aria-haspopup="dialog">
-                    <img src="/media/projects/ezbuild.webp" alt="" width="1280" height="723" loading="lazy" decoding="async" />
-                    <span class="hero-wall-tip"><strong>EZBuild</strong><span i18n-key="pc-ezbuild-short">Enklere bygging i Valheim: pipette, automatisk verktøyvalg og hurtigtaster.</span></span>
-                </button></li>
-                <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-immersivehud" aria-haspopup="dialog">
-                    <img src="/media/projects/immersivehud.webp" alt="" width="1280" height="723" loading="lazy" decoding="async" />
-                    <span class="hero-wall-tip"><strong>ImmersiveHud</strong><span i18n-key="pc-immersivehud-short">Skjuler HUD-elementer i Valheim automatisk, ut fra betingelser du velger selv.</span></span>
-                </button></li>
-            </ul>
-        </div>
         <div id="lead">
             <div id="lead-content">
                 <h1 id="hero-heading" tabindex="-1" i18n-key="name">Joachim Leiros</h1>
@@ -139,6 +99,46 @@
                             <span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span>
                         </a>
                     </li>
+                </ul>
+            </div>
+            <div class="hero-wall">
+                <ul class="hero-wall-grid" aria-label="Noen av prosjektene mine" i18n-aria-label="hero-wall-label">
+                    <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-tycoon" aria-haspopup="dialog">
+                        <img src="/media/projects/tycoon.webp" alt="" width="1280" height="723" loading="lazy" decoding="async" />
+                        <span class="hero-wall-tip"><strong i18n-key="project-norwegian-tycoon">Boms og president</strong><span i18n-key="wall-tycoon">Kortspill i nettleseren</span></span>
+                    </button></li>
+                    <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-gen-center" aria-haspopup="dialog">
+                        <img src="/media/projects/gen-center.webp" alt="" width="1280" height="725" loading="lazy" decoding="async" />
+                        <span class="hero-wall-tip"><strong>gen-center</strong><span i18n-key="wall-gen-center">Selvhostet KI-studio</span></span>
+                    </button></li>
+                    <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-playbridge" aria-haspopup="dialog">
+                        <img src="/media/projects/playbridge.webp" alt="" width="1280" height="725" loading="lazy" decoding="async" />
+                        <span class="hero-wall-tip"><strong>PlayBridge</strong><span i18n-key="wall-playbridge">Windows-app i systemfeltet</span></span>
+                    </button></li>
+                    <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-deepfield" aria-haspopup="dialog">
+                        <img src="/media/projects/deepfield.webp" alt="" width="1280" height="725" loading="lazy" decoding="async" />
+                        <span class="hero-wall-tip"><strong>Deep Field</strong><span i18n-key="wall-deepfield">Utforsk universet</span></span>
+                    </button></li>
+                    <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-radial" aria-haspopup="dialog">
+                        <img src="/media/projects/radial-queue.webp" alt="" width="1280" height="723" loading="lazy" decoding="async" />
+                        <span class="hero-wall-tip"><strong>Radial Queue</strong><span i18n-key="wall-radial">Mod til Monster Hunter Wilds</span></span>
+                    </button></li>
+                    <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-llm-host" aria-haspopup="dialog">
+                        <img src="/media/projects/local-llm-host.webp" alt="" width="1280" height="725" loading="lazy" decoding="async" />
+                        <span class="hero-wall-tip"><strong>local-llm-host</strong><span i18n-key="wall-llm-host">Chat med lokale modeller</span></span>
+                    </button></li>
+                    <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-projects-start-page" aria-haspopup="dialog">
+                        <img src="/media/projects/projects-start-page.webp" alt="" width="1600" height="730" loading="lazy" decoding="async" />
+                        <span class="hero-wall-tip"><strong>Projects Start Page</strong><span i18n-key="wall-projects-start-page">Utvidelse til VS Code</span></span>
+                    </button></li>
+                    <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-ezbuild" aria-haspopup="dialog">
+                        <img src="/media/projects/ezbuild.webp" alt="" width="1280" height="723" loading="lazy" decoding="async" />
+                        <span class="hero-wall-tip"><strong>EZBuild</strong><span i18n-key="wall-ezbuild">Byggemod til Valheim</span></span>
+                    </button></li>
+                    <li class="hero-wall-item"><button type="button" class="hero-wall-open" command="show-modal" commandfor="dlg-immersivehud" aria-haspopup="dialog">
+                        <img src="/media/projects/immersivehud.webp" alt="" width="1280" height="723" loading="lazy" decoding="async" />
+                        <span class="hero-wall-tip"><strong>ImmersiveHud</strong><span i18n-key="wall-immersivehud">HUD-mod til Valheim</span></span>
+                    </button></li>
                 </ul>
             </div>
             <!-- Start #lead-down -->
@@ -389,6 +389,7 @@
                 </ul>
             </section>
         </div>
+        <span id="shot-open-hint" hidden i18n-key="shot-open-hint">Åpne i full størrelse (ny fane)</span>
         <dialog class="project-dialog c-web" id="dlg-tycoon" aria-labelledby="dlg-tycoon-title" data-card="project-norwegian-tycoon">
             <div class="dialog-body">
                 <button type="button" class="dialog-close" command="close" commandfor="dlg-tycoon" aria-label="Lukk" i18n-aria-label="garden-close"><span aria-hidden="true">×</span></button>
@@ -400,6 +401,10 @@
                         <p class="dialog-kicker"><span i18n-key="group-web">Nettapper</span> · 2026</p>
                         <h3 id="dlg-tycoon-title"><span i18n-key="project-norwegian-tycoon">Boms og president</span></h3>
                     </div>
+                </div>
+                <div class="dialog-shots" role="group" aria-label="Skjermbilder" i18n-aria-label="shots-label">
+                    <figure class="shot"><a href="/media/projects/shots/tycoon-table.webp" target="_blank" rel="noopener" aria-labelledby="shot-tycoon-1 shot-open-hint"><img src="/media/projects/shots/tycoon-table.webp" alt="" width="1280" height="801" loading="lazy" decoding="async" /></a><figcaption id="shot-tycoon-1" i18n-key="shot-tycoon-1">Midt i en runde mot tre roboter: bunken i midten, hånden din nederst.</figcaption></figure>
+                    <figure class="shot"><a href="/media/projects/shots/tycoon-home.webp" target="_blank" rel="noopener" aria-labelledby="shot-tycoon-2 shot-open-hint"><img src="/media/projects/shots/tycoon-home.webp" alt="" width="1280" height="807" loading="lazy" decoding="async" /></a><figcaption id="shot-tycoon-2" i18n-key="shot-tycoon-2">Startskjermen: lag et spill, bli med via kode, eller spill mot roboter med en gang.</figcaption></figure>
                 </div>
                 <div class="dialog-cols">
                     <div class="dialog-main">
@@ -434,6 +439,10 @@
                         <h3 id="dlg-markitdown-title">MarkItDown Web</h3>
                     </div>
                 </div>
+                <div class="dialog-shots" role="group" aria-label="Skjermbilder" i18n-aria-label="shots-label">
+                    <figure class="shot"><a href="/media/projects/shots/markitdown-result.webp" target="_blank" rel="noopener" aria-labelledby="shot-markitdown-1 shot-open-hint"><img src="/media/projects/shots/markitdown-result.webp" alt="" width="1280" height="807" loading="lazy" decoding="async" /></a><figcaption id="shot-markitdown-1" i18n-key="shot-markitdown-1">En HTML-side konvertert til Markdown, med tabellen bevart.</figcaption></figure>
+                    <figure class="shot"><a href="/media/projects/shots/markitdown-start.webp" target="_blank" rel="noopener" aria-labelledby="shot-markitdown-2 shot-open-hint"><img src="/media/projects/shots/markitdown-start.webp" alt="" width="1280" height="807" loading="lazy" decoding="async" /></a><figcaption id="shot-markitdown-2" i18n-key="shot-markitdown-2">Slipp en fil, så konverteres den på din egen enhet.</figcaption></figure>
+                </div>
                 <div class="dialog-cols">
                     <div class="dialog-main">
                         <p class="dialog-long" i18n-key="pc-markitdown-long">En nettleserversjon av Microsofts MarkItDown. Python-biblioteket kjører i nettleseren gjennom Pyodide (CPython kompilert til WebAssembly), så det finnes ingen server og ingenting lastes opp. Resultatet er ren Markdown, klar for språkmodeller, RAG og tekstanalyse.</p>
@@ -467,6 +476,10 @@
                         <h3 id="dlg-gen-center-title">gen-center</h3>
                     </div>
                 </div>
+                <div class="dialog-shots" role="group" aria-label="Skjermbilder" i18n-aria-label="shots-label">
+                    <figure class="shot"><a href="/media/projects/shots/gen-center-desktop.webp" target="_blank" rel="noopener" aria-labelledby="shot-gen-center-1 shot-open-hint"><img src="/media/projects/shots/gen-center-desktop.webp" alt="" width="1440" height="960" loading="lazy" decoding="async" /></a><figcaption id="shot-gen-center-1" i18n-key="shot-gen-center-1">På PC: status og kø, innstillingene for en video og resultatene side om side.</figcaption></figure>
+                    <figure class="shot"><a href="/media/projects/shots/gen-center-phone.webp" target="_blank" rel="noopener" aria-labelledby="shot-gen-center-2 shot-open-hint"><img src="/media/projects/shots/gen-center-phone.webp" alt="" width="800" height="1000" loading="lazy" decoding="async" /></a><figcaption id="shot-gen-center-2" i18n-key="shot-gen-center-2">På mobil: arbeidsflyt, oppløsning og filmlengde for en video.</figcaption></figure>
+                </div>
                 <div class="dialog-cols">
                     <div class="dialog-main">
                         <p class="dialog-long" i18n-key="pc-gen-center-long">Ett webpanel styrer ComfyUI på ditt eget skjermkort. Det skriver promptene, setter jobbene i kø, henter seg inn igjen etter krasj og viser resultatene i et galleri som fungerer like godt på mobil som på PC. ComfyUI-arbeidsflytene du allerede har, blir automatisk til skjemaer uten ny kode.</p>
@@ -499,6 +512,12 @@
                         <p class="dialog-kicker"><span i18n-key="group-mobile">Mobilapper</span> · 2026</p>
                         <h3 id="dlg-nebula-title">Nebula launcher for Android</h3>
                     </div>
+                </div>
+                <div class="dialog-shots dialog-shots-tall" role="group" aria-label="Skjermbilder" i18n-aria-label="shots-label">
+                    <figure class="shot"><a href="/nebula/media/h_9.webp" target="_blank" rel="noopener" aria-labelledby="shot-nebula-1 shot-open-hint"><img src="/nebula/media/h_9.webp" alt="" width="540" height="1176" loading="lazy" decoding="async" /></a><figcaption id="shot-nebula-1" i18n-key="shot-nebula-1">Hjemskjermen</figcaption></figure>
+                    <figure class="shot"><a href="/nebula/media/d_9.webp" target="_blank" rel="noopener" aria-labelledby="shot-nebula-2 shot-open-hint"><img src="/nebula/media/d_9.webp" alt="" width="540" height="1176" loading="lazy" decoding="async" /></a><figcaption id="shot-nebula-2" i18n-key="shot-nebula-2">Appskuffen</figcaption></figure>
+                    <figure class="shot"><a href="/nebula/media/x_9.webp" target="_blank" rel="noopener" aria-labelledby="shot-nebula-3 shot-open-hint"><img src="/nebula/media/x_9.webp" alt="" width="540" height="1176" loading="lazy" decoding="async" /></a><figcaption id="shot-nebula-3" i18n-key="shot-nebula-3">Indekssøk</figcaption></figure>
+                    <figure class="shot"><a href="/nebula/media/l_themed.webp" target="_blank" rel="noopener" aria-labelledby="shot-nebula-4 shot-open-hint"><img src="/nebula/media/l_themed.webp" alt="" width="540" height="1176" loading="lazy" decoding="async" /></a><figcaption id="shot-nebula-4" i18n-key="shot-nebula-4">Ikoner tonet i bakgrunnsbildets farge</figcaption></figure>
                 </div>
                 <div class="dialog-cols">
                     <div class="dialog-main">
@@ -737,9 +756,16 @@
                         <h3 id="dlg-playbridge-title">PlayBridge</h3>
                     </div>
                 </div>
+                <div class="dialog-shots" role="group" aria-label="Skjermbilder" i18n-aria-label="shots-label">
+                    <figure class="shot"><a href="/media/projects/shots/playbridge-settings.webp" target="_blank" rel="noopener" aria-labelledby="shot-playbridge-1 shot-open-hint"><img src="/media/projects/shots/playbridge-settings.webp" alt="" width="1085" height="986" loading="lazy" decoding="async" /></a><figcaption id="shot-playbridge-1" i18n-key="shot-playbridge-1">Innstillingsvinduet. Alle sidene kan brukes med håndkontroll fra sofaen.</figcaption></figure>
+                    <figure class="shot"><a href="/media/projects/shots/playbridge-tv.webp" target="_blank" rel="noopener" aria-labelledby="shot-playbridge-2 shot-open-hint"><img src="/media/projects/shots/playbridge-tv.webp" alt="" width="960" height="540" loading="lazy" decoding="async" /></a><figcaption id="shot-playbridge-2" i18n-key="shot-playbridge-2">Lasteskjermen på TV-en.</figcaption></figure>
+                    <figure class="shot"><a href="/media/projects/shots/playbridge-tray.webp" target="_blank" rel="noopener" aria-labelledby="shot-playbridge-3 shot-open-hint"><img src="/media/projects/shots/playbridge-tray.webp" alt="" width="399" height="499" loading="lazy" decoding="async" /></a><figcaption id="shot-playbridge-3" i18n-key="shot-playbridge-3">Menyen i systemfeltet: TV-modus, muselås og lyd som følger vinduet.</figcaption></figure>
+                </div>
                 <div class="dialog-cols">
                     <div class="dialog-main">
                         <p class="dialog-long" i18n-key="pc-playbridge-long">Et lite program i systemfeltet for en PC som er koblet til en TV. Det merker når TV-en faktisk viser PC-en, sender spill, emulatorer og Playnite eller Steam Big Picture til TV-en med lyden, og setter alt tilbake ved skrivebordet når TV-en bytter kilde. Skrivebordet kan brukes som vanlig hele tiden.</p>
+                    <h4 class="dialog-sub" i18n-key="meta-hard">Det vanskelige</h4>
+                    <p class="dialog-long" i18n-key="pc-playbridge-hard">En TV holder HDMI-forbindelsen i live også når den er av eller viser en annen kilde, så PC-en kan ikke selv vite om noen ser på den. PlayBridge spør TV-en i stedet: Android TV, Roku og LG over nettverket, andre gjennom HDMI-CEC.</p>
                     <h4 class="dialog-sub" i18n-key="meta-features">Høydepunkter</h4>
                     <ul class="dialog-features"><li i18n-key="pc-playbridge-feature-1">Spør Android TV, Roku, LG og HDMI-CEC hvilken kilde TV-en viser. Xbox- eller PS-knappen kan slå på TV-en og bytte den til PC-en.</li><li i18n-key="pc-playbridge-feature-2">Lyd per program: spillet spiller på TV-en mens skrivebordet beholder sin egen lyd.</li><li i18n-key="pc-playbridge-feature-3">Innstillinger og oppsett kan brukes med håndkontroll fra sofaen, og alt programmet endrer kan angres.</li></ul>
                     <div class="project-links"><a class="project-play-link" href="https://github.com/jwlei/pc-tv-console-bridge/releases/latest" target="_blank" rel="noopener noreferrer"><span i18n-key="project-download-link">Last ned for Windows</span><span class="visually-hidden"> – PlayBridge</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span></a><a href="https://github.com/jwlei/pc-tv-console-bridge" target="_blank" rel="noopener noreferrer"><span i18n-key="link-github">Kildekode på GitHub</span><span class="visually-hidden"> – PlayBridge</span><span class="visually-hidden" i18n-key="new-tab">(åpnes i ny fane)</span><span class="link-icon" aria-hidden="true">↗</span></a></div>
@@ -769,6 +795,10 @@
                         <p class="dialog-kicker"><span i18n-key="group-web">Nettapper</span> · 2026</p>
                         <h3 id="dlg-deepfield-title">Deep Field</h3>
                     </div>
+                </div>
+                <div class="dialog-shots" role="group" aria-label="Skjermbilder" i18n-aria-label="shots-label">
+                    <figure class="shot"><a href="/media/projects/shots/deepfield-saturn.webp" target="_blank" rel="noopener" aria-labelledby="shot-deepfield-1 shot-open-hint"><img src="/media/projects/shots/deepfield-saturn.webp" alt="" width="1280" height="801" loading="lazy" decoding="async" /></a><figcaption id="shot-deepfield-1" i18n-key="shot-deepfield-1">Saturn med ringer og måner, der de er akkurat nå.</figcaption></figure>
+                    <figure class="shot"><a href="/media/projects/shots/deepfield-solar-system.webp" target="_blank" rel="noopener" aria-labelledby="shot-deepfield-2 shot-open-hint"><img src="/media/projects/shots/deepfield-solar-system.webp" alt="" width="1280" height="801" loading="lazy" decoding="async" /></a><figcaption id="shot-deepfield-2" i18n-key="shot-deepfield-2">Solsystemet sett ovenfra: planeter, baner og romsonder.</figcaption></figure>
                 </div>
                 <div class="dialog-cols">
                     <div class="dialog-main">
@@ -804,6 +834,10 @@
                         <h3 id="dlg-hivemind-title">Hivemind</h3>
                     </div>
                 </div>
+                <div class="dialog-shots" role="group" aria-label="Skjermbilder" i18n-aria-label="shots-label">
+                    <figure class="shot"><a href="/media/projects/shots/hivemind-run.webp" target="_blank" rel="noopener" aria-labelledby="shot-hivemind-1 shot-open-hint"><img src="/media/projects/shots/hivemind-run.webp" alt="" width="1280" height="801" loading="lazy" decoding="async" /></a><figcaption id="shot-hivemind-1" i18n-key="shot-hivemind-1">Midt i en kjøring: agentene sender oppgaver til hverandre mens kostnadstelleren stiger.</figcaption></figure>
+                    <figure class="shot"><a href="/media/projects/shots/hivemind-queued.webp" target="_blank" rel="noopener" aria-labelledby="shot-hivemind-2 shot-open-hint"><img src="/media/projects/shots/hivemind-queued.webp" alt="" width="1280" height="801" loading="lazy" decoding="async" /></a><figcaption id="shot-hivemind-2" i18n-key="shot-hivemind-2">Et mål er nettopp godtatt og delt i åtte oppgaver.</figcaption></figure>
+                </div>
                 <div class="dialog-cols">
                     <div class="dialog-main">
                         <p class="dialog-long" i18n-key="garden-hivemind-desc">En interaktiv fullskjermsimulering av KI-agenter og nevrale nett i arbeid. Agentene tenker, sender meldinger, legger planer, stemmer seg fram til enighet og varsler trender før markedet ser dem. Gi dem et mål, dra agenter sammen så de begynner å snakke, prioriter oppgaver, utløs avstemninger, rekrutter nye agenter og zoom inn på det som skjer.</p>
@@ -834,6 +868,10 @@
                         <p class="dialog-kicker"><span i18n-key="garden">Digital hage</span> · 2026</p>
                         <h3 id="dlg-breachline-title">Breachline</h3>
                     </div>
+                </div>
+                <div class="dialog-shots" role="group" aria-label="Skjermbilder" i18n-aria-label="shots-label">
+                    <figure class="shot"><a href="/media/projects/shots/breachline-run.webp" target="_blank" rel="noopener" aria-labelledby="shot-breachline-1 shot-open-hint"><img src="/media/projects/shots/breachline-run.webp" alt="" width="1280" height="801" loading="lazy" decoding="async" /></a><figcaption id="shot-breachline-1" i18n-key="shot-breachline-1">Fase 6 av 14 kjører mens den neste skrives.</figcaption></figure>
+                    <figure class="shot"><a href="/media/projects/shots/breachline-start.webp" target="_blank" rel="noopener" aria-labelledby="shot-breachline-2 shot-open-hint"><img src="/media/projects/shots/breachline-start.webp" alt="" width="1280" height="801" loading="lazy" decoding="async" /></a><figcaption id="shot-breachline-2" i18n-key="shot-breachline-2">Hver tast skriver neste bit med kode.</figcaption></figure>
                 </div>
                 <div class="dialog-cols">
                     <div class="dialog-main">

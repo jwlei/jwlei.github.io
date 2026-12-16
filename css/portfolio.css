@@ -104,39 +104,38 @@ section {
     text-align: left;
 }
 
-/* The hero's right side: renders of six projects, picked at random on each visit (js/scripts.js), hung on a wall that
-   recedes to the right and fades out where the text is. Each picture drifts a little, names its project on hover or
-   focus, and opens that project's dialog. */
+/* The hero's right side: six projects, picked at random on each visit (js/scripts.js), as a flat wall of cards. Each
+   card is a picture with the project's name and one line under it, the middle column hangs lower than the others,
+   and a card opens its project's dialog. The wall is the second column of #lead, so it starts where the text ends. */
 #lead-section {
     overflow-x: clip;
 }
 
-/* The mask clips everything drawn outside this box, so the padding is room for what reaches past the grid: the
-   lowered middle column, the drift, the near side of the tilt, and a picture's hover zoom and shadow. right: 0 keeps
-   the whole wall on screen (the hero clips sideways overflow). */
-.hero-wall {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    z-index: 0;
-    width: 60%;
-    padding: 72px 56px 72px 0;
-    translate: 0 -50%;
-    perspective: 1800px;
-    pointer-events: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%);
-    mask-image: linear-gradient(90deg, transparent, #000 35%);
+@media (min-width: 761px) {
+    #lead {
+        grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+        column-gap: clamp(28px, 4vw, 56px);
+    }
 }
 
+/* #lead is 1120px wide at most, the sections below it 1200px. The wall grows up to 40px past #lead's right edge, so it
+   ends where those sections (and the language buttons above it) end. */
+.hero-wall {
+    width: calc(100% + clamp(0px, (100vw - 1168px) / 2, 40px));
+    max-width: 640px;
+    pointer-events: none;
+}
+
+/* The bottom padding is the room the lowered column reaches into, so the wall stays centred on the text. */
 .hero-wall-grid {
+    --wall-drop: 40px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    padding: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 18px 16px;
+    padding: 0 0 var(--wall-drop);
     margin: 0;
     list-style: none;
-    transform: rotateY(-16deg) rotateX(3deg);
-    transform-origin: 0 50%;
 }
 
 /* Without the script, the first six show. */
@@ -144,109 +143,100 @@ section {
     display: none;
 }
 
-.hero-wall-item:nth-child(3n + 2) {
-    translate: 0 48px;
+/* Two columns beside the text on narrow windows, three where there is room; the lowered column is the second. */
+.hero-wall-item:nth-child(2n) {
+    translate: 0 var(--wall-drop);
+}
+
+@media (min-width: 1000px) {
+    .hero-wall-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .hero-wall-item:nth-child(2n) {
+        translate: none;
+    }
+
+    .hero-wall-item:nth-child(3n + 2) {
+        translate: 0 var(--wall-drop);
+    }
 }
 
 .hero-wall-open {
-    position: relative;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     width: 100%;
     padding: 0;
-    overflow: hidden;
     border: 0;
     border-radius: 10px;
-    background: var(--surface);
+    background: none;
     color: var(--text);
     font: inherit;
     text-align: left;
     cursor: pointer;
     pointer-events: auto;
-    /* Only scale is animated: it runs on the compositor. The shadow switches on at once; animating it would repaint
-       the picture on every frame. */
-    transition: scale 450ms var(--intro-ease);
 }
 
+/* Only scale is animated: it runs on the compositor. The ring and shadow switch on at once; animating them would
+   repaint the picture on every frame. */
 .hero-wall-open img {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
     object-fit: cover;
+    transition: scale 450ms var(--intro-ease);
+}
+
+/* The project's name and one line, under the picture. */
+.hero-wall-tip {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.hero-wall-tip strong {
+    font-size: 0.83rem;
+    font-weight: 900;
+    line-height: 1.25;
+}
+
+.hero-wall-tip > span {
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.35;
 }
 
 /* Hover only where there is a pointer: on a touch screen a tap would leave the picture enlarged after the dialog
    closes. Keyboard focus shows the same state everywhere. */
 .hero-wall-open:focus-visible {
-    z-index: 1;
-    scale: 1.06;
-    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.8), 0 0 0 2px var(--accent);
+    outline: 3px solid var(--accent-strong);
+    outline-offset: 6px;
+}
+
+.hero-wall-open:focus-visible img {
+    scale: 1.04;
+    border-color: var(--accent);
+    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.8);
+}
+
+.hero-wall-open:focus-visible strong {
+    color: var(--accent-strong);
 }
 
 @media (hover: hover) {
-    .hero-wall-open:hover {
-        z-index: 1;
-        scale: 1.06;
-        box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.8), 0 0 0 2px var(--accent);
+    .hero-wall-open:hover img {
+        scale: 1.04;
+        border-color: var(--accent);
+        box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.8);
     }
 
-    .hero-wall-open:hover .hero-wall-tip {
-        opacity: 1;
-        translate: 0 0;
-    }
-}
-
-.hero-wall-open:focus-visible {
-    outline: 3px solid var(--accent-strong);
-    outline-offset: 4px;
-}
-
-/* The project's name and one line, over the lower part of the picture. */
-.hero-wall-tip {
-    position: absolute;
-    inset: auto 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 28px 12px 10px;
-    background: linear-gradient(180deg, transparent, rgba(17, 20, 24, 0.9) 45%);
-    opacity: 0;
-    translate: 0 8px;
-    transition: opacity 250ms, translate 350ms var(--intro-ease);
-}
-
-.hero-wall-tip strong {
-    font-size: 0.85rem;
-    font-weight: 900;
-    line-height: 1.2;
-}
-
-.hero-wall-tip > span {
-    display: -webkit-box;
-    overflow: hidden;
-    color: var(--text-soft);
-    font-size: 0.7rem;
-    line-height: 1.35;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-}
-
-.hero-wall-open:focus-visible .hero-wall-tip {
-    opacity: 1;
-    translate: 0 0;
-}
-
-/* Touch screens can't hover, so each picture always shows its project's name (the one-line summary is left out to
-   keep the pictures visible). */
-@media (hover: none) {
-    .hero-wall-tip {
-        padding: 22px 10px 8px;
-        opacity: 1;
-        translate: 0 0;
-    }
-
-    .hero-wall-tip > span {
-        display: none;
+    .hero-wall-open:hover strong {
+        color: var(--accent-strong);
     }
 }
 
@@ -896,13 +886,13 @@ button:focus-visible,
 @keyframes wall-in {
     from {
         opacity: 0;
-        transform: scale(1.08);
+        transform: translateY(14px);
     }
 }
 
 @keyframes wall-drift {
-    from { transform: translate3d(-6px, -9px, 0); }
-    to { transform: translate3d(6px, 9px, 0); }
+    from { transform: translate3d(0, -5px, 0); }
+    to { transform: translate3d(0, 5px, 0); }
 }
 
 @keyframes intro-drop {
@@ -970,16 +960,16 @@ button:focus-visible,
     #lead-content > .hero-social { animation-delay: 680ms; }
 
     /* The wall comes up with the text, one picture after another, then each picture drifts slowly on its own. */
-    .hero-wall-open img {
+    .hero-wall-open {
         animation: wall-in 1100ms var(--intro-ease) both;
     }
 
-    .hero-wall-item:nth-child(1) img { animation-delay: 300ms; }
-    .hero-wall-item:nth-child(2) img { animation-delay: 380ms; }
-    .hero-wall-item:nth-child(3) img { animation-delay: 460ms; }
-    .hero-wall-item:nth-child(4) img { animation-delay: 420ms; }
-    .hero-wall-item:nth-child(5) img { animation-delay: 500ms; }
-    .hero-wall-item:nth-child(6) img { animation-delay: 580ms; }
+    .hero-wall-item:nth-child(1) .hero-wall-open { animation-delay: 300ms; }
+    .hero-wall-item:nth-child(2) .hero-wall-open { animation-delay: 380ms; }
+    .hero-wall-item:nth-child(3) .hero-wall-open { animation-delay: 460ms; }
+    .hero-wall-item:nth-child(4) .hero-wall-open { animation-delay: 420ms; }
+    .hero-wall-item:nth-child(5) .hero-wall-open { animation-delay: 500ms; }
+    .hero-wall-item:nth-child(6) .hero-wall-open { animation-delay: 580ms; }
 
     /* will-change puts each picture on its own layer from the start: the slow drift then moves by fractions of a pixel
        instead of jumping a whole pixel at a time, and no layer is created mid-animation. */
@@ -1083,12 +1073,6 @@ button:focus-visible,
 
     .project-image img {
         min-height: 0;
-    }
-}
-
-@media (max-width: 760px), (max-height: 500px) {
-    #lead {
-        grid-template-columns: minmax(0, 1fr);
     }
 }
 
