@@ -95,6 +95,7 @@ button { font: inherit; color: inherit; }
 }
 .top a { color: var(--dust); text-decoration: none; }
 .top a:hover { color: var(--haze); }
+.top .brand .brand-rest { font-weight: 500; color: var(--dust); }
 .top .brand {
     display: flex;
     align-items: center;
@@ -160,6 +161,12 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
     padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(3rem, 8vw, 6rem);
 }
 .lede { font-size: 1.2rem; color: var(--haze); }
+.product {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--flare);
+    margin-bottom: 1rem;
+}
 
 .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 1rem; max-width: none; }
 .button {
@@ -611,6 +618,7 @@ input[type="range"] { width: 100%; accent-color: var(--flare); margin: 0; }
     .rail { display: none; }
 }
 @media (max-width: 30rem) {
+    .top .brand .brand-rest { display: none; }
     .ways { grid-template-columns: 1fr; }
     .top .back { display: none; }
 }
