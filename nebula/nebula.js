@@ -5,8 +5,8 @@
 // What changes with each release. The release skill updates these lines and
 // every element marked data-fact in index.html, so the two always agree.
 const FACTS = {
-    version: "0.3.5",
-    apkMb: "6.6",
+    version: "0.3.5.1",
+    apkMb: "6.9",
     languages: ["English", "German", "Spanish", "French", "Italian", "Polish", "Portuguese (Brazil)", "Russian", "Chinese (Simplified)"]
 };
 
@@ -63,6 +63,7 @@ const FEATURES = [
     ["Look", "Material You", "Your wallpaper's colors across the whole launcher, or any color you pick."],
     ["Look", "Borders", "Off, thin, thick or faded, on the sides you pick."],
     ["Look", "Color picker", "Any color and opacity, hex codes, or gradients from your wallpaper."],
+    ["Look", "Wallpaper gradients", "Gradients made from your wallpaper fill any surface, in any direction."],
     ["Look", "General styles", "One style per kind of surface that the rest follow until you change them."],
     ["Look", "Copy a look", "Copy one surface's style to another."],
     ["Look", "Icon packs and shapes", "Any icon pack, your own icons, and shapes from circle to flower."],
@@ -74,6 +75,7 @@ const FEATURES = [
     ["Layout", "Dock of three rows", "Up to three rows of apps, as a pill, rounded or square."],
     ["Layout", "Pages", "Several pages with scroll effects and a page indicator."],
     ["Layout", "Folders", "Custom previews, backgrounds and padding, swipe to open, made from an app's menu."],
+    ["Layout", "A style per folder", "Each folder can have its own colors, columns, rows and way of opening."],
     ["Layout", "Drawer your way", "Grid, list or pages, tabs, folders, a Work tab and a custom order you drag."],
     ["Layout", "Drawer dock", "A row of apps and folders over the drawer's tabs, shared or one per tab."],
     ["Layout", "Launcher styles", "An A-Z list or Search by index as the home screen itself.", "Beta"],
@@ -81,10 +83,11 @@ const FEATURES = [
     ["Layout", "Lock the layout", "Stop accidental drags on the home screen and in the drawer."],
     ["Layout", "Six-tap setup", "The first run sets up your home screen in six previewed choices."],
     ["Widgets", "Widget stacks", "Swipe between up to four widgets in one spot."],
-    ["Widgets", "Clock widget", "Set its font, size, alignment, opacity and gradient."],
+    ["Widgets", "Clock widget", "Set its date format, font, size, alignment, opacity and gradient."],
     ["Widgets", "Calendar widget", "Your upcoming events on the home screen."],
     ["Widgets", "Blur panel", "A blurred panel to set other things on."],
     ["Widgets", "Widget style", "One page for color, blur, corners, padding, margin and scale."],
+    ["Widgets", "Widget precision", "Widgets move and resize in parts of a cell, not only whole cells."],
     ["Gestures", "Home gestures", "Swipe, double tap, pinch and two fingers, each with its own action."],
     ["Gestures", "Icon gestures", "Swipe left, right, up or down on an icon, or double tap it."],
     ["Gestures", "Quick actions", "Flashlight, screenshot, camera, media controls and volume."],
@@ -92,7 +95,7 @@ const FEATURES = [
     ["Find", "Search by index", "Tap a letter and see only the apps that start with it."],
     ["Find", "Alphabet bar", "Slide along the letters in the app drawer, on either side."],
     ["Find", "Search that acts", "Opens settings pages, sets timers and alarms, creates events, opens addresses."],
-    ["Find", "Web results off", "One switch keeps search on your phone."],
+    ["Find", "Web results off", "Each search bar has its own switch that keeps its search on your phone."],
     ["Private", "No internet permission", "Nebula cannot go online. No ads, no tracking, no account."],
     ["Private", "No Google services", "Runs the same on a phone without Google Play Services."],
     ["Private", "Private apps", "Lock apps behind your fingerprint, face or PIN."],
