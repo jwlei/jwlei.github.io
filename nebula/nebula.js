@@ -1,6 +1,6 @@
 // Nebula's page: the hero stepping through finishes, a working model of the
 // Theme page's live preview, the materials picker, the customization tabs,
-// the feature list, videos that play only while in view, and the rail.
+// the feature list, videos that play only while in view, and the contents rail.
 
 // What changes with each release. The release skill updates these lines and
 // every element marked data-fact in index.html, so the two always agree.
@@ -449,7 +449,10 @@ function setUpRail() {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
-            links.forEach((a, i) => a.setAttribute("aria-current", String(sections[i] === entry.target)));
+            links.forEach((a, i) => {
+                if (sections[i] === entry.target) a.setAttribute("aria-current", "location");
+                else a.removeAttribute("aria-current");
+            });
         });
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach((s) => s && observer.observe(s));

@@ -48,31 +48,78 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 img, video { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; }
 
-/* The alphabet rail: Nebula's own scroll bar, as the page's contents. */
+/* The contents rail: the page's sections in reading order, grouped under
+   the first promise, each with a tick that lights up while you read it.
+   Wide screens show the labels; narrower ones show ticks, and the labels
+   when the pointer or focus is on the rail. */
 .rail {
     position: fixed;
     right: clamp(0.5rem, 1.5vw, 1.5rem);
     top: 50%;
     transform: translateY(-50%);
     z-index: 5;
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    text-align: right;
+}
+.rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.rail-group > ol { margin: 0.15rem 0 0.35rem; }
+.rail-head {
+    display: block;
+    padding: 0.25rem 1.6rem 0.25rem 0;
+    font-size: 0.7rem;
     font-weight: 600;
-    font-size: 0.95rem;
-    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dust);
+    opacity: 0.7;
 }
 .rail a {
+    position: relative;
     display: block;
-    width: 1.9rem;
-    line-height: 1.9rem;
-    text-decoration: none;
+    padding: 0.25rem 1.6rem 0.25rem 0.6rem;
     color: var(--dust);
-    border-radius: 50%;
-    transition: color 150ms, transform 150ms;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 0.4rem;
+    transition: color 150ms;
+}
+.rail-group a { font-size: 0.78rem; }
+.rail a::after {
+    content: "";
+    position: absolute;
+    right: 0.2rem;
+    top: 50%;
+    width: 0.6rem;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: 0.5;
+    transition: width 150ms, opacity 150ms;
 }
 .rail a:hover { color: var(--haze); }
-.rail a[aria-current="true"] { color: var(--flare); transform: scale(1.35); }
+.rail a[aria-current="location"] { color: var(--flare); font-weight: 600; }
+.rail a[aria-current="location"]::after { width: 1.1rem; opacity: 1; }
+.rail a:focus-visible { outline: 2px solid var(--flare); outline-offset: 2px; }
+
+/* Between a tablet and a wide screen there is no room beside the column for
+   labels: show ticks, and the labels on a panel while the rail is in use. */
+@media (max-width: 100rem) {
+    .rail { padding: 0.5rem 0; border-radius: 0.75rem; transition: background-color 150ms; }
+    .rail a, .rail a[aria-current="location"], .rail-head { color: transparent; }
+    .rail a::after { color: var(--dust); }
+    .rail a[aria-current="location"]::after { color: var(--flare); }
+    .rail:hover, .rail:focus-within {
+        background: color-mix(in srgb, var(--void) 88%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 0 0 1px var(--line);
+    }
+    .rail:hover a, .rail:focus-within a { color: var(--dust); }
+    .rail:hover .rail-head, .rail:focus-within .rail-head { color: var(--dust); }
+    .rail:hover a[aria-current="location"], .rail:focus-within a[aria-current="location"] { color: var(--flare); }
+    .rail:hover a:hover, .rail:focus-within a:hover { color: var(--haze); }
+}
 
 /* The bar stays with the reader, so Download is never a scroll away. */
 .top {
