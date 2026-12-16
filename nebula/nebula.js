@@ -40,8 +40,8 @@ const FIRST_LOOK = 0;
 // from it: neutral and tonal surfaces, and the accent for the dots.
 const WALLS = {
     violet: { neutral: "#2A2540", tonal: "#4A3C8C", accent: "#B9A3FF" },
-    teal: { neutral: "#1E2B2D", tonal: "#1F5B5A", accent: "#7FE3D4" },
-    ember: { neutral: "#2E2220", tonal: "#6B3424", accent: "#FFB59A" },
+    mint: { neutral: "#263532", tonal: "#2C6B63", accent: "#86E0D0" },
+    dawn: { neutral: "#3B2F2C", tonal: "#8A4A3E", accent: "#FFB4A1" },
     blue: { neutral: "#22283A", tonal: "#2D4C8A", accent: "#A9C7FF" }
 };
 const SURFACE_NAMES = { bars: "Search bars", windows: "Windows and menus", panels: "Panels" };
