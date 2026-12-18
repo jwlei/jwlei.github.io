@@ -6,7 +6,7 @@
 // What changes with each release. The release skill updates these lines and
 // every element marked data-fact in index.html, so the two always agree.
 const FACTS = {
-    version: "0.3.5.4",
+    version: "0.3.5.5",
     apkMb: "7.4",
     languages: ["English", "German", "Spanish", "French", "Italian", "Norwegian", "Polish", "Portuguese (Brazil)", "Russian", "Chinese (Simplified)"]
 };
