@@ -4,37 +4,49 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0A081C" />
-    <meta name="description" content="Nebula is a free, open source Android home screen you can shape down to the last border: blur, glass and Material You on every surface, with a live preview of each change. No internet permission, and built light so it stays quick." />
+    <meta name="description" content="Find and launch your apps quickly, with a workflow that fits you best. Nebula is a private, open-source Android launcher that works and looks exactly the way you want. No internet permission." i18n-content="nebula-meta-description" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.jleiros.com/nebula/" />
     <meta property="og:title" content="Nebula launcher for Android" />
-    <meta property="og:description" content="Make it yours, keep it yours, keep it fast. Blur, glass and Material You on every surface, previewed live. No internet permission. Built on Supernova." />
+    <meta property="og:description" content="Works and looks exactly the way you want. A private, open-source Android launcher: find and launch your apps quickly, with a workflow that fits you best." i18n-content="nebula-og-description" />
     <meta property="og:image" content="https://www.jleiros.com/nebula/media/h_widgets.webp" />
     <title>Nebula launcher for Android</title>
+    <link rel="canonical" href="https://www.jleiros.com/nebula/" />
+    <link rel="alternate" href="https://www.jleiros.com/nebula/" hreflang="en" />
+    <link rel="alternate" href="https://www.jleiros.com/nebula/?lang=no" hreflang="nb" />
+    <link rel="alternate" href="https://www.jleiros.com/nebula/" hreflang="x-default" />
     <link rel="icon" type="image/svg+xml" href="/media/images/icons/favicon.svg" />
+    <!-- The HTML is in English, the site's default. For ?lang=no the text that will be translated stays hidden
+         until nebula.js has put the Norwegian in place (it removes the class), and shows after 3 s whatever happens. -->
+    <script>
+        (function () {
+            if (new URLSearchParams(location.search).get("lang") !== "no") return;
+            var root = document.documentElement;
+            root.classList.add("i18n-pending");
+            setTimeout(function () { root.classList.remove("i18n-pending"); }, 3000);
+        })();
+    </script>
+    <style>
+        .i18n-pending [i18n-key] { visibility: hidden; }
+    </style>
     <link rel="stylesheet" href="nebula.css" />
 </head>
 <body>
-    <nav class="rail" aria-label="On this page">
+    <nav class="rail" aria-label="On this page" i18n-aria-label="nebula-rail-label">
         <ol>
-            <li class="rail-group"><span class="rail-head">Make it yours</span>
-                <ol>
-                    <li><a href="#live">Live preview</a></li>
-                    <li><a href="#materials">Blur and glass</a></li>
-                    <li><a href="#material">Material You</a></li>
-                    <li><a href="#gradients">Gradients</a></li>
-                    <li><a href="#yours">Every surface</a></li>
-                    <li><a href="#detail">The details</a></li>
-                    <li><a href="#widgets">Widgets</a></li>
-                    <li><a href="#start">Setup</a></li>
-                    <li><a href="#find">Finding apps</a></li>
-                    <li><a href="#styles">Home styles</a></li>
-                </ol>
-            </li>
-            <li><a href="#private">Keep it yours</a></li>
-            <li><a href="#fast">Keep it fast</a></li>
-            <li><a href="#roots">Origins</a></li>
-            <li><a href="#everything">All features</a></li>
-            <li><a href="#questions">Questions</a></li>
-            <li><a href="#get">Download</a></li>
+            <li><a href="#works" i18n-key="nebula-rail-works">Workflow</a></li>
+            <li><a href="#find" i18n-key="nebula-rail-find">Finding apps</a></li>
+            <li><a href="#looks" i18n-key="nebula-rail-looks">Presets</a></li>
+            <li><a href="#material" i18n-key="nebula-rail-material">Material You</a></li>
+            <li><a href="#yours" i18n-key="nebula-rail-yours">Every surface</a></li>
+            <li><a href="#private" i18n-key="nebula-rail-private">Private</a></li>
+            <li><a href="#easy" i18n-key="nebula-rail-easy">Easy to change</a></li>
+            <li><a href="#live" i18n-key="nebula-rail-live">Try it</a></li>
+            <li><a href="#fast" i18n-key="nebula-rail-fast">Built light</a></li>
+            <li><a href="#roots" i18n-key="nebula-rail-roots">Origins</a></li>
+            <li><a href="#everything" i18n-key="nebula-rail-everything">All features</a></li>
+            <li><a href="#questions" i18n-key="nebula-rail-questions">Questions</a></li>
+            <li><a href="#get" i18n-key="nebula-rail-get">Download</a></li>
         </ol>
     </nav>
 
@@ -42,13 +54,17 @@
         <div class="top-in">
             <a class="brand" href="#top"><img src="nebula-mark.svg" alt="" width="28" height="28" /> Nebula<span class="brand-rest">&nbsp;launcher for Android</span></a>
             <a class="back" href="https://www.jleiros.com/">← jleiros.com</a>
-            <nav aria-label="Sections">
-                <a href="#customize">Customize</a>
-                <a href="#private">Privacy</a>
-                <a href="#fast">Performance</a>
-                <a href="#everything">Features</a>
+            <nav aria-label="Sections" i18n-aria-label="nebula-nav-label">
+                <a href="#works" i18n-key="nebula-nav-works">Workflow</a>
+                <a href="#looks" i18n-key="nebula-nav-looks">Looks</a>
+                <a href="#private" i18n-key="nebula-nav-private">Privacy</a>
+                <a href="#everything" i18n-key="nebula-nav-features">Features</a>
             </nav>
-            <a class="top-get" href="#get">Download</a>
+            <div class="langs" role="group" aria-label="Language selection" i18n-aria-label="language-selector">
+                <button type="button" class="language-switcher" data-locale="no" aria-label="Switch to Norwegian" i18n-aria-label="language-norwegian" aria-pressed="false">NO</button>
+                <button type="button" class="language-switcher" data-locale="en" aria-label="Switch to English" i18n-aria-label="language-english" aria-pressed="true">EN</button>
+            </div>
+            <a class="top-get" href="#get" i18n-key="nebula-nav-get">Download</a>
         </div>
     </header>
 
@@ -56,455 +72,598 @@
         <section class="hero" id="top" aria-labelledby="hero-title">
             <div class="hero-text">
                 <p class="product">Nebula launcher for Android</p>
-                <h1 id="hero-title">Make it yours.<br />Keep it yours.<br />Keep it fast.</h1>
-                <p class="lede">Nebula is an Android home screen you can shape down to the last border: blur, glass and your wallpaper's colors on every surface, with a live preview of each change. It has no internet permission, and it is built light, so it starts fast and stays quick.</p>
+                <h1 id="hero-title" i18n-key="nebula-hero-title">Works and looks exactly the way you want.</h1>
+                <p class="lede" i18n-key="nebula-hero-lede">Find and launch your apps quickly, with a workflow that fits you best: a dock inside the app drawer, one tap on a letter, the alphabet under your thumb, search that does more than find. Nebula is a private, open-source Android launcher, and every surface can look the way you want.</p>
                 <p class="cta">
-                    <a class="button" href="https://github.com/jwlei/nebula-launcher/releases/latest">Get the APK</a>
-                    <a class="button ghost" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/jwlei/nebula-launcher">Add to Obtainium</a>
+                    <a class="button" href="#get" i18n-key="nebula-hero-get">Get Nebula</a>
+                    <a class="button ghost" href="#works" i18n-key="nebula-hero-see">See it move</a>
                 </p>
-                <p class="fine">Free and open source, for Android 9 and newer. Built on <a href="#roots">Supernova</a>, the open source launcher inspired by the popular Nova Launcher. F-Droid listing on the way.</p>
-                <dl class="proof">
-                    <div><dt>surfaces, each with its own blur, color and border</dt><dd>6</dd></div>
-                    <div><dt>internet permissions: it cannot go online</dt><dd>0</dd></div>
-                    <div><dt>MB to download, compiled ahead for its first start</dt><dd data-fact="apk-mb">6.9</dd></div>
-                </dl>
+                <p class="fine"><span i18n-key="nebula-hero-fine-a">Free and open source, for Android 9 and newer. Built on</span> <a href="#roots">Supernova</a><span i18n-key="nebula-hero-fine-b">, the open source launcher inspired by the popular Nova Launcher. F-Droid listing on the way.</span></p>
             </div>
             <figure class="hero-shot">
                 <div class="phone">
-                    <img id="hero-img" src="media/h_widgets.webp" alt="A frosted home screen: Clock, Battery and At a glance widgets on blurred panels that match the dock and search bar" width="540" height="1177" />
+                    <img id="hero-img" src="media/h_widgets.webp" alt="Home screen with Clock, Battery and At a glance widgets on panels that match the dock, on a night-sky wallpaper" i18n-alt="nebula-hero-widgets-alt" width="540" height="1212" />
                 </div>
-                <div class="dots" id="hero-dots" role="radiogroup" aria-label="Show the home screen in another finish"></div>
-                <figcaption id="hero-name">Frosted, with widgets to match</figcaption>
+                <figcaption id="hero-name" i18n-key="nebula-hero-widgets">Nebula, with widgets to match</figcaption>
             </figure>
+            <div class="hero-picks" id="hero-picks" role="radiogroup" aria-label="Show another setup" i18n-aria-label="nebula-hero-picks">
+                <!-- filled by nebula.js from HERO -->
+            </div>
         </section>
 
-        <section class="band pillars" id="why" aria-label="What Nebula stands for">
-            <a class="pillar" href="#customize">
-                <span class="eyebrow">Customization</span>
-                <h2>Every surface is yours</h2>
-                <p>Blur, glass, colors, borders, opacity, shapes and spacing for the dock, drawer, folders, menus, search bars and widgets, each on its own. Every change shows in a live preview before you leave the page.</p>
-            </a>
+        <section class="band pillars" id="why" aria-label="What Nebula promises" i18n-aria-label="nebula-pillars-label">
             <a class="pillar" href="#private">
-                <span class="eyebrow">Privacy first</span>
-                <h2>Nothing leaves your phone</h2>
-                <p>No internet permission, no account, no ads, no analytics, no Google services. Every other permission stays off until you turn on the feature that needs it.</p>
+                <span class="eyebrow" i18n-key="nebula-pillar-private-kick">Private</span>
+                <h2 i18n-key="nebula-pillar-private-title">Private by design</h2>
+                <p i18n-key="nebula-pillar-private-text">No internet permission. No ads, tracking or account.</p>
             </a>
-            <a class="pillar" href="#fast">
-                <span class="eyebrow">Performance</span>
-                <h2>Built light, so it stays quick</h2>
-                <p>A <span data-fact="apk-mb">6.9</span> MB app with its start-up code compiled ahead of time, icons cached off the main thread, and nothing running in the background unless a feature you turn on needs it.</p>
+            <a class="pillar" href="#works">
+                <span class="eyebrow" i18n-key="nebula-pillar-works-kick">Function</span>
+                <h2 i18n-key="nebula-pillar-works-title">Works the way you want</h2>
+                <p i18n-key="nebula-pillar-works-text">Find and launch apps fast, your way: a drawer dock, one-tap letters, search, gestures.</p>
+            </a>
+            <a class="pillar" href="#looks">
+                <span class="eyebrow" i18n-key="nebula-pillar-looks-kick">Form</span>
+                <h2 i18n-key="nebula-pillar-looks-title">Looks the way you want</h2>
+                <p i18n-key="nebula-pillar-looks-text">Blur, glass, Material You or pure black, set for each surface.</p>
+            </a>
+            <a class="pillar" href="#easy">
+                <span class="eyebrow" i18n-key="nebula-pillar-easy-kick">Easy</span>
+                <h2 i18n-key="nebula-pillar-easy-title">Effortless to change</h2>
+                <p i18n-key="nebula-pillar-easy-text">Live previews, one-tap undo and a guided first run.</p>
             </a>
         </section>
 
-        <div id="customize">
-            <section class="band" id="live" aria-labelledby="live-title">
-                <div class="section-head">
-                    <p class="eyebrow">Live previews</p>
-                    <h2 id="live-title">See every change before you keep it</h2>
-                    <p>Every page of Nebula's settings opens with a preview of what it changes, drawn on your own wallpaper. Move a slider and the preview moves with it. Undo is one tap away, and Reset puts a page back.</p>
-                    <p>Try it: this is the Theme page's preview, rebuilt with its own settings and names. Tap a surface in the preview, or pick one above the controls.</p>
-                </div>
-                <div class="live">
-                    <div class="lp-stage" id="lp-stage" aria-label="Preview">
-                        <button type="button" class="lp-sample lp-bars" data-surface="bars"><span>Search bars</span><i></i></button>
-                        <button type="button" class="lp-sample lp-windows" data-surface="windows"><span>Windows and menus</span><i></i></button>
-                        <button type="button" class="lp-sample lp-panels" data-surface="panels"><span>Panels</span><i></i></button>
-                    </div>
-                    <form class="lp-controls" id="lp-controls" aria-label="Theme settings">
-                        <p class="lp-now" id="lp-now" aria-live="polite">Search bars</p>
-                        <div class="lp-row">
-                            <span class="lp-label" id="lbl-surface">Surface</span>
-                            <div class="seg" role="radiogroup" aria-labelledby="lbl-surface" data-key="surface">
-                                <button type="button" role="radio" data-value="bars">Search bars</button>
-                                <button type="button" role="radio" data-value="windows">Windows and menus</button>
-                                <button type="button" role="radio" data-value="panels">Panels</button>
-                            </div>
-                        </div>
-                        <div class="lp-row">
-                            <span class="lp-label" id="lbl-bg">Background</span>
-                            <div class="seg swatchy" role="radiogroup" aria-labelledby="lbl-bg" data-key="bg">
-                                <button type="button" role="radio" data-value="neutral"><i></i>Neutral</button>
-                                <button type="button" role="radio" data-value="tonal"><i></i>Tonal</button>
-                                <button type="button" role="radio" data-value="black"><i></i>Black</button>
-                                <button type="button" role="radio" data-value="glass"><i></i>Glass</button>
-                            </div>
-                        </div>
-                        <div class="lp-row">
-                            <label class="lp-label" for="lp-opacity">Opacity <output id="out-opacity"></output></label>
-                            <input type="range" id="lp-opacity" data-key="opacity" min="0" max="100" step="1" />
-                        </div>
-                        <div class="lp-row">
-                            <label class="lp-label" for="lp-blur">Blur <output id="out-blur"></output></label>
-                            <input type="range" id="lp-blur" data-key="blur" min="0" max="100" step="1" />
-                        </div>
-                        <div class="lp-row">
-                            <span class="lp-label" id="lbl-border">Border</span>
-                            <div class="seg" role="radiogroup" aria-labelledby="lbl-border" data-key="border">
-                                <button type="button" role="radio" data-value="0">Off</button>
-                                <button type="button" role="radio" data-value="1">Thin</button>
-                                <button type="button" role="radio" data-value="2">Thick</button>
-                                <button type="button" role="radio" data-value="3">Extra thick</button>
-                            </div>
-                        </div>
-                        <div class="lp-row">
-                            <label class="lp-label" for="lp-radius">Corner radius <output id="out-radius"></output></label>
-                            <input type="range" id="lp-radius" data-key="radius" min="0" max="32" step="1" />
-                        </div>
-                        <div class="lp-row">
-                            <span class="lp-label" id="lbl-wall">Wallpaper</span>
-                            <div class="seg walls" role="radiogroup" aria-labelledby="lbl-wall" data-key="wall">
-                                <button type="button" role="radio" data-value="violet" aria-label="Violet wallpaper" style="--w:url(media/wall_violet.webp)"></button>
-                                <button type="button" role="radio" data-value="mint" aria-label="Mint wave lines wallpaper" style="--w:url(media/wall_mint.webp)"></button>
-                                <button type="button" role="radio" data-value="dawn" aria-label="Dawn contour lines wallpaper" style="--w:url(media/wall_dawn.webp)"></button>
-                                <button type="button" role="radio" data-value="blue" aria-label="Blue wallpaper" style="--w:url(media/wall_blue.webp)"></button>
-                            </div>
-                        </div>
-                        <div class="lp-actions">
-                            <button type="button" class="button ghost small" id="lp-undo">Undo</button>
-                            <button type="button" class="button ghost small" id="lp-reset">Reset</button>
-                        </div>
-                    </form>
-                    <figure class="lp-real">
-                        <img src="media/theme_page.webp" alt="Nebula's Theme page on a phone: a preview of search bars, windows and menus, and panels on an ember wallpaper" width="540" height="1177" loading="lazy" />
-                        <figcaption>The real one, on a phone</figcaption>
-                    </figure>
-                </div>
-                <p class="also">Pick another wallpaper and the neutral and tonal colors follow it, as Material You does on your phone.</p>
-            </section>
+        <section class="band" id="works" aria-labelledby="works-title">
+            <div class="section-head">
+                <p class="eyebrow" i18n-key="nebula-works-kick">Your workflow</p>
+                <h2 id="works-title" i18n-key="nebula-works-title">Works the way you do</h2>
+                <p i18n-key="nebula-works-text">Start from how you reach for your apps, not from a fixed grid. Keep your everyday apps and folders in a dock inside the drawer, give each tab its own, sort the rest your way, and open any app with one tap on its letter.</p>
+            </div>
+            <div class="shots">
+                <figure>
+                    <video data-auto controls muted loop playsinline preload="none" poster="media/drawer_dock_poster.webp" width="540" height="1212" aria-label="The drawer dock: one per tab, and a folder opening from it" i18n-aria-label="nebula-works-dock-label">
+                        <source src="media/drawer_dock.webm" type="video/webm" />
+                        <source src="media/drawer_dock.mp4" type="video/mp4" />
+                    </video>
+                    <figcaption i18n-key="nebula-works-dock">A dock inside the drawer, shared or one per tab, with folders in it.</figcaption>
+                </figure>
+                <figure>
+                    <video data-auto controls muted loop playsinline preload="none" poster="media/drawer_dock_add_poster.webp" width="540" height="1212" aria-label="Adding an app to the drawer dock from its menu, removing it, and the Undo bar" i18n-aria-label="nebula-works-add-label">
+                        <source src="media/drawer_dock_add.webm" type="video/webm" />
+                        <source src="media/drawer_dock_add.mp4" type="video/mp4" />
+                    </video>
+                    <figcaption i18n-key="nebula-works-add">Hold an app, Add to, Drawer dock. Remove it the same way, with Undo.</figcaption>
+                </figure>
+                <figure><img loading="lazy" src="media/n_drawer_dock_tabs.webp" width="540" height="1212" alt="The Media tab of the app drawer with a dock of its own" i18n-alt="nebula-works-tabs-alt" /><figcaption i18n-key="nebula-works-tabs">The Media tab keeps its own dock.</figcaption></figure>
+                <figure><img loading="lazy" src="media/n_scroller_left.webp" width="540" height="1212" alt="The app drawer with its letter bar on the left edge" i18n-alt="nebula-works-left-alt" /><figcaption i18n-key="nebula-works-left">Letters on the left, for the other hand.</figcaption></figure>
+                <figure><img loading="lazy" src="media/n_color_order.webp" width="540" height="1212" alt="The app drawer in an order dragged by hand: red icons first, then yellow, green, blue and purple" i18n-alt="nebula-works-order-alt" /><figcaption i18n-key="nebula-works-order">Your own order, dragged into place. Here by color.</figcaption></figure>
+            </div>
 
-            <section class="band" id="materials" aria-labelledby="materials-title">
-                <div class="section-head">
-                    <h2 id="materials-title">Blur, glass or Material You</h2>
-                    <p>Choose what the launcher is made of. Frosted blur over your wallpaper, clear or smoked glass, solid surfaces in your phone's own tones, or true black for an OLED screen. Each one reaches the home screen, the app drawer and Search by index together.</p>
-                </div>
-                <div class="strip more lead">
-                    <figure><img loading="lazy" src="media/h_widgets.webp" alt="The home screen in frosted blur: the wallpaper heavily blurred behind light panels" width="540" height="1177" /><figcaption>Frosted blur</figcaption></figure>
-                    <figure><img loading="lazy" src="media/n_soft_blur.webp" alt="The same home screen in soft blur: the wallpaper itself softened, with light tints over it" width="540" height="1177" /><figcaption>Soft blur, same screen</figcaption></figure>
-                </div>
-                <div class="looks" id="looks">
-                    <!-- filled by nebula.js from LOOKS -->
-                </div>
-                <div class="trio" aria-live="polite">
-                    <figure><img id="pv-home" src="media/h_9.webp" alt="" width="540" height="1176" /><figcaption>Home</figcaption></figure>
-                    <figure><img id="pv-drawer" src="media/d_9.webp" alt="" width="540" height="1176" /><figcaption>App drawer</figcaption></figure>
-                    <figure><img id="pv-index" src="media/x_9.webp" alt="" width="540" height="1176" /><figcaption>Search by index</figcaption></figure>
-                </div>
-                <p class="preset-about" id="pv-about"></p>
-            </section>
-
-            <section class="band" id="material" aria-labelledby="material-title">
-                <div class="pair flip">
-                    <div class="note">
-                        <h2 id="material-title">Your wallpaper picks the colors</h2>
-                        <p>Nebula reads your wallpaper the way Android's Material You does, and colors the whole launcher from it: the search bar, the dock, the drawer, menus and folders. Turn on tinted icons and every icon follows too.</p>
-                        <p>Change the wallpaper and the launcher changes with it, as here. Or pick any color and opacity yourself, from a full picker or gradients made from your wallpaper.</p>
-                    </div>
-                    <figure class="phone">
-                        <video data-auto muted loop playsinline preload="none" poster="media/material_you_poster.webp" aria-label="The wallpaper changing from violet to teal, ember and blue, with the search bar and tinted icons changing color each time">
-                            <source src="media/material_you.webm" type="video/webm" />
-                            <source src="media/material_you.mp4" type="video/mp4" />
-                        </video>
-                    </figure>
-                </div>
-                <div class="strip more">
-                    <figure><img loading="lazy" src="media/n_settings_violet.webp" alt="Nebula's Theme page on a violet wallpaper, its preview and controls in lavender" width="540" height="1177" /><figcaption>Settings on a violet wallpaper</figcaption></figure>
-                    <figure><img loading="lazy" src="media/n_settings_ember.webp" alt="The same Theme page on an ember wallpaper, its preview and controls in peach" width="540" height="1177" /><figcaption>The same page on ember: settings follow too</figcaption></figure>
-                </div>
-            </section>
-
-            <section class="band" id="gradients" aria-labelledby="gradients-title">
-                <div class="section-head">
-                    <h2 id="gradients-title">Gradients from your wallpaper</h2>
-                    <p>Any surface can be filled with a gradient made from your wallpaper's colors: the dock, the drawer, folders, menus and the search window, in any of eight directions, with its brightness set. Change the wallpaper and the gradient follows.</p>
-                </div>
-                <div class="strip more">
-                    <figure><img loading="lazy" src="media/n_gradient_home.webp" alt="The home screen on an ember wallpaper with an orange to violet gradient dock" width="540" height="1177" /><figcaption>A gradient dock</figcaption></figure>
-                    <figure><img loading="lazy" src="media/n_gradient_drawer.webp" alt="The app drawer filled with a gradient from the ember wallpaper, with its own dock at the foot" width="540" height="1177" /><figcaption>The drawer and its dock in the same gradient</figcaption></figure>
-                </div>
-            </section>
-
-            <section class="band" id="yours" aria-labelledby="yours-title">
-                <div class="section-head">
-                    <h2 id="yours-title">The same launcher, set up four ways</h2>
-                    <p>Layouts, icon packs, icon sizes and shapes. Every one of these is a setting.</p>
-                </div>
-                <div class="tabs" role="tablist" aria-label="Customization">
-                    <button role="tab" aria-selected="true" aria-controls="tab-layouts" id="t-layouts">Layouts</button>
-                    <button role="tab" aria-selected="false" aria-controls="tab-packs" id="t-packs" tabindex="-1">Icon packs</button>
-                    <button role="tab" aria-selected="false" aria-controls="tab-sizes" id="t-sizes" tabindex="-1">Icon sizes</button>
-                    <button role="tab" aria-selected="false" aria-controls="tab-shapes" id="t-shapes" tabindex="-1">Icon shapes</button>
-                </div>
-                <div class="strip" role="tabpanel" id="tab-layouts" aria-labelledby="t-layouts">
-                    <figure><img loading="lazy" src="media/l_minimal.webp" alt="Four big round icons and a dock, no labels, on a blue wallpaper" width="540" height="1176" /><figcaption>Minimal: four columns, big round icons, no names</figcaption></figure>
-                    <figure><img loading="lazy" src="media/l_dense.webp" alt="Six columns of smaller icons with a pill-shaped dock" width="540" height="1176" /><figcaption>Packed: six columns and a pill dock</figcaption></figure>
-                    <figure><img loading="lazy" src="media/l_dock3.webp" alt="A dock with three rows of apps on a blurred panel" width="540" height="1176" /><figcaption>A dock of three rows, on blur</figcaption></figure>
-                    <figure><img loading="lazy" src="media/l_themed.webp" alt="Tinted icons in orange from the wallpaper" width="540" height="1176" /><figcaption>Tinted icons in the wallpaper's color</figcaption></figure>
-                    <figure><img loading="lazy" src="media/n_search_top.webp" alt="The search bar at the top of the home screen, above the widgets" width="540" height="1177" /><figcaption>The search bar on top</figcaption></figure>
-                    <figure><img loading="lazy" src="media/n_search_none.webp" alt="The home screen with no search bar, the dock at the foot" width="540" height="1177" /><figcaption>Or no search bar at all</figcaption></figure>
-                    <figure><img loading="lazy" src="media/n_drawer_dock.webp" alt="The app drawer with a dock at its foot holding the Games folder and four apps" width="540" height="1177" /><figcaption>A dock in the drawer, folders too</figcaption></figure>
-                </div>
-                <div class="strip" role="tabpanel" id="tab-packs" aria-labelledby="t-packs" hidden>
-                    <figure><img loading="lazy" src="media/p_natewren.webp" alt="White line-drawn icons" width="540" height="1176" /><figcaption>Lines, by Nate Wren</figcaption></figure>
-                    <figure><img loading="lazy" src="media/p_jndapp.webp" alt="Pastel round icons" width="540" height="1176" /><figcaption>You Icons, by JNDApp</figcaption></figure>
-                    <figure><img loading="lazy" src="media/p_pashapuma.webp" alt="Dark icons with colored outlines" width="540" height="1176" /><figcaption>Pix Material Dark, by Pashapuma</figcaption></figure>
-                    <figure><img loading="lazy" src="media/p_bandot.webp" alt="Bright, flat round icons" width="540" height="1176" /><figcaption>Pastello You, by Bandot</figcaption></figure>
-                </div>
-                <div class="strip" role="tabpanel" id="tab-sizes" aria-labelledby="t-sizes" hidden>
-                    <figure><img loading="lazy" src="media/z_0_75.webp" alt="Icons at 75 percent" width="540" height="1176" /><figcaption>75%</figcaption></figure>
-                    <figure><img loading="lazy" src="media/z_1_0.webp" alt="Icons at 100 percent" width="540" height="1176" /><figcaption>100%</figcaption></figure>
-                    <figure><img loading="lazy" src="media/z_1_25.webp" alt="Icons at 125 percent" width="540" height="1176" /><figcaption>125%</figcaption></figure>
-                </div>
-                <div class="strip" role="tabpanel" id="tab-shapes" aria-labelledby="t-shapes" hidden>
-                    <figure><img loading="lazy" src="media/s_circle.webp" alt="Circle icons" width="540" height="1176" /><figcaption>Circle</figcaption></figure>
-                    <figure><img loading="lazy" src="media/s_teardrop.webp" alt="Teardrop icons" width="540" height="1176" /><figcaption>Teardrop</figcaption></figure>
-                    <figure><img loading="lazy" src="media/s_flower.webp" alt="Flower-shaped icons" width="540" height="1176" /><figcaption>Flower</figcaption></figure>
-                    <figure><img loading="lazy" src="media/s_hexagon_rounded.webp" alt="Rounded hexagon icons" width="540" height="1176" /><figcaption>Rounded hexagon</figcaption></figure>
-                </div>
-            </section>
-
-            <section class="band" id="detail" aria-labelledby="detail-title">
-                <div class="section-head">
-                    <h2 id="detail-title">Down to the last border</h2>
-                    <p>Most launchers give you a theme. Nebula gives every surface its own controls, and a general style per kind of surface that the rest follow until you change them.</p>
-                </div>
-                <ul class="details">
-                    <li><b>Blur, per surface</b><span>Dock, drawer, folders, menus, search bars and feed cards, each at its own strength from 0 to 32 dp.</span></li>
-                    <li><b>Glass</b><span>Clear glass for icons, search bars and folders, with the wallpaper showing through.</span></li>
-                    <li><b>Borders</b><span>Off, thin, thick, extra thick or a faded edge, on all sides or only the ones you pick.</span></li>
-                    <li><b>Any color, any opacity</b><span>A full picker with hex codes, or gradients made from your wallpaper. Separate opacity for text and accent.</span></li>
-                    <li><b>Light and dark apart</b><span>A surface's colors set for dark mode keep their own values in light mode.</span></li>
-                    <li><b>The dock</b><span>Up to three rows, as a pill, rounded or square, with its own margins and padding.</span></li>
-                    <li><b>The drawer</b><span>Grid, list or pages, tabs and folders, a dock of its own, and a custom order you drag into place.</span></li>
-                    <li><b>Folders</b><span>Custom previews, backgrounds, padding, and swipe to open.</span></li>
-                    <li><b>Widgets</b><span>Stacks of up to four, a Clock with your font and gradient, and one style page for corners, padding and blur.</span></li>
-                    <li><b>Gestures</b><span>Swipe, double tap, pinch and two fingers on the home screen, and five gestures on every single icon.</span></li>
-                    <li><b>Copy a look</b><span>Copy one surface's style onto another, instead of setting it twice.</span></li>
-                    <li><b>Undo everything</b><span>Undo a change, reset a page, or reset every color at once, with a snapshot taken first.</span></li>
-                </ul>
-            </section>
-
-            <section class="band" id="widgets" aria-labelledby="widgets-title">
-                <div class="section-head">
-                    <h2 id="widgets-title">Widgets that match the rest</h2>
-                    <p>Give any widget the same blur, tint and corners as your dock and search bar, from one Style screen with a live preview on your wallpaper. Nebula's own Clock, Calendar, Media, Battery, At a glance, Photo frame and Screen time widgets take their look from there too, and the Clock's text can carry a gradient.</p>
-                </div>
-                <div class="strip more">
-                    <figure><img loading="lazy" src="media/h_widgets.webp" alt="Clock, Battery and At a glance widgets on frosted panels matching the dock" width="540" height="1177" /><figcaption>Widgets on the dock's frosted blur</figcaption></figure>
-                    <figure><img loading="lazy" src="media/n_widget_style.webp" alt="The widget Style screen: the Clock previewed on the wallpaper above its date and format options" width="540" height="1177" /><figcaption>One Style screen, previewed live</figcaption></figure>
-                </div>
-            </section>
-
-            <section class="band" id="start" aria-labelledby="start-title">
-                <div class="pair flip">
-                    <div class="note">
-                        <h2 id="start-title">Set up in six taps</h2>
-                        <p>The first run asks six things: a starting point, a theme, a color, an icon shape, a material and how much fits on a page. Each one is drawn on your own wallpaper as you tap it, the same live preview as in Settings.</p>
-                        <p>You can look around before Nebula becomes your home screen. Moving from Supernova, Nova Launcher, Lawnchair or Smart Launcher? Import its backup and keep your setup.</p>
-                    </div>
-                    <figure class="phone">
-                        <video data-auto muted loop playsinline preload="none" poster="media/presets_wizard_poster.webp" aria-label="A step of the first run, with the home screen preview changing as each choice is tapped">
-                            <source src="media/presets_wizard.webm" type="video/webm" />
-                            <source src="media/presets_wizard.mp4" type="video/mp4" />
-                        </video>
-                    </figure>
-                </div>
-            </section>
-
-            <section class="band" id="find" aria-labelledby="find-title">
-                <div class="pair">
-                    <figure class="phone">
-                        <video data-auto muted loop playsinline preload="none" poster="media/index_search_poster.webp" aria-label="Opening Search by index from the app drawer and tapping S, M, G and B to see each letter's apps">
+            <div class="sub" id="find">
+                <h3 i18n-key="nebula-find-title">Find an app your way</h3>
+                <p i18n-key="nebula-find-text">Tap a letter to see only the apps that start with it, slide along the alphabet under your thumb, or type a name. Search also sets timers and alarms, creates events and opens settings.</p>
+                <div class="shots">
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/index_search_poster.webp" width="540" height="1212" aria-label="Search by index: tapping letters shows each letter's apps" i18n-aria-label="nebula-find-index-label">
                             <source src="media/index_search.webm" type="video/webm" />
                             <source src="media/index_search.mp4" type="video/mp4" />
                         </video>
+                        <figcaption i18n-key="nebula-find-index">Search by index: one tap on a letter.</figcaption>
                     </figure>
-                    <div class="note">
-                        <h2 id="find-title">Even how you find your apps</h2>
-                        <p>Search by index puts the alphabet under your thumb: tap S and see only the apps that start with S. Its tiles, shape, size, columns and colors are settings like everything else.</p>
-                        <ul class="facts">
-                            <li>An alphabet bar in the drawer that follows your finger.</li>
-                            <li>The letters on the left or the right, for either hand.</li>
-                            <li>Search that also opens settings pages and sets timers, alarms and events.</li>
-                            <li>A custom order: drag the drawer into any order you like, such as by color.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="strip more">
-                    <figure><img loading="lazy" src="media/n_scroller_left.webp" alt="The app drawer with its alphabet bar on the left edge" width="540" height="1177" /><figcaption>The alphabet bar on the left</figcaption></figure>
-                    <figure><img loading="lazy" src="media/n_color_order.webp" alt="The app drawer in a custom order, red icons first, then yellow, green, blue and purple" width="540" height="1177" /><figcaption>A custom order, here by color</figcaption></figure>
-                </div>
-            </section>
-
-            <section class="band" id="styles" aria-labelledby="styles-title">
-                <div class="pair flip">
-                    <div class="note">
-                        <h2 id="styles-title">Or skip the grid</h2>
-                        <p>Two more home screens to try, in Labs: an alphabet list of your apps with its letters down the side, or Search by index as the home screen itself. Your grid waits where you left it for when you switch back.</p>
-                        <p class="beta">Beta. Turn them on in Settings, Labs.</p>
-                    </div>
-                    <figure class="phone">
-                        <video data-auto muted loop playsinline preload="none" poster="media/az_list_poster.webp" aria-label="An A to Z list as the home screen, with a finger sliding down its letters">
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/alphabet_scroll_poster.webp" width="540" height="1212" aria-label="Sliding down the letter bar in the app drawer" i18n-aria-label="nebula-find-alpha-label">
+                            <source src="media/alphabet_scroll.webm" type="video/webm" />
+                            <source src="media/alphabet_scroll.mp4" type="video/mp4" />
+                        </video>
+                        <figcaption i18n-key="nebula-find-alpha">Slide along the letters.</figcaption>
+                    </figure>
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/search_actions_poster.webp" width="540" height="1212" aria-label="Search: a sum, then an app with its shortcuts" i18n-aria-label="nebula-find-actions-label">
+                            <source src="media/search_actions.webm" type="video/webm" />
+                            <source src="media/search_actions.mp4" type="video/mp4" />
+                        </video>
+                        <figcaption i18n-key="nebula-find-actions">Search that does more: a sum, an app and its shortcuts.</figcaption>
+                    </figure>
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/search_timer_poster.webp" width="540" height="1212" aria-label="Typing timer 5 min in search sets a timer" i18n-aria-label="nebula-find-timer-label">
+                            <source src="media/search_timer.webm" type="video/webm" />
+                            <source src="media/search_timer.mp4" type="video/mp4" />
+                        </video>
+                        <figcaption i18n-key="nebula-find-timer">Type "timer 5 min" to set a timer.</figcaption>
+                    </figure>
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/az_list_poster.webp" width="540" height="1212" aria-label="The A to Z list as the home screen, with a finger sliding down its letters" i18n-aria-label="nebula-find-list-label">
                             <source src="media/az_list.webm" type="video/webm" />
                             <source src="media/az_list.mp4" type="video/mp4" />
                         </video>
+                        <figcaption i18n-key="nebula-find-list">Or skip the grid: a list as your home screen.</figcaption>
+                    </figure>
+                    <figure><img loading="lazy" src="media/m_index_home.webp" width="540" height="1212" alt="The letters of Search by index as the home screen" i18n-alt="nebula-find-indexhome-alt" /><figcaption i18n-key="nebula-find-indexhome">Or Search by index as your home screen.</figcaption></figure>
+                </div>
+                <p class="beta" i18n-key="nebula-find-beta">The two other home styles are a beta. Turn them on in Settings, Labs. Your grid waits where you left it.</p>
+                <p class="also" i18n-key="nebula-find-gestures">Gestures too: swipes, double tap, pinch and two fingers on the home screen, and five gestures on every icon, each with an action of its own.</p>
+            </div>
+        </section>
+
+        <section class="band" id="looks" aria-labelledby="looks-title">
+            <div class="section-head">
+                <p class="eyebrow" i18n-key="nebula-looks-kick">Your look</p>
+                <h2 id="looks-title" i18n-key="nebula-looks-title">Seven looks to start from</h2>
+                <p i18n-key="nebula-looks-text">Pick one in the first run or under Theme, then change any color, blur or border on top of it.</p>
+            </div>
+            <div class="preset-controls">
+                <div class="picker" id="presets" role="radiogroup" aria-label="Preset" i18n-aria-label="nebula-pv-label">
+                    <button type="button" role="radio" data-k="nebula" i18n-key="nebula-preset-nebula">Nebula</button>
+                    <button type="button" role="radio" data-k="clear_blur" i18n-key="nebula-preset-clear_blur">Clear blur</button>
+                    <button type="button" role="radio" data-k="material_solid" i18n-key="nebula-preset-material_solid">Material solid</button>
+                    <button type="button" role="radio" data-k="material_blur" i18n-key="nebula-preset-material_blur">Material blur</button>
+                    <button type="button" role="radio" data-k="black_graphite" i18n-key="nebula-preset-black_graphite">Black and graphite</button>
+                    <button type="button" role="radio" data-k="graphite_glass" i18n-key="nebula-preset-graphite_glass">Graphite glass</button>
+                    <button type="button" role="radio" data-k="clear_glass" i18n-key="nebula-preset-clear_glass">Clear glass</button>
+                </div>
+                <div class="wall-switch" id="wall-switch" hidden>
+                    <span class="lp-label" id="lbl-pv-wall" i18n-key="nebula-pv-wall">Wallpaper</span>
+                    <div class="seg" role="radiogroup" aria-labelledby="lbl-pv-wall">
+                        <button type="button" role="radio" data-wall="green"><i class="sw-green"></i><span i18n-key="nebula-pv-green">Green</span></button>
+                        <button type="button" role="radio" data-wall="red"><i class="sw-red"></i><span i18n-key="nebula-pv-red">Red</span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="trio" id="pv-shots" aria-live="polite">
+                <figure><img id="pv-home" loading="lazy" src="media/h_nebula.webp" width="540" height="1212" alt="Home screen in the Nebula preset" /><figcaption i18n-key="nebula-pv-home">Home screen</figcaption></figure>
+                <figure><img id="pv-drawer" loading="lazy" src="media/d_nebula.webp" width="540" height="1212" alt="App drawer in the Nebula preset" /><figcaption i18n-key="nebula-pv-drawer">App drawer</figcaption></figure>
+                <figure><img id="pv-index" loading="lazy" src="media/x_nebula.webp" width="540" height="1212" alt="Search by index in the Nebula preset" /><figcaption i18n-key="nebula-pv-index">Search by index</figcaption></figure>
+            </div>
+            <p class="preset-about" id="pv-about" i18n-key="nebula-preset-nebula-about">Original app icons, no dock panel, and a dark see-through search bar and drawer.</p>
+            <p class="fine" i18n-key="nebula-looks-blur-note">Blur behind the dock, menus and search bars needs Nebula's accessibility service. Settings shows how to turn it on.</p>
+
+            <div class="sub" id="material">
+                <h3 i18n-key="nebula-material-title">Material You, all the way through. Widgets too.</h3>
+                <p i18n-key="nebula-material-text">Pick Material solid or Material blur and the whole launcher takes your phone's colors: the dock, the drawer, folders, menus, search, tinted icons, Nebula's own Settings and Nebula's widgets. Change the wallpaper and all of it follows.</p>
+                <div class="shots">
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/material_you_poster.webp" width="540" height="1212" aria-label="The same home screen on four wallpapers, its colors following each one" i18n-aria-label="nebula-material-clip-label">
+                            <source src="media/material_you.webm" type="video/webm" />
+                            <source src="media/material_you.mp4" type="video/mp4" />
+                        </video>
+                        <figcaption i18n-key="nebula-material-clip">The same home screen on four wallpapers.</figcaption>
+                    </figure>
+                    <figure><img loading="lazy" src="media/h_material_solid.webp" width="540" height="1212" alt="Home screen in the Material solid preset" i18n-alt="nebula-material-solid-alt" /><figcaption i18n-key="nebula-material-solid">Material solid.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/h_tinted.webp" width="540" height="1212" alt="Home screen with tinted icons and widgets on a teal wallpaper" i18n-alt="nebula-material-tinted-alt" /><figcaption i18n-key="nebula-material-tinted">Tinted icons and widgets in the same palette.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/n_settings_teal.webp" width="540" height="1212" alt="Nebula's Theme page on a teal wallpaper, its controls in teal" i18n-alt="nebula-material-teal-alt" /><figcaption i18n-key="nebula-material-teal">Settings follow too.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/n_settings_crimson.webp" width="540" height="1212" alt="The same Theme page on a crimson wallpaper, its controls in pink" i18n-alt="nebula-material-crimson-alt" /><figcaption i18n-key="nebula-material-crimson">The same page on a crimson wallpaper.</figcaption></figure>
+                </div>
+            </div>
+
+            <div class="sub" id="yours">
+                <h3 i18n-key="nebula-yours-title">Then every surface, one by one</h3>
+                <p i18n-key="nebula-yours-text">Color, opacity, blur, glass, borders and corners for the dock, drawer, folders, menus, search bars, feed cards and widgets, each on its own or following a general style.</p>
+                <div class="tabs" role="tablist" aria-label="Every surface" i18n-aria-label="nebula-tabs-label">
+                    <button role="tab" aria-selected="true" aria-controls="tab-layouts" id="t-layouts" i18n-key="nebula-tab-layouts">Layouts</button>
+                    <button role="tab" aria-selected="false" aria-controls="tab-packs" id="t-packs" tabindex="-1" i18n-key="nebula-tab-packs">Icon packs</button>
+                    <button role="tab" aria-selected="false" aria-controls="tab-shapes" id="t-shapes" tabindex="-1" i18n-key="nebula-tab-shapes">Icon shapes</button>
+                    <button role="tab" aria-selected="false" aria-controls="tab-sizes" id="t-sizes" tabindex="-1" i18n-key="nebula-tab-sizes">Icon sizes</button>
+                    <button role="tab" aria-selected="false" aria-controls="tab-widgets" id="t-widgets" tabindex="-1" i18n-key="nebula-tab-widgets">Widgets</button>
+                </div>
+                <div class="shots" role="tabpanel" id="tab-layouts" aria-labelledby="t-layouts">
+                    <figure><img loading="lazy" src="media/l_dock_pill.webp" width="540" height="1212" alt="A four-app dock shaped as a pill, with a margin at each side" i18n-alt="nebula-lay-pill-alt" /><figcaption i18n-key="nebula-lay-pill">The dock as a pill.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/l_dock1.webp" width="540" height="1212" alt="A one-row dock on a rounded, blurred panel" i18n-alt="nebula-lay-dock1-alt" /><figcaption i18n-key="nebula-lay-dock1">One row on a blurred panel.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/l_dense.webp" width="540" height="1212" alt="A home screen of six columns with a pill dock of six apps" i18n-alt="nebula-lay-dense-alt" /><figcaption i18n-key="nebula-lay-dense">Six columns.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/n_gradient_drawer.webp" width="540" height="1212" alt="The app drawer filled with a blue to yellow gradient" i18n-alt="nebula-lay-gradient-alt" /><figcaption i18n-key="nebula-lay-gradient">A drawer in a gradient from the wallpaper.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/n_search_top.webp" width="540" height="1212" alt="The search bar at the top of the home screen, under the status bar" i18n-alt="nebula-lay-top-alt" /><figcaption i18n-key="nebula-lay-top">The search bar on top.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/n_search_none.webp" width="540" height="1212" alt="The home screen with no search bar" i18n-alt="nebula-lay-none-alt" /><figcaption i18n-key="nebula-lay-none">Or no search bar at all.</figcaption></figure>
+                </div>
+                <div class="shots" role="tabpanel" id="tab-packs" aria-labelledby="t-packs" hidden>
+                    <figure><img loading="lazy" src="media/p_delta.webp" width="540" height="1212" alt="The home screen with the Delta icon pack" i18n-alt="nebula-pack-delta-alt" /><figcaption>Delta</figcaption></figure>
+                    <figure><img loading="lazy" src="media/p_ameixa.webp" width="540" height="1212" alt="The home screen with the Ameixa icon pack" i18n-alt="nebula-pack-ameixa-alt" /><figcaption>Ameixa</figcaption></figure>
+                    <figure><img loading="lazy" src="media/p_arcticons.webp" width="540" height="1212" alt="The home screen with the line-drawn Arcticons icon pack on a crimson wallpaper" i18n-alt="nebula-pack-arcticons-alt" /><figcaption>Arcticons</figcaption></figure>
+                </div>
+                <div class="shots" role="tabpanel" id="tab-shapes" aria-labelledby="t-shapes" hidden>
+                    <figure><img loading="lazy" src="media/s_flower.webp" width="540" height="1212" alt="Flower-shaped icons" i18n-alt="nebula-shape-flower-alt" /><figcaption i18n-key="nebula-shape-flower">Flower, one of 15 shapes</figcaption></figure>
+                    <figure><img loading="lazy" src="media/s_teardrop.webp" width="540" height="1212" alt="Teardrop-shaped icons" i18n-alt="nebula-shape-teardrop-alt" /><figcaption i18n-key="nebula-shape-teardrop">Teardrop</figcaption></figure>
+                    <figure><img loading="lazy" src="media/s_hexagon_rounded.webp" width="540" height="1212" alt="Icons as rounded hexagons" i18n-alt="nebula-shape-hexagon-alt" /><figcaption i18n-key="nebula-shape-hexagon">Rounded hexagon</figcaption></figure>
+                    <figure><img loading="lazy" src="media/s_circle.webp" width="540" height="1212" alt="Round icons" i18n-alt="nebula-shape-circle-alt" /><figcaption i18n-key="nebula-shape-circle">Circle</figcaption></figure>
+                </div>
+                <div class="shots" role="tabpanel" id="tab-sizes" aria-labelledby="t-sizes" hidden>
+                    <figure><img loading="lazy" src="media/z_0_75.webp" width="540" height="1212" alt="Icons at 75 percent" i18n-alt="nebula-size-75-alt" /><figcaption>75%</figcaption></figure>
+                    <figure><img loading="lazy" src="media/z_1_0.webp" width="540" height="1212" alt="Icons at 100 percent" i18n-alt="nebula-size-100-alt" /><figcaption>100%</figcaption></figure>
+                    <figure><img loading="lazy" src="media/z_1_25.webp" width="540" height="1212" alt="Icons at 125 percent" i18n-alt="nebula-size-125-alt" /><figcaption>125%</figcaption></figure>
+                </div>
+                <div class="shots" role="tabpanel" id="tab-widgets" aria-labelledby="t-widgets" hidden>
+                    <figure id="widgets"><img loading="lazy" src="media/h_widgets.webp" width="540" height="1212" alt="Clock, Battery and At a glance widgets on panels that match the dock" i18n-alt="nebula-wid-match-alt" /><figcaption i18n-key="nebula-wid-match">Nebula's own widgets, in the dock's look.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/n_widget_style.webp" width="540" height="1212" alt="The widget Style screen: the Clock previewed on the wallpaper above its date and font options" i18n-alt="nebula-wid-style-alt" /><figcaption i18n-key="nebula-wid-style">One Style screen for every widget, previewed on your wallpaper.</figcaption></figure>
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/widget_stack_poster.webp" width="540" height="1212" aria-label="A stack of three widgets, swiped through" i18n-aria-label="nebula-wid-stack-label">
+                            <source src="media/widget_stack.webm" type="video/webm" />
+                            <source src="media/widget_stack.mp4" type="video/mp4" />
+                        </video>
+                        <figcaption i18n-key="nebula-wid-stack">A stack of up to four widgets that you swipe through.</figcaption>
                     </figure>
                 </div>
-            </section>
-        </div>
+                <ul class="details">
+                    <li><b i18n-key="nebula-det-blur">Blur, per surface</b><span i18n-key="nebula-det-blur-text">Dock, drawer, folders, menus, search bars and feed, each with its own strength. Needs the accessibility service.</span></li>
+                    <li><b i18n-key="nebula-det-color">Any color, any opacity</b><span i18n-key="nebula-det-color-text">Any color and opacity, or one of the gradients made from your wallpaper's colors, previewed on what you're coloring.</span></li>
+                    <li><b i18n-key="nebula-det-modes">Light and dark apart</b><span i18n-key="nebula-det-modes-text">Light and dark mode keep their own values.</span></li>
+                    <li><b i18n-key="nebula-det-dock">The dock</b><span i18n-key="nebula-det-dock-text">Up to three rows, as a pill, rounded or square, with its own margins and padding.</span></li>
+                    <li><b i18n-key="nebula-det-drawer">The drawer</b><span i18n-key="nebula-det-drawer-text">A grid, a list or pages, sorted by name or in an order you drag into place, with tabs, folders and a dock of its own.</span></li>
+                    <li><b i18n-key="nebula-det-folders">Folders</b><span i18n-key="nebula-det-folders-text">A window by the icon or a full screen, with their own columns, preview, colors and icon. Swipe up to open one.</span></li>
+                    <li><b i18n-key="nebula-det-icons">Icons and labels</b><span i18n-key="nebula-det-icons-text">Icon packs, icon shapes and sizes, themed icons, glass icons, and your own font for labels.</span></li>
+                    <li><b i18n-key="nebula-det-widgets">Widgets</b><span i18n-key="nebula-det-widgets-text">Clock, Calendar, Media player, Battery, At a glance, Photo frame, Screen time and a blurred background panel.</span></li>
+                    <li><b i18n-key="nebula-det-copy">Copy a look</b><span i18n-key="nebula-det-copy-text">Copy the look of one surface to another, instead of setting it twice.</span></li>
+                </ul>
+            </div>
+        </section>
 
         <section class="band offline" id="private" aria-labelledby="private-title">
             <div class="offline-grid">
                 <div>
-                    <p class="eyebrow">Privacy first</p>
-                    <h2 id="private-title">It has no way to go online</h2>
-                    <p>Android lets an app use the network only if the app asks for the internet permission. Nebula never asks. That is stronger than a promise: there is no setting to trust and nothing to opt out of.</p>
-                    <p>No Google Play Services either, so it runs the same on a phone without Google. Lock any app behind your fingerprint, face or PIN, and hide the rest.</p>
-                    <p>Check it on your phone, under App info, Permissions, or read the source. <a href="https://github.com/jwlei/nebula-launcher/blob/main/PRIVACY.md">The privacy policy</a> lists every permission and when it is used.</p>
+                    <p class="eyebrow" i18n-key="nebula-private-kick">Private</p>
+                    <h2 id="private-title" i18n-key="nebula-private-title">It has no way to go online</h2>
+                    <p i18n-key="nebula-private-p1">Android lets an app use the network only if the app asks for the internet permission. Nebula never asks, so nothing you do on your home screen can leave the phone. No account, no ads, no tracking.</p>
+                    <p i18n-key="nebula-private-p2">No Google Play Services either, so it runs the same on a phone without Google. Lock any app behind your fingerprint, face or PIN, and hide the rest.</p>
+                    <p><span i18n-key="nebula-private-p3a">Check it on your phone, under App info, Permissions, or read the source.</span> <a href="https://github.com/jwlei/nebula-launcher/blob/main/PRIVACY.md" i18n-key="nebula-private-policy">The privacy policy</a> <span i18n-key="nebula-private-p3b">lists every permission and when it is used.</span></p>
                 </div>
                 <dl class="perms">
-                    <div class="never"><dt>Internet</dt><dd>Never requested. No ads, no analytics, no account, no update pings.</dd></div>
-                    <div><dt>Contacts</dt><dd>Off until you turn on contact search or the contacts card.</dd></div>
-                    <div><dt>Calendar</dt><dd>Off until you add the events card or the Calendar widget.</dd></div>
-                    <div><dt>Notifications</dt><dd>Off until you turn on badges or the media card.</dd></div>
-                    <div><dt>Accessibility</dt><dd>Off until you ask for blur or a lock-screen gesture. It reads no screen content and nothing you type.</dd></div>
-                    <div><dt>Fingerprint</dt><dd>Android's own unlock prompt. Nebula only learns whether it passed.</dd></div>
+                    <div class="never"><dt i18n-key="nebula-perm-internet">Internet</dt><dd i18n-key="nebula-perm-internet-text">Never requested. No ads, no analytics, no account, no update pings.</dd></div>
+                    <div><dt i18n-key="nebula-perm-contacts">Contacts</dt><dd i18n-key="nebula-perm-contacts-text">Off until you turn on contact search or the contacts card.</dd></div>
+                    <div><dt i18n-key="nebula-perm-calendar">Calendar</dt><dd i18n-key="nebula-perm-calendar-text">Off until you add the events card, the Calendar widget or events in the At a glance widget.</dd></div>
+                    <div><dt i18n-key="nebula-perm-notifications">Notifications</dt><dd i18n-key="nebula-perm-notifications-text">Off until you turn on badges, the media card or a widget that shows what is playing.</dd></div>
+                    <div><dt i18n-key="nebula-perm-usage">Usage access</dt><dd i18n-key="nebula-perm-usage-text">Off until you add the Screen time widget and allow it in Android's settings. Counted when the widget is drawn, never saved.</dd></div>
+                    <div><dt i18n-key="nebula-perm-photos">Photos</dt><dd i18n-key="nebula-perm-photos-text">Only the pictures you pick for the Photo frame widget, through Android's own picker. Nebula has no access to your gallery.</dd></div>
+                    <div><dt i18n-key="nebula-perm-accessibility">Accessibility</dt><dd i18n-key="nebula-perm-accessibility-text">Off until you ask for blur or a lock-screen gesture. For blur it takes one picture of your wallpaper. It reads no screen content and nothing you type.</dd></div>
+                    <div><dt i18n-key="nebula-perm-fingerprint">Fingerprint</dt><dd i18n-key="nebula-perm-fingerprint-text">Android's own unlock prompt. Nebula only learns whether it passed.</dd></div>
                 </dl>
+            </div>
+            <div class="shots more">
+                <figure><img loading="lazy" src="media/p_permissions.webp" width="540" height="1212" alt="Android's App permissions page for Nebula: No permissions allowed" i18n-alt="nebula-private-perms-alt" /><figcaption i18n-key="nebula-private-perms">Android's own page for Nebula. Each permission is asked for only by the feature that needs it.</figcaption></figure>
+                <figure><img loading="lazy" src="media/p_web_off.webp" width="540" height="1212" alt="Search settings with Search the web switched off" i18n-alt="nebula-private-web-alt" /><figcaption i18n-key="nebula-private-web">Web results off: search stays on the phone.</figcaption></figure>
+                <figure><img loading="lazy" src="media/p_hide.webp" width="540" height="1212" alt="An app's menu in the drawer with Hide from drawer and Make private" i18n-alt="nebula-private-hide-alt" /><figcaption i18n-key="nebula-private-hide">Hide an app, or make it private.</figcaption></figure>
+                <figure><img loading="lazy" src="media/p_private_apps.webp" width="540" height="1212" alt="The Private apps folder open over the darkened app drawer, two apps with lock badges" i18n-alt="nebula-private-apps-alt" /><figcaption i18n-key="nebula-private-apps">Private apps open with your fingerprint, face or PIN.</figcaption></figure>
+                <figure><img loading="lazy" src="media/x_hidden.webp" width="540" height="1212" alt="Search by index with its menu open: Show hidden apps and Settings" i18n-alt="nebula-private-hidden-alt" /><figcaption i18n-key="nebula-private-hidden">Hidden apps are one long press away.</figcaption></figure>
+            </div>
+        </section>
+
+        <section class="band" id="easy" aria-labelledby="easy-title">
+            <div class="section-head">
+                <p class="eyebrow" i18n-key="nebula-easy-kick">Easy</p>
+                <h2 id="easy-title" i18n-key="nebula-easy-title">Change it without fear</h2>
+                <p i18n-key="nebula-easy-text">This many settings are only useful if you dare to touch them. Every page shows the result as you go, Undo is one tap away, and any page can be reset.</p>
+            </div>
+            <div class="shots">
+                <figure>
+                    <video data-auto controls muted loop playsinline preload="none" poster="media/live_preview_poster.webp" width="540" height="1212" aria-label="The Dock page: the corner and opacity sliders change the preview at the top" i18n-aria-label="nebula-easy-preview-label">
+                        <source src="media/live_preview.webm" type="video/webm" />
+                        <source src="media/live_preview.mp4" type="video/mp4" />
+                    </video>
+                    <figcaption i18n-key="nebula-easy-preview">The preview at the top follows every slider.</figcaption>
+                </figure>
+                <figure>
+                    <video data-auto controls muted loop playsinline preload="none" poster="media/live_preview_reset_poster.webp" width="540" height="1212" aria-label="Folding the preview, then Reset this page and Undo" i18n-aria-label="nebula-easy-reset-label">
+                        <source src="media/live_preview_reset.webm" type="video/webm" />
+                        <source src="media/live_preview_reset.mp4" type="video/mp4" />
+                    </video>
+                    <figcaption i18n-key="nebula-easy-reset">Fold the preview away. Reset a page, and take it back.</figcaption>
+                </figure>
+                <figure id="start">
+                    <video controls muted loop playsinline preload="none" poster="media/presets_wizard_poster.webp" width="540" height="1212" aria-label="The whole first run: a preset, a color, an icon shape, a material, a grid and a lettering, then the new home screen" i18n-aria-label="nebula-easy-wizard-label">
+                        <source src="media/presets_wizard.webm" type="video/webm" />
+                        <source src="media/presets_wizard.mp4" type="video/mp4" />
+                    </video>
+                    <figcaption i18n-key="nebula-easy-wizard">Set up in six taps: look, color, shape, material, grid, names.</figcaption>
+                </figure>
+            </div>
+            <p class="also" i18n-key="nebula-easy-import">You can look around before Nebula becomes your home screen. Moving from Supernova, Nova Launcher, Lawnchair or Smart Launcher? Import its backup: a Supernova backup whole, or the parts you pick of the others.</p>
+
+            <div class="sub">
+                <h3 i18n-key="nebula-easy-lots-title">And when there is a lot of it</h3>
+                <div class="shots">
+                    <figure><img loading="lazy" src="media/e_settings_search.webp" width="540" height="1212" alt="Settings search for icon, with switches and values in the results" i18n-alt="nebula-easy-search-alt" /><figcaption i18n-key="nebula-easy-search">Search finds the setting and lets you flip it in place.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/e_changed.webp" width="540" height="1212" alt="The Changed settings list" i18n-alt="nebula-easy-changed-alt" /><figcaption i18n-key="nebula-easy-changed">One list of everything you changed.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/e_backups.webp" width="540" height="1212" alt="The Backup page with a list of automatic backups" i18n-alt="nebula-easy-backups-alt" /><figcaption i18n-key="nebula-easy-backups">An automatic backup before big changes.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/theme_page_light.webp" width="540" height="1212" alt="The Theme page in light mode" i18n-alt="nebula-easy-light-alt" /><figcaption i18n-key="nebula-easy-light">And all of it in light mode.</figcaption></figure>
+                </div>
+            </div>
+
+            <div class="sub" id="live">
+                <h3 i18n-key="nebula-live-title">Try it here</h3>
+                <p i18n-key="nebula-live-text">This is the Theme page's preview, rebuilt in the browser with its own settings and names. Tap a surface in the preview, or pick one above the controls.</p>
+                <div class="live">
+                    <div class="lp-stage" id="lp-stage" aria-label="Preview" i18n-aria-label="nebula-lp-stage">
+                        <button type="button" class="lp-sample lp-bars" data-surface="bars"><span i18n-key="nebula-lp-bars">Search bars</span><i></i></button>
+                        <button type="button" class="lp-sample lp-windows" data-surface="windows"><span i18n-key="nebula-lp-windows">Windows and menus</span><i></i></button>
+                        <button type="button" class="lp-sample lp-panels" data-surface="panels"><span i18n-key="nebula-lp-panels">Panels</span><i></i></button>
+                    </div>
+                    <form class="lp-controls" id="lp-controls" aria-label="Theme settings" i18n-aria-label="nebula-lp-controls">
+                        <p class="lp-now" id="lp-now" aria-live="polite"></p>
+                        <div class="lp-row">
+                            <span class="lp-label" id="lbl-surface" i18n-key="nebula-lp-surface">Surface</span>
+                            <div class="seg" role="radiogroup" aria-labelledby="lbl-surface" data-key="surface">
+                                <button type="button" role="radio" data-value="bars" i18n-key="nebula-lp-bars">Search bars</button>
+                                <button type="button" role="radio" data-value="windows" i18n-key="nebula-lp-windows">Windows and menus</button>
+                                <button type="button" role="radio" data-value="panels" i18n-key="nebula-lp-panels">Panels</button>
+                            </div>
+                        </div>
+                        <div class="lp-row">
+                            <span class="lp-label" id="lbl-bg" i18n-key="nebula-lp-background">Background</span>
+                            <div class="seg swatchy" role="radiogroup" aria-labelledby="lbl-bg" data-key="bg">
+                                <button type="button" role="radio" data-value="neutral"><i></i><span i18n-key="nebula-lp-neutral">Neutral</span></button>
+                                <button type="button" role="radio" data-value="tonal"><i></i><span i18n-key="nebula-lp-tonal">Tonal</span></button>
+                                <button type="button" role="radio" data-value="black"><i></i><span i18n-key="nebula-lp-black">Black</span></button>
+                                <button type="button" role="radio" data-value="glass"><i></i><span i18n-key="nebula-lp-glass">Glass</span></button>
+                            </div>
+                        </div>
+                        <div class="lp-row">
+                            <label class="lp-label" for="lp-opacity"><span i18n-key="nebula-lp-opacity">Opacity</span> <output id="out-opacity"></output></label>
+                            <input type="range" id="lp-opacity" data-key="opacity" min="0" max="100" step="1" />
+                        </div>
+                        <div class="lp-row">
+                            <label class="lp-label" for="lp-blur"><span i18n-key="nebula-lp-blur">Blur</span> <output id="out-blur"></output></label>
+                            <input type="range" id="lp-blur" data-key="blur" min="0" max="100" step="1" />
+                        </div>
+                        <div class="lp-row">
+                            <span class="lp-label" id="lbl-border" i18n-key="nebula-lp-border">Border</span>
+                            <div class="seg" role="radiogroup" aria-labelledby="lbl-border" data-key="border">
+                                <button type="button" role="radio" data-value="0" i18n-key="nebula-lp-border-0">Off</button>
+                                <button type="button" role="radio" data-value="1" i18n-key="nebula-lp-border-1">Thin</button>
+                                <button type="button" role="radio" data-value="2" i18n-key="nebula-lp-border-2">Thick</button>
+                                <button type="button" role="radio" data-value="3" i18n-key="nebula-lp-border-3">Extra thick</button>
+                            </div>
+                        </div>
+                        <div class="lp-row">
+                            <label class="lp-label" for="lp-radius"><span i18n-key="nebula-lp-radius">Corner radius</span> <output id="out-radius"></output></label>
+                            <input type="range" id="lp-radius" data-key="radius" min="0" max="32" step="1" />
+                        </div>
+                        <div class="lp-row">
+                            <span class="lp-label" id="lbl-wall" i18n-key="nebula-lp-wallpaper">Wallpaper</span>
+                            <div class="seg walls" role="radiogroup" aria-labelledby="lbl-wall" data-key="wall">
+                                <button type="button" role="radio" data-value="night" aria-label="Night wallpaper" i18n-aria-label="nebula-lp-wall-night" style="--w:url(media/wall_night.webp)"></button>
+                                <button type="button" role="radio" data-value="teal" aria-label="Teal wallpaper" i18n-aria-label="nebula-lp-wall-teal" style="--w:url(media/wall_teal.webp)"></button>
+                                <button type="button" role="radio" data-value="crimson" aria-label="Crimson wallpaper" i18n-aria-label="nebula-lp-wall-crimson" style="--w:url(media/wall_crimson.webp)"></button>
+                                <button type="button" role="radio" data-value="dusk" aria-label="Dusk wallpaper" i18n-aria-label="nebula-lp-wall-dusk" style="--w:url(media/wall_dusk.webp)"></button>
+                                <button type="button" role="radio" data-value="dawn" aria-label="Dawn wallpaper" i18n-aria-label="nebula-lp-wall-dawn" style="--w:url(media/wall_dawn.webp)"></button>
+                            </div>
+                        </div>
+                        <div class="lp-actions">
+                            <button type="button" class="button ghost small" id="lp-undo" i18n-key="nebula-lp-undo">Undo</button>
+                            <button type="button" class="button ghost small" id="lp-reset" i18n-key="nebula-lp-reset">Reset</button>
+                        </div>
+                    </form>
+                    <figure class="lp-real">
+                        <img src="media/theme_page.webp" alt="Nebula's Theme page on a phone: a preview of search bars, windows and menus, and panels above the Presets" i18n-alt="nebula-lp-real-alt" width="540" height="1212" loading="lazy" />
+                        <figcaption i18n-key="nebula-lp-real">The real one, on a phone</figcaption>
+                    </figure>
+                </div>
+                <p class="also" i18n-key="nebula-live-also">Pick another wallpaper and the neutral and tonal colors follow it, as Material You does on your phone.</p>
             </div>
         </section>
 
         <section class="band" id="fast" aria-labelledby="fast-title">
-            <div class="pair">
-                <figure class="phone">
-                    <video data-auto muted loop playsinline preload="none" poster="media/alphabet_scroll_poster.webp" aria-label="Sliding a finger down the alphabet bar while the app drawer scrolls with it">
-                        <source src="media/alphabet_scroll.webm" type="video/webm" />
-                        <source src="media/alphabet_scroll.mp4" type="video/mp4" />
-                    </video>
-                </figure>
-                <div class="note">
-                    <p class="eyebrow">Performance</p>
-                    <h2 id="fast-title">Built light, so it stays quick</h2>
-                    <p>A home screen opens hundreds of times a day, so every frame counts. These are the choices in the code that keep Nebula quick:</p>
-                    <dl class="perms fast-list">
-                        <div><dt>Ready on first start</dt><dd>The code a cold start runs is compiled ahead of time, so a fresh install doesn't warm up slowly.</dd></div>
-                        <div><dt><span data-fact="apk-mb">6.9</span> MB</dt><dd>Shrunk and optimized at build time. No ad, analytics or Google libraries to carry.</dd></div>
-                        <div><dt>Quiet in the background</dt><dd>No network, no sync. Its services run only for features you turn on, like badges or the Calendar widget.</dd></div>
-                        <div><dt>Icons off the main thread</dt><dd>Icons and shortcuts are cached and loaded away from drawing, so the drawer scrolls without waiting on them.</dd></div>
-                        <div><dt>Blur from one picture</dt><dd>Wallpaper blur is drawn from a single small picture kept on the phone.</dd></div>
-                    </dl>
-                    <p class="fine">No benchmark numbers yet, and we won't print any we haven't measured. The source is open if you want to check the work.</p>
-                </div>
+            <div class="section-head">
+                <p class="eyebrow" i18n-key="nebula-fast-kick">Performance</p>
+                <h2 id="fast-title" i18n-key="nebula-fast-title">Built light, so it stays quick</h2>
+                <p i18n-key="nebula-fast-text">A home screen opens hundreds of times a day. These are the choices in the code that keep Nebula quick:</p>
             </div>
+            <dl class="perms fast-list">
+                <div><dt i18n-key="nebula-fast-start">Ready on first start</dt><dd i18n-key="nebula-fast-start-text">The code a cold start runs is compiled ahead of time, so a fresh install doesn't warm up slowly.</dd></div>
+                <div><dt><span data-fact="apk-mb">7.4</span> MB</dt><dd i18n-key="nebula-fast-size-text">Shrunk and optimized at build time. No ad, analytics or Google libraries to carry.</dd></div>
+                <div><dt i18n-key="nebula-fast-quiet">Quiet in the background</dt><dd i18n-key="nebula-fast-quiet-text">No network, no sync. Its services run only for features you turn on, like badges or the Calendar widget.</dd></div>
+                <div><dt i18n-key="nebula-fast-icons">Icons off the main thread</dt><dd i18n-key="nebula-fast-icons-text">Icons and shortcuts are cached and loaded away from drawing, so the drawer scrolls without waiting on them.</dd></div>
+            </dl>
+            <p class="fine" i18n-key="nebula-fast-fine">No benchmark numbers yet, and we won't print any we haven't measured. The source is open if you want to check the work.</p>
         </section>
 
         <section class="band roots" id="roots" aria-labelledby="roots-title">
             <div class="section-head">
-                <h2 id="roots-title">Where it comes from</h2>
+                <h2 id="roots-title" i18n-key="nebula-roots-title">Where it comes from</h2>
             </div>
             <ol class="lineage">
                 <li>
                     <b>Nova Launcher</b>
-                    <span>The popular Android launcher that made deep home screen customization something people expect.</span>
+                    <span i18n-key="nebula-roots-nova">The popular Android launcher that made deep home screen customization something people expect.</span>
                 </li>
                 <li>
                     <b><a href="https://github.com/tanujnotes/Supernova">Supernova</a></b>
-                    <span>By tanujnotes. An open source launcher inspired by Nova: the customization, with no ads and no tracking.</span>
+                    <span i18n-key="nebula-roots-supernova">By tanujnotes. An open source launcher inspired by Nova: the customization, with no ads and no tracking.</span>
                 </li>
                 <li class="here">
                     <b>Nebula</b>
-                    <span>Built on Supernova, taking in every Supernova release. It adds live previews, blur and glass, Material You across the launcher, per-surface styles, Search by index, private apps and more.</span>
+                    <span i18n-key="nebula-roots-nebula">Built on Supernova, taking in every Supernova release. It adds live previews, blur and glass, Material You across the launcher, per-surface styles, Search by index, private apps and more.</span>
                 </li>
             </ol>
-            <p class="also">Nebula installs beside Supernova, so you can run both and compare. Please report Nebula's bugs to Nebula, not to Supernova.</p>
+            <p class="also" i18n-key="nebula-roots-also">Nebula installs beside Supernova, so you can run both and compare. Please report Nebula's bugs to Nebula, not to Supernova.</p>
         </section>
 
         <section class="band" id="everything" aria-labelledby="everything-title">
             <div class="section-head">
-                <h2 id="everything-title">Everything in Nebula</h2>
-                <p>The full list, in plain words. Pick what you care about.</p>
+                <h2 id="everything-title" i18n-key="nebula-all-title">Everything in Nebula</h2>
+                <p i18n-key="nebula-all-text">The full list, in plain words. Pick what you care about.</p>
             </div>
-            <div class="chips" id="chips" role="radiogroup" aria-label="Kind of feature">
-                <!-- filled by nebula.js from FEATURES -->
+            <div class="chips" id="chips" role="radiogroup" aria-label="Kind of feature" i18n-aria-label="nebula-chips-label">
+                <!-- filled by nebula.js from the data-kind of each row below -->
             </div>
+            <!-- One row per feature. data-kind is its group: private, look, layout, widgets, gestures, find, easy,
+                 fast or keep (each has a nebula-kind-<kind> key). Its words are i18n keys in /language/*.json. -->
             <ul class="feat" id="feat" aria-live="polite">
-                <!-- filled by nebula.js from FEATURES -->
+                <li data-kind="private"><b i18n-key="nebula-f-internet">No internet permission</b><span i18n-key="nebula-f-internet-text">Nebula cannot go online. No ads, no tracking, no account.</span></li>
+                <li data-kind="private"><b i18n-key="nebula-f-google">No Google services</b><span i18n-key="nebula-f-google-text">Runs the same on a phone without Google Play Services.</span></li>
+                <li data-kind="private"><b i18n-key="nebula-f-private">Private apps</b><span i18n-key="nebula-f-private-text">Lock apps behind your fingerprint, face or PIN.</span></li>
+                <li data-kind="private"><b i18n-key="nebula-f-hidden">Hidden apps</b><span i18n-key="nebula-f-hidden-text">Keep apps out of the drawer until you ask for them.</span></li>
+                <li data-kind="private"><b i18n-key="nebula-f-perms">Optional permissions</b><span i18n-key="nebula-f-perms-text">Contacts, calendar, notifications and accessibility are asked for only when you turn on the feature that uses them.</span></li>
+                <li data-kind="private"><b i18n-key="nebula-f-source">Open source</b><span i18n-key="nebula-f-source-text">AGPL-3.0, with the source on GitHub.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-presets">Seven presets</b><span i18n-key="nebula-f-presets-text">Ready-made looks, from pure black to glass and blur, as starting points.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-blur">Blur per surface</b><span i18n-key="nebula-f-blur-text">Dock, drawer, folders, menus, search bars and feed, each with its own strength. Needs the accessibility service.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-glass">Glass</b><span i18n-key="nebula-f-glass-text">Glass for any surface, and glass icons.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-material">Material You</b><span i18n-key="nebula-f-material-text">Your phone's colors across the whole launcher, Nebula's widgets too, or any color you pick.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-picker">Color picker</b><span i18n-key="nebula-f-picker-text">Any color and opacity, or a gradient made from your wallpaper's colors.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-shape">Borders and corners</b><span i18n-key="nebula-f-shape-text">Borders, corners, padding and margins, per surface.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-general">General styles</b><span i18n-key="nebula-f-general-text">One style per kind of surface that the rest follow until you change them.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-copy">Copy a look</b><span i18n-key="nebula-f-copy-text">Copy the look of one surface to another.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-themes">My themes</b><span i18n-key="nebula-f-themes-text">Save a whole look under a name, switch between themes, and share one as a file.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-icons">Icon packs and shapes</b><span i18n-key="nebula-f-icons-text">Icon packs, icon shapes and sizes, and glass icons.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-tinted">Themed icons</b><span i18n-key="nebula-f-tinted-text">Every icon in your wallpaper's color.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-font">Your own font</b><span i18n-key="nebula-f-font-text">Use your own font for labels.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-modes">Light and dark</b><span i18n-key="nebula-f-modes-text">Light and dark mode keep their own values.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-grid">Your grid</b><span i18n-key="nebula-f-grid-text">Pages with a grid you size, widgets, folders and a search bar on top, at the bottom or off.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-dock">Dock of three rows</b><span i18n-key="nebula-f-dock-text">Up to three rows of apps, as a pill, rounded or square.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-feed">Feed and cards</b><span i18n-key="nebula-f-feed-text">A feed page beside the first home page, with cards for your calendar, contacts and playing media.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-folders">Folders</b><span i18n-key="nebula-f-folders-text">A window by the icon or a full screen, with their own columns, preview, colors and icon.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-swipe">Swipe to open</b><span i18n-key="nebula-f-swipe-text">A tap opens the folder's first app, a swipe up opens the folder.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-drawer">Drawer your way</b><span i18n-key="nebula-f-drawer-text">A grid, a list or pages, sorted by name or in an order you drag into place, with tabs and folders.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-ddock">Drawer dock</b><span i18n-key="nebula-f-ddock-text">A row of apps and folders over the drawer's tab bar, one for every tab or each tab its own.</span></li>
+                <li data-kind="layout"><b><span i18n-key="nebula-f-styles">Launcher styles</span><em i18n-key="nebula-beta">Beta</em></b><span i18n-key="nebula-f-styles-text">An A to Z list or Search by index as the home screen itself.</span></li>
+                <li data-kind="layout"><b><span i18n-key="nebula-f-landscape">Landscape</span><em i18n-key="nebula-beta">Beta</em></b><span i18n-key="nebula-f-landscape-text">The home screen turned sideways, in Labs.</span></li>
+                <li data-kind="widgets"><b i18n-key="nebula-f-stacks">Widget stacks</b><span i18n-key="nebula-f-stacks-text">Swipe between up to four widgets in one spot, with their own direction, dots and background.</span></li>
+                <li data-kind="widgets"><b i18n-key="nebula-f-widgets">Nebula's widgets</b><span i18n-key="nebula-f-widgets-text">Clock, Calendar, Media player, Battery, At a glance, Photo frame, Screen time and a blurred background panel.</span></li>
+                <li data-kind="widgets"><b i18n-key="nebula-f-clock">Clock widget</b><span i18n-key="nebula-f-clock-text">Its font, size, alignment, opacity and gradient are yours to set.</span></li>
+                <li data-kind="widgets"><b i18n-key="nebula-f-wstyle">Widget style</b><span i18n-key="nebula-f-wstyle-text">One screen for every widget, previewed on your wallpaper: color and blur, corners, padding, margin and scale.</span></li>
+                <li data-kind="gestures"><b i18n-key="nebula-f-home">Home gestures</b><span i18n-key="nebula-f-home-text">Swipes, double tap, pinch and two fingers on the home screen.</span></li>
+                <li data-kind="gestures"><b i18n-key="nebula-f-icong">Icon gestures</b><span i18n-key="nebula-f-icong-text">Five gestures on every icon: swipe up, down, left or right, or double tap.</span></li>
+                <li data-kind="gestures"><b i18n-key="nebula-f-actions">Actions</b><span i18n-key="nebula-f-actions-text">An app or shortcut, the drawer, search, notifications, quick settings, recent apps, lock screen, flashlight, screenshot, camera, media controls, volume and more.</span></li>
+                <li data-kind="gestures"><b i18n-key="nebula-f-tasker">Tasker and friends</b><span i18n-key="nebula-f-tasker-text">Open search, the drawer and more from apps such as Tasker, through intent actions.</span></li>
+                <li data-kind="find"><b i18n-key="nebula-f-index">Search by index</b><span i18n-key="nebula-f-index-text">Tap a letter to see only the apps that start with it.</span></li>
+                <li data-kind="find"><b i18n-key="nebula-f-alpha">Alphabet bar</b><span i18n-key="nebula-f-alpha-text">Slide along the letters in the app drawer, on the left or the right.</span></li>
+                <li data-kind="find"><b i18n-key="nebula-f-search">Search</b><span i18n-key="nebula-f-search-text">Apps, contacts and phone settings.</span></li>
+                <li data-kind="find"><b i18n-key="nebula-f-acts">Search that does more</b><span i18n-key="nebula-f-acts-text">Set a timer or an alarm, create an event or open a web address from the search bar.</span></li>
+                <li data-kind="find"><b i18n-key="nebula-f-weboff">Web results off</b><span i18n-key="nebula-f-weboff-text">Turn off web results in search.</span></li>
+                <li data-kind="easy"><b i18n-key="nebula-f-previews">Live previews</b><span i18n-key="nebula-f-previews-text">Every settings page previews the change on your own wallpaper as you make it.</span></li>
+                <li data-kind="easy"><b i18n-key="nebula-f-fold">Fold or pin the preview</b><span i18n-key="nebula-f-fold-text">Fold the preview to a strip, or pin it open while you scroll.</span></li>
+                <li data-kind="easy"><b i18n-key="nebula-f-undo">Undo and reset</b><span i18n-key="nebula-f-undo-text">Undo is one tap away, and any page can be reset.</span></li>
+                <li data-kind="easy"><b i18n-key="nebula-f-ssearch">Settings search</b><span i18n-key="nebula-f-ssearch-text">A search over all settings, and a list of everything you changed.</span></li>
+                <li data-kind="easy"><b i18n-key="nebula-f-firstrun">Six-tap setup</b><span i18n-key="nebula-f-firstrun-text">A first run that builds a finished look from live previews, and can be run again later.</span></li>
+                <li data-kind="easy"><b i18n-key="nebula-f-try">Try it first</b><span i18n-key="nebula-f-try-text">Look around before making Nebula your home screen.</span></li>
+                <li data-kind="fast"><b i18n-key="nebula-f-compiled">Compiled for first start</b><span i18n-key="nebula-f-compiled-text">Start-up code ships compiled ahead of time.</span></li>
+                <li data-kind="fast"><b><span data-fact="apk-mb">7.4</span> MB</b><span i18n-key="nebula-f-size-text">Shrunk and optimized at build time.</span></li>
+                <li data-kind="fast"><b i18n-key="nebula-f-quiet">Quiet in the background</b><span i18n-key="nebula-f-quiet-text">No network or sync; services only for features you turn on.</span></li>
+                <li data-kind="fast"><b i18n-key="nebula-f-cache">Cached icons</b><span i18n-key="nebula-f-cache-text">Icons and shortcuts load off the main thread.</span></li>
+                <li data-kind="keep"><b i18n-key="nebula-f-backup">Backup and restore</b><span i18n-key="nebula-f-backup-text">Backups to a file, and automatic backups before big changes.</span></li>
+                <li data-kind="keep"><b i18n-key="nebula-f-import">Bring your setup</b><span i18n-key="nebula-f-import-text">Import a Supernova backup, or the parts you pick of a Nova Launcher, Lawnchair or Smart Launcher one.</span></li>
+                <li data-kind="keep"><b i18n-key="nebula-f-beside">Installs beside Supernova</b><span i18n-key="nebula-f-beside-text">Both keep working, so trying Nebula costs nothing.</span></li>
+                <li data-kind="keep"><b><span i18n-key="nebula-f-langs-a">In</span> <span data-fact="language-count">10</span> <span i18n-key="nebula-f-langs-b">languages</span></b><span><span data-fact="languages">English, German, Spanish, French, Italian, Norwegian, Polish, Portuguese (Brazil), Russian and Chinese (Simplified)</span>.</span></li>
             </ul>
         </section>
 
         <section class="band" id="questions" aria-labelledby="questions-title">
             <div class="section-head">
-                <h2 id="questions-title">Questions people ask first</h2>
+                <h2 id="questions-title" i18n-key="nebula-q-title">Questions people ask first</h2>
             </div>
             <div class="faq">
                 <details>
-                    <summary>Is it really free?</summary>
-                    <p>Yes. There is no paid version, no ads and nothing to unlock. Nebula is open source under the AGPL-3.0, so anyone can read, build and change it.</p>
+                    <summary i18n-key="nebula-q-free">Is it really free?</summary>
+                    <p i18n-key="nebula-q-free-a">Yes. There is no paid version, no ads and nothing to unlock. Nebula is open source under the AGPL-3.0, so anyone can read, build and change it.</p>
                 </details>
                 <details>
-                    <summary>Is it on F-Droid or Google Play?</summary>
-                    <p>Not yet. The F-Droid listing is being prepared and Google Play comes after it. Today you can install the APK from GitHub, or add Nebula to Obtainium to get each release as an update.</p>
+                    <summary i18n-key="nebula-q-stores">Is it on F-Droid or Google Play?</summary>
+                    <p i18n-key="nebula-q-stores-a">Not yet. The F-Droid listing is being prepared and Google Play comes after it. Today you can install the APK from GitHub, or add Nebula to Obtainium to get each release as an update.</p>
                 </details>
                 <details>
-                    <summary>Will all those settings slow it down?</summary>
-                    <p>Most settings are stored values that only change how things are drawn, so they add no work in the background. Blur is the one heavier effect: wallpaper blur is drawn from a stored picture rather than worked out on every frame, and you can turn it off surface by surface.</p>
+                    <summary i18n-key="nebula-q-slow">Will all those settings slow it down?</summary>
+                    <p i18n-key="nebula-q-slow-a">Most settings are stored values that only change how things are drawn, so they add no work in the background. Blur is the one heavier effect: wallpaper blur is drawn from a stored picture rather than worked out on every frame, and you can turn it off surface by surface.</p>
                 </details>
                 <details>
-                    <summary>Will I lose the home screen I have now?</summary>
-                    <p>No. Nebula installs beside your current launcher, and you can look around before making it your home screen. Your old launcher stays as it was, and Android lets you switch back in Settings at any time.</p>
-                    <p>To bring a setup with you, import a Supernova backup whole, or pick the parts to bring from a Nova Launcher, Lawnchair or Smart Launcher backup: the home screen and dock, the drawer's tabs and folders, and app names.</p>
+                    <summary i18n-key="nebula-q-lose">Will I lose the home screen I have now?</summary>
+                    <p i18n-key="nebula-q-lose-a">No. Nebula installs beside your current launcher, and you can look around before making it your home screen. Your old launcher stays as it was, and Android lets you switch back in Settings at any time.</p>
+                    <p i18n-key="nebula-q-lose-b">To bring a setup with you, import a Supernova backup whole, or pick the parts to bring from a Nova Launcher, Lawnchair or Smart Launcher backup: the home screen and dock, the drawer's tabs and folders, and app names.</p>
                 </details>
                 <details>
-                    <summary>Why does blur ask for the accessibility service?</summary>
-                    <p>Android does not let a launcher read your wallpaper. To blur it, Nebula takes one picture of the wallpaper through the accessibility service, with its own screen hidden, and keeps it on your phone. It reads no screen content and nothing you type. Leave blur off and Nebula never asks.</p>
+                    <summary i18n-key="nebula-q-a11y">Why does blur ask for the accessibility service?</summary>
+                    <p i18n-key="nebula-q-a11y-a">Android does not let a launcher read your wallpaper. To blur it, Nebula takes one picture of the wallpaper through the accessibility service, with its own screen hidden, and keeps it on your phone. It reads no screen content and nothing you type. Leave blur off and Nebula never asks.</p>
                 </details>
                 <details>
-                    <summary>How is it different from Supernova?</summary>
-                    <p>Nebula is built on <a href="https://github.com/tanujnotes/Supernova">Supernova</a> by tanujnotes, the open source launcher inspired by Nova Launcher, and takes in each of its releases. On top it adds live previews in Settings, blur and glass, Material You across the launcher, per-surface styles, Search by index, private apps and more. Both can be installed at once.</p>
+                    <summary i18n-key="nebula-q-supernova">How is it different from Supernova?</summary>
+                    <p><span i18n-key="nebula-q-supernova-a">Nebula is built on</span> <a href="https://github.com/tanujnotes/Supernova">Supernova</a> <span i18n-key="nebula-q-supernova-b">by tanujnotes, the open source launcher inspired by Nova Launcher, and takes in each of its releases. On top it adds live previews in Settings, blur and glass, Material You across the launcher, per-surface styles, Search by index, private apps and more. Both can be installed at once.</span></p>
                 </details>
                 <details>
-                    <summary>Which phones and languages?</summary>
-                    <p>Android 9 or newer, with or without Google services. The app is in <span data-fact="languages">English, German, Spanish, French, Italian, Polish, Portuguese (Brazil), Russian and Chinese (Simplified)</span>.</p>
+                    <summary i18n-key="nebula-q-langs">Which phones and languages?</summary>
+                    <p><span i18n-key="nebula-q-langs-a">Android 9 or newer, with or without Google services. The app is in</span> <span data-fact="languages">English, German, Spanish, French, Italian, Norwegian, Polish, Portuguese (Brazil), Russian and Chinese (Simplified)</span>.</p>
                 </details>
                 <details>
-                    <summary>I found a bug, or I want a feature</summary>
-                    <p><a href="https://github.com/jwlei/nebula-launcher/issues">Open an issue on GitHub</a>. Settings has a Report an issue row that fills in your app and Android version for you.</p>
+                    <summary i18n-key="nebula-q-bug">I found a bug, or I want a feature</summary>
+                    <p><a href="https://github.com/jwlei/nebula-launcher/issues" i18n-key="nebula-q-bug-link">Open an issue on GitHub</a>. <span i18n-key="nebula-q-bug-a">Settings has a Report an issue row that fills in your app and Android version for you.</span></p>
                 </details>
             </div>
         </section>
 
         <section class="get" id="get" aria-labelledby="get-title">
-            <h2 id="get-title">Get Nebula</h2>
-            <p>Nebula <span data-fact="version">0.3.5.2</span>, for Android 9 or newer. It installs beside the launcher you have, so you can try it without giving anything up.</p>
+            <h2 id="get-title" i18n-key="nebula-get-title">Get Nebula</h2>
+            <p><span i18n-key="nebula-get-a">Nebula</span> <span data-fact="version">0.3.5.3</span><span i18n-key="nebula-get-b">, for Android 9 or newer. It installs beside the launcher you have, so you can try it without giving anything up.</span></p>
             <ul class="ways">
                 <li class="now">
-                    <span class="state">Available now</span>
+                    <span class="state" i18n-key="nebula-get-now">Available now</span>
                     <h3>GitHub</h3>
-                    <p>Download the APK and open it. The simplest way to try Nebula today.</p>
-                    <a class="button" href="https://github.com/jwlei/nebula-launcher/releases/latest">Get the APK</a>
+                    <p i18n-key="nebula-get-github">Download the APK and open it. The simplest way to try Nebula today.</p>
+                    <a class="button" href="https://github.com/jwlei/nebula-launcher/releases/latest" i18n-key="nebula-get-apk">Get the APK</a>
                 </li>
                 <li class="now">
-                    <span class="state">Available now</span>
+                    <span class="state" i18n-key="nebula-get-now">Available now</span>
                     <h3>Obtainium</h3>
-                    <p>Installs from GitHub and tells you when a new release is out.</p>
-                    <a class="button ghost" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/jwlei/nebula-launcher">Add to Obtainium</a>
+                    <p i18n-key="nebula-get-obtainium">Installs from GitHub and tells you when a new release is out.</p>
+                    <a class="button ghost" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/jwlei/nebula-launcher" i18n-key="nebula-get-add">Add to Obtainium</a>
                 </li>
                 <li>
-                    <span class="state">On the way</span>
+                    <span class="state" i18n-key="nebula-get-way">On the way</span>
                     <h3>F-Droid</h3>
-                    <p>The listing is being prepared. Built from source by F-Droid, updated through its app.</p>
+                    <p i18n-key="nebula-get-fdroid">The listing is being prepared. Built from source by F-Droid, updated through its app.</p>
                 </li>
                 <li>
-                    <span class="state">Planned</span>
+                    <span class="state" i18n-key="nebula-get-planned">Planned</span>
                     <h3>Google Play</h3>
-                    <p>After F-Droid. The same app, with no ads and no tracking there either.</p>
+                    <p i18n-key="nebula-get-play">After F-Droid. The same app, with no ads and no tracking there either.</p>
                 </li>
             </ul>
-            <p class="fine">Nebula collects no data. Nothing leaves your phone. It is built on <a href="https://github.com/tanujnotes/Supernova">Supernova</a> by tanujnotes, under the AGPL-3.0. <a href="https://github.com/jwlei/nebula-launcher">Source on GitHub</a>.</p>
+            <p class="fine"><span i18n-key="nebula-get-fine-a">Nebula collects no data. Nothing leaves your phone. It is built on</span> <a href="https://github.com/tanujnotes/Supernova">Supernova</a> <span i18n-key="nebula-get-fine-b">by tanujnotes, under the AGPL-3.0.</span> <a href="https://github.com/jwlei/nebula-launcher" i18n-key="nebula-get-source">Source on GitHub</a>.</p>
         </section>
     </main>
 
     <footer class="foot">
-        <p>Screens recorded on a OnePlus phone running Nebula <span data-fact="version">0.3.5.2</span>. The Theme preview on this page is a model built in the browser; the screenshot beside it is the app. Icon packs shown belong to their authors. Nova Launcher is a trademark of its owner, named here only to say where Supernova's idea came from. Wallpapers made for this page.</p>
+        <p i18n-key="nebula-foot">Screens recorded on a Pixel 9 emulator in December 2026. The Theme preview on this page is a model built in the browser; the screenshot beside it is the app. Icon packs shown belong to their authors. Nova Launcher is a trademark of its owner, named here only to say where Supernova's idea came from.</p>
     </footer>
+
+    <!-- Words that nebula.js puts in place itself: the hero's setups, the presets' lines and the preview's messages.
+         Here so that English needs no download, and so that each key is in the page like every other. -->
+    <div id="phrases" hidden>
+        <span i18n-key="nebula-hero-widgets">Nebula, with widgets to match</span>
+        <span i18n-key="nebula-hero-widgets-alt">Home screen with Clock, Battery and At a glance widgets on panels that match the dock, on a night-sky wallpaper</span>
+        <span i18n-key="nebula-hero-tinted">Material solid, tinted icons</span>
+        <span i18n-key="nebula-hero-tinted-alt">Home screen with tinted icons and widgets on a teal wallpaper</span>
+        <span i18n-key="nebula-hero-gradient">A dock in the wallpaper's gradient</span>
+        <span i18n-key="nebula-hero-gradient-alt">Home screen on a dusk wallpaper with the dock filled by a blue gradient</span>
+        <span i18n-key="nebula-hero-minimal">Four columns, no names</span>
+        <span i18n-key="nebula-hero-minimal-alt">Home screen with eight large round icons and no labels</span>
+        <span i18n-key="nebula-hero-pack">An icon pack</span>
+        <span i18n-key="nebula-hero-pack-alt">Home screen with line-drawn icons on a crimson wallpaper</span>
+        <span i18n-key="nebula-hero-dock3">A three-row dock</span>
+        <span i18n-key="nebula-hero-dock3-alt">Home screen with a dock of three rows holding fifteen apps</span>
+        <span i18n-key="nebula-preset-nebula-about">Original app icons, no dock panel, and a dark see-through search bar and drawer.</span>
+        <span i18n-key="nebula-preset-clear_blur-about">Original icons and a faint outlined dock. The drawer is your wallpaper, blurred, with little tint.</span>
+        <span i18n-key="nebula-preset-material_solid-about">Dock, search bar and drawer as solid surfaces tinted from your wallpaper. The clock takes the tint too.</span>
+        <span i18n-key="nebula-preset-material_blur-about">The same Material tints, with the drawer see-through over the blurred wallpaper.</span>
+        <span i18n-key="nebula-preset-black_graphite-about">Like Nebula on the home screen. The drawer and Search by index are pure black, for an OLED screen.</span>
+        <span i18n-key="nebula-preset-graphite_glass-about">A dark see-through dock with a thin light outline. The drawer is a dark tint over the wallpaper.</span>
+        <span i18n-key="nebula-preset-clear_glass-about">Every icon on a dark glass disc with a light rim, and a glass dock.</span>
+        <span i18n-key="nebula-pv-home-alt">Home screen in the {preset} preset</span>
+        <span i18n-key="nebula-pv-drawer-alt">App drawer in the {preset} preset</span>
+        <span i18n-key="nebula-pv-home-alt-wall">Home screen in the {preset} preset, on the {wall} wallpaper</span>
+        <span i18n-key="nebula-pv-drawer-alt-wall">App drawer in the {preset} preset, on the {wall} wallpaper</span>
+        <span i18n-key="nebula-pv-index-alt">Search by index in the {preset} preset</span>
+        <span i18n-key="nebula-pv-index-alt-wall">Search by index in the {preset} preset, on the {wall} wallpaper</span>
+        <span i18n-key="nebula-pv-green-word">green</span>
+        <span i18n-key="nebula-pv-red-word">red</span>
+        <span i18n-key="nebula-lp-editing">Editing {surface}</span>
+        <span i18n-key="nebula-lp-edit-surface">{surface}: edit its style</span>
+        <span i18n-key="nebula-lp-undone">Undone</span>
+        <span i18n-key="nebula-lp-reset-done">Reset to the defaults</span>
+        <span i18n-key="nebula-kind-all">All</span>
+        <span i18n-key="nebula-kind-private">Private</span>
+        <span i18n-key="nebula-kind-look">Look</span>
+        <span i18n-key="nebula-kind-layout">Layout</span>
+        <span i18n-key="nebula-kind-widgets">Widgets</span>
+        <span i18n-key="nebula-kind-gestures">Gestures</span>
+        <span i18n-key="nebula-kind-find">Find</span>
+        <span i18n-key="nebula-kind-easy">Easy</span>
+        <span i18n-key="nebula-kind-fast">Fast</span>
+        <span i18n-key="nebula-kind-keep">Yours to keep</span>
+    </div>
 
     <script src="nebula.js" defer></script>
 </body>

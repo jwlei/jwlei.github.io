@@ -1,6 +1,7 @@
 /* Nebula's own deep violet, as the launcher wears it at night.
-   Layout idea: three promises up top (customize, private, fast), then a
-   chapter for each, every claim beside the screen or fact that proves it.
+   Layout idea: one claim up top (works and looks exactly the way you want),
+   four promises under it, then a chapter for each: workflow, looks, private,
+   easy. Every claim sits beside the screen or fact that proves it.
    Type is the phone's own: Roboto on Android, Segoe UI on Windows, San
    Francisco on Apple. Nothing to download, nothing to track. */
 
@@ -152,6 +153,21 @@ button { font: inherit; color: inherit; }
     font-size: 1.1rem;
 }
 .top nav { display: flex; gap: 1.25rem; margin-left: auto; }
+/* NO / EN, as on the front page of jleiros.com. */
+.langs { display: flex; gap: 0.15rem; }
+.language-switcher {
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    color: var(--dust);
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.35rem 0.55rem;
+    cursor: pointer;
+}
+.language-switcher:hover { color: var(--haze); }
+.language-switcher[aria-pressed="true"] { color: var(--haze); box-shadow: inset 0 0 0 1px var(--line); }
 .top .top-get {
     color: var(--void);
     background: var(--haze);
@@ -176,9 +192,10 @@ h1, h2 {
     margin: 0 0 1.1rem;
     text-wrap: balance;
 }
-h1 { font-size: clamp(2.9rem, 7vw, 5.4rem); letter-spacing: -0.04em; }
+h1 { font-size: clamp(2.9rem, 7vw, 5.4rem); letter-spacing: -0.04em; max-width: 11ch; }
 h2 { font-size: clamp(2rem, 4vw, 3rem); }
 h3 { font-size: 1.15rem; font-weight: 650; margin: 0 0 0.35rem; }
+.sub > h3 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.8rem; text-wrap: balance; }
 p { margin: 0 0 1rem; max-width: var(--measure); }
 
 /* A phone screen: the recording's own corners, no fake bezel. */
@@ -187,18 +204,43 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
     border-radius: var(--screen-radius);
     overflow: hidden;
     background: var(--deeper);
-    aspect-ratio: 540 / 1176;
+    aspect-ratio: 540 / 1212;
     box-shadow:
         0 0 0 1px var(--line),
         0 2.5rem 5rem -1.5rem color-mix(in srgb, var(--violet) 55%, transparent);
 }
-.phone video { width: 100%; height: 100%; object-fit: cover; }
-.shot { margin: 0; }
-.shot figcaption, .trio figcaption, .strip figcaption {
+.shots figcaption, .trio figcaption {
     font-size: 0.9rem;
+    line-height: 1.4;
     color: var(--dust);
     margin-top: 0.7rem;
 }
+
+/* A row of screens and clips: as many as fit, each at phone-screenshot size,
+   wrapping to the next line rather than hiding off to the side. */
+.shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 14rem));
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    align-items: start;
+}
+.shots[hidden] { display: none; }
+.shots.more { margin-top: 3rem; }
+.shots figure, .trio figure { margin: 0; }
+.shots img, .shots video, .trio img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 540 / 1212;
+    object-fit: cover;
+    border-radius: calc(var(--screen-radius) * 0.7);
+    box-shadow: 0 0 0 1px var(--line);
+    background: var(--deeper);
+}
+
+/* A part of a section under its own heading. */
+.sub { margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+.sub > p:not([class]) { color: var(--haze); }
+.sub > .shots, .sub > .tabs { margin-top: 1.75rem; }
 
 .hero {
     display: grid;
@@ -237,48 +279,40 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 .fine { font-size: 0.9rem; color: var(--dust); }
 .fine a { color: var(--haze); }
 
-/* Four facts under the buttons: each number is one you can check. */
-.proof {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 2.25rem 0 0;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
-    max-width: 40rem;
-}
-.proof div { display: flex; flex-direction: column-reverse; gap: 0.15rem; }
-.proof dt { font-size: 0.85rem; color: var(--dust); line-height: 1.3; }
-.proof dd {
-    margin: 0;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    font-size: 2.4rem;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-}
-
-/* The hero's phone steps through the presets; the dots pick one. */
+/* The hero's phone steps through six setups; the small screens under the
+   hero pick one, and show which is on. */
 .hero-shot { margin: 0; justify-self: center; width: 100%; max-width: 20rem; }
 .hero-shot img { width: 100%; height: 100%; object-fit: cover; }
-.dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; margin-top: 1.1rem; }
-.dots button {
-    width: 0.65rem;
-    height: 0.65rem;
+.hero-shot figcaption { text-align: center; color: var(--dust); font-size: 0.9rem; margin-top: 0.7rem; min-height: 1.5em; }
+.hero-picks {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 5.5rem));
+    gap: clamp(0.4rem, 1.5vw, 1rem);
+}
+.hero-picks button {
     padding: 0;
     border: 0;
-    border-radius: 999px;
-    background: var(--dust);
-    opacity: 0.45;
+    background: none;
+    border-radius: 0.9rem;
     cursor: pointer;
-    transition: width 200ms, opacity 150ms, background-color 150ms;
+    opacity: 0.55;
+    transition: opacity 150ms;
 }
-.dots button:hover { opacity: 0.8; }
-.dots button[aria-checked="true"] { width: 1.8rem; opacity: 1; background: var(--flare); }
-.hero-shot figcaption { text-align: center; color: var(--dust); font-size: 0.9rem; margin-top: 0.7rem; min-height: 1.5em; }
+.hero-picks button:hover { opacity: 0.85; }
+.hero-picks button[aria-checked="true"] { opacity: 1; }
+.hero-picks img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 540 / 1212;
+    object-fit: cover;
+    border-radius: 0.9rem;
+    box-shadow: 0 0 0 1px var(--line);
+}
+.hero-picks button[aria-checked="true"] img { box-shadow: 0 0 0 2px var(--void), 0 0 0 4px var(--flare); }
 
-/* The three promises, each a door to its chapter. */
-.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+/* The four promises, each a door to its chapter. */
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .pillar {
     display: block;
     text-decoration: none;
@@ -289,7 +323,7 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
     transition: background-color 150ms, box-shadow 150ms;
 }
 .pillar:hover { background: color-mix(in srgb, var(--deep) 70%, transparent); box-shadow: inset 0 0 0 1px var(--dust); }
-.pillar h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.pillar h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
 .pillar p { color: var(--dust); margin: 0; }
 .pillar .eyebrow { display: block; }
 
@@ -298,30 +332,10 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 .section-head p { color: var(--haze); }
 .eyebrow { font-size: 0.9rem; font-weight: 600; color: var(--flare); margin-bottom: 0.6rem; }
 
-.pair {
-    display: grid;
-    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-    gap: clamp(2rem, 7vw, 6rem);
-    align-items: center;
-}
-.pair.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); }
-.pair .phone { width: 100%; }
-
-.facts { padding: 0; margin: 1.5rem 0 0; list-style: none; max-width: var(--measure); }
-.facts li { padding: 0.7rem 0 0.7rem 1.4rem; border-top: 1px solid var(--line); position: relative; }
-.facts li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 1.35rem;
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 50%;
-    background: var(--violet);
-}
-
-/* Materials: grouped names to pick from, and the three screens in that finish. */
-.picker { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+/* Presets: seven names to pick from, the wallpaper switch, and the home
+   screen and app drawer in the one picked. */
+.preset-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem 2.5rem; margin-bottom: 2rem; }
+.picker { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 46rem; }
 .picker button, .chips button {
     font-size: 0.95rem;
     font-weight: 550;
@@ -342,39 +356,21 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
     color: var(--void);
     box-shadow: none;
 }
-.picker-group {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--dust);
-    margin: 0 0.1rem 0 0.6rem;
-}
-.picker-group:first-child { margin-left: 0; }
-.picker .dot {
-    width: 0.8rem;
-    height: 0.8rem;
-    border-radius: 50%;
-    background: var(--d);
-    box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.5);
-}
+.wall-switch { display: flex; flex-direction: column; gap: 0.4rem; }
+.wall-switch[hidden], .wall-switch [hidden] { display: none; }
+.wall-switch i { width: 0.8rem; height: 0.8rem; border-radius: 50%; box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.6); }
+.sw-green { background: #2E7D5B; }
+.sw-red { background: #B0304A; }
 .trio {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.75rem, 2.5vw, 2rem);
-    max-width: 56rem;
-}
-.trio figure, .strip figure { margin: 0; }
-.trio img, .strip img {
-    width: 100%;
-    height: auto;
-    border-radius: calc(var(--screen-radius) * 0.85);
-    box-shadow: 0 0 0 1px var(--line);
-    background: var(--deeper);
+    grid-template-columns: repeat(3, minmax(0, 16rem));
+    gap: clamp(1rem, 3vw, 2.5rem);
 }
 .trio img { transition: opacity 160ms; }
 .trio.swapping img { opacity: 0.35; }
-.preset-about { margin-top: 1.5rem; color: var(--dust); min-height: 1.6em; }
+.preset-about { margin-top: 1.5rem; color: var(--haze); min-height: 1.6em; }
 
-/* Make it yours: a row of screens per tab, scrolling sideways on a phone. */
+/* Every surface: a row of screens per tab. */
 .tabs {
     display: flex;
     gap: 0.25rem;
@@ -395,21 +391,8 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 }
 .tabs button:hover { color: var(--haze); }
 .tabs button[aria-selected="true"] { color: var(--haze); border-bottom-color: var(--flare); }
-.strip {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(12rem, 1fr);
-    gap: clamp(0.75rem, 2.5vw, 1.75rem);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 0.5rem;
-}
-.strip[hidden] { display: none; }
-/* A row of screens under a pair or a heading, two or three at phone size. */
-.strip.more { margin-top: 2.5rem; grid-auto-columns: minmax(12rem, 17rem); }
-.strip.more.lead { margin: 0 0 2.5rem; }
-.strip figure { scroll-snap-align: start; }
 .also { margin-top: 2.5rem; color: var(--dust); }
+.sub .details { margin-top: 2.5rem; }
 
 /* Live preview: the stage is the phone's Theme preview, the form its
    settings, the screenshot the real thing. */
@@ -572,7 +555,7 @@ input[type="range"] { width: 100%; accent-color: var(--flare); margin: 0; }
 .feat li { break-inside: avoid; padding: 0.7rem 0; border-top: 1px solid var(--line); }
 .feat li[hidden] { display: none; }
 .feat b { display: block; font-weight: 600; }
-.feat span { color: var(--dust); font-size: 0.95rem; line-height: 1.45; display: block; }
+.feat li > span { color: var(--dust); font-size: 0.95rem; line-height: 1.45; display: block; }
 .feat em {
     font-style: normal;
     font-size: 0.75rem;
@@ -651,6 +634,9 @@ input[type="range"] { width: 100%; accent-color: var(--flare); margin: 0; }
     .top nav { display: none; }
     .top .top-get { margin-left: auto; }
     .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .langs { margin-left: auto; }
+    .top .top-get { margin-left: 0; }
 }
 @media (max-width: 52rem) {
     .hero { grid-template-columns: 1fr; }
@@ -659,16 +645,16 @@ input[type="range"] { width: 100%; accent-color: var(--flare); margin: 0; }
     .lp-stage { max-width: 18rem; width: 100%; justify-self: center; }
     .lineage li + li::before { display: none; }
     .pillars, .details { grid-template-columns: 1fr; }
-    .pair, .pair.flip, .offline-grid { grid-template-columns: 1fr; }
-    .pair .phone { max-width: 17rem; justify-self: center; }
-    .pair.flip .phone { order: -1; }
-    .trio { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 70%; overflow-x: auto; scroll-snap-type: x mandatory; }
-    .trio figure { scroll-snap-align: start; }
-    .strip { grid-auto-columns: 70%; }
+    .offline-grid { grid-template-columns: 1fr; }
     .rail { display: none; }
+    /* The three preset screens scroll sideways, each big enough to see. */
+    .trio { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(62%, 15rem); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
+    .trio figure { scroll-snap-align: start; }
 }
 @media (max-width: 30rem) {
+    .top-in { gap: 0.75rem; }
     .top .brand .brand-rest { display: none; }
     .ways { grid-template-columns: 1fr; }
     .top .back { display: none; }
+    .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
