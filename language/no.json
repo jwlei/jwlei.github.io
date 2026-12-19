@@ -529,6 +529,8 @@
   "nebula-f-fold-text": "Brett forhåndsvisningen sammen til en stripe, eller fest den åpen mens du ruller.",
   "nebula-f-undo": "Angre og tilbakestill",
   "nebula-f-undo-text": "Angre er ett trykk unna, og hver side kan tilbakestilles.",
+  "nebula-f-reader": "Skjermlesere",
+  "nebula-f-reader-text": "Hvert dra og hver bevegelse har også en handling, og det som bare tegnes blir lest opp.",
   "nebula-f-ssearch": "Søk i innstillinger",
   "nebula-f-ssearch-text": "Et søk i alle innstillinger, og en liste over alt du har endret.",
   "nebula-f-firstrun": "Klar med seks trykk",

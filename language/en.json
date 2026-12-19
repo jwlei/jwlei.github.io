@@ -529,6 +529,8 @@
   "nebula-f-fold-text": "Fold the preview to a strip, or pin it open while you scroll.",
   "nebula-f-undo": "Undo and reset",
   "nebula-f-undo-text": "Undo is one tap away, and any page can be reset.",
+  "nebula-f-reader": "Screen readers",
+  "nebula-f-reader-text": "Every drag and gesture also has an action, and what is only drawn is read out.",
   "nebula-f-ssearch": "Settings search",
   "nebula-f-ssearch-text": "A search over all settings, and a list of everything you changed.",
   "nebula-f-firstrun": "Six-tap setup",
