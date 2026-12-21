@@ -468,7 +468,7 @@
                 </li>
                 <li class="here">
                     <b>Nebula</b>
-                    <span i18n-key="nebula-roots-nebula">Built on Supernova, taking in every Supernova release. It adds live previews, blur and glass, Material You across the launcher, per-surface styles, Search by index, private apps and more.</span>
+                    <span i18n-key="nebula-roots-nebula">Built on Supernova, taking in every Supernova release. It adds live previews, presets and themes, blur, glass and shadows, its own widgets, Material You across the launcher, per-surface styles, Search by index, private apps and more.</span>
                 </li>
             </ol>
             <p class="also" i18n-key="nebula-roots-also">Nebula installs beside Supernova, so you can run both and compare. Please report Nebula's bugs to Nebula, not to Supernova.</p>
@@ -501,7 +501,7 @@
                 <li data-kind="look"><b i18n-key="nebula-f-copy">Copy a look</b><span i18n-key="nebula-f-copy-text">Copy the look of one surface to another.</span></li>
                 <li data-kind="look"><b i18n-key="nebula-f-themes">My themes</b><span i18n-key="nebula-f-themes-text">Save a whole look under a name, switch between themes, and share one as a file.</span></li>
                 <li data-kind="look"><b i18n-key="nebula-f-icons">Icon packs and shapes</b><span i18n-key="nebula-f-icons-text">Icon packs, icon shapes and sizes, and glass icons.</span></li>
-                <li data-kind="look"><b i18n-key="nebula-f-tinted">Themed icons</b><span i18n-key="nebula-f-tinted-text">Every icon in your wallpaper's color.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-tinted">Themed icons</b><span i18n-key="nebula-f-tinted-text">Every icon in your wallpaper's colors or ones you choose, with or without a plate behind it.</span></li>
                 <li data-kind="look"><b i18n-key="nebula-f-font">Your own font</b><span i18n-key="nebula-f-font-text">Use your own font for labels.</span></li>
                 <li data-kind="look"><b i18n-key="nebula-f-modes">Light and dark</b><span i18n-key="nebula-f-modes-text">Light and dark mode keep their own values.</span></li>
                 <li data-kind="look"><b i18n-key="nebula-f-shadow">Shadows your way</b><span i18n-key="nebula-f-shadow-text">The dock, search bars, menus and widgets cast a shadow in your color, strength and direction.</span></li>
@@ -509,24 +509,25 @@
                 <li data-kind="layout"><b i18n-key="nebula-f-freebar">Search bar anywhere</b><span i18n-key="nebula-f-freebar-text">Place the search bar freely on a page, then move and resize it like a widget.</span></li>
                 <li data-kind="layout"><b i18n-key="nebula-f-dock">Dock of three rows</b><span i18n-key="nebula-f-dock-text">Up to three rows of apps, as a pill, rounded or square.</span></li>
                 <li data-kind="layout"><b i18n-key="nebula-f-feed">Feed and cards</b><span i18n-key="nebula-f-feed-text">A feed page beside the first home page, with cards for your calendar, contacts and playing media.</span></li>
-                <li data-kind="layout"><b i18n-key="nebula-f-folders">Folders</b><span i18n-key="nebula-f-folders-text">A window by the icon or a full screen, with their own columns, preview, colors and icon.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-folders">Folders</b><span i18n-key="nebula-f-folders-text">A window by the icon or a full screen, with their own columns, preview, colors and icon. They can darken and blur what is behind them.</span></li>
                 <li data-kind="layout"><b i18n-key="nebula-f-swipe">Swipe to open</b><span i18n-key="nebula-f-swipe-text">A tap opens the folder's first app, a swipe up opens the folder.</span></li>
-                <li data-kind="layout"><b i18n-key="nebula-f-drawer">Drawer your way</b><span i18n-key="nebula-f-drawer-text">A grid, a list or pages, sorted by name or in an order you drag into place, with tabs and folders.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-addfolder">Folders from the menu</b><span i18n-key="nebula-f-addfolder-text">Create a folder from an app's menu, or add the app to one you have.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-drawer">Drawer your way</b><span i18n-key="nebula-f-drawer-text">A grid, a list or pages, sorted by name or in an order you drag into place, with tabs and folders. Hold an app over a tab to move it there.</span></li>
                 <li data-kind="layout"><b i18n-key="nebula-f-ddock">Drawer dock</b><span i18n-key="nebula-f-ddock-text">A row of apps and folders over the drawer's tab bar, one for every tab or each tab its own.</span></li>
-                <li data-kind="layout"><b><span i18n-key="nebula-f-styles">Launcher styles</span><em i18n-key="nebula-beta">Beta</em></b><span i18n-key="nebula-f-styles-text">An A to Z list or Search by index as the home screen itself.</span></li>
-                <li data-kind="layout"><b><span i18n-key="nebula-f-landscape">Landscape</span><em i18n-key="nebula-beta">Beta</em></b><span i18n-key="nebula-f-landscape-text">The home screen turned sideways, in Labs.</span></li>
+                <li data-kind="layout"><b><span i18n-key="nebula-f-styles">Launcher styles</span><em i18n-key="nebula-beta">Beta</em></b><span i18n-key="nebula-f-styles-text">An A to Z list or Search by index as the home screen itself. The list can also sit on any home page as one frame.</span></li>
+                <li data-kind="layout"><b><span i18n-key="nebula-f-landscape">Screen layouts</span><em i18n-key="nebula-beta">Beta</em></b><span i18n-key="nebula-f-landscape-text">The unfolded screen and landscape each get a home screen of their own, in Labs.</span></li>
                 <li data-kind="widgets"><b i18n-key="nebula-f-stacks">Widget stacks</b><span i18n-key="nebula-f-stacks-text">Swipe between up to four widgets in one spot, with their own direction, dots and background.</span></li>
-                <li data-kind="widgets"><b i18n-key="nebula-f-widgets">Nebula's widgets</b><span i18n-key="nebula-f-widgets-text">Clock, Calendar, Media player, Battery, At a glance, Photo frame, Screen time and a blurred background panel.</span></li>
+                <li data-kind="widgets"><b i18n-key="nebula-f-widgets">Nebula's widgets</b><span i18n-key="nebula-f-widgets-text">Clock, Clock line, Calendar, Media player, Battery, At a glance, Photo frame, Screen time and a blurred background panel.</span></li>
                 <li data-kind="widgets"><b i18n-key="nebula-f-clock">Clock widget</b><span i18n-key="nebula-f-clock-text">Its font, size, alignment, opacity and gradient are yours to set.</span></li>
                 <li data-kind="widgets"><b i18n-key="nebula-f-fine">Fine positioning</b><span i18n-key="nebula-f-fine-text">Nudge a widget in tiny steps, past the edge of the grid.</span></li>
-                <li data-kind="widgets"><b i18n-key="nebula-f-wstyle">Widget style</b><span i18n-key="nebula-f-wstyle-text">One screen for every widget, previewed on your wallpaper: color and blur, corners, padding, margin and scale.</span></li>
+                <li data-kind="widgets"><b i18n-key="nebula-f-wstyle">Widget style</b><span i18n-key="nebula-f-wstyle-text">A look for all widgets and a page for each one, previewed on your wallpaper: color and blur, corners, border, shadows, padding, margin and scale.</span></li>
                 <li data-kind="gestures"><b i18n-key="nebula-f-home">Home gestures</b><span i18n-key="nebula-f-home-text">Swipes, double tap, pinch and two fingers on the home screen.</span></li>
                 <li data-kind="gestures"><b i18n-key="nebula-f-icong">Icon gestures</b><span i18n-key="nebula-f-icong-text">Five gestures on every icon: swipe up, down, left or right, or double tap.</span></li>
                 <li data-kind="gestures"><b i18n-key="nebula-f-actions">Actions</b><span i18n-key="nebula-f-actions-text">An app or shortcut, the drawer, search, notifications, quick settings, recent apps, lock screen, flashlight, screenshot, camera, media controls, volume and more.</span></li>
                 <li data-kind="gestures"><b i18n-key="nebula-f-tasker">Tasker and friends</b><span i18n-key="nebula-f-tasker-text">Open search, the drawer and more from apps such as Tasker, through intent actions.</span></li>
                 <li data-kind="find"><b i18n-key="nebula-f-index">Search by index</b><span i18n-key="nebula-f-index-text">Tap a letter to see only the apps that start with it.</span></li>
                 <li data-kind="find"><b i18n-key="nebula-f-alpha">Alphabet bar</b><span i18n-key="nebula-f-alpha-text">Slide along the letters in the app drawer, on the left or the right.</span></li>
-                <li data-kind="find"><b i18n-key="nebula-f-search">Search</b><span i18n-key="nebula-f-search-text">Apps, contacts and phone settings.</span></li>
+                <li data-kind="find"><b i18n-key="nebula-f-search">Search</b><span i18n-key="nebula-f-search-text">Apps, contacts and phone settings. Accents are ignored.</span></li>
                 <li data-kind="find"><b i18n-key="nebula-f-acts">Search that does more</b><span i18n-key="nebula-f-acts-text">Set a timer or an alarm, create an event or open a web address from the search bar.</span></li>
                 <li data-kind="find"><b i18n-key="nebula-f-lowwin">Search by your thumb</b><span i18n-key="nebula-f-lowwin-text">The search window can sit on the keyboard and grow upwards.</span></li>
                 <li data-kind="find"><b i18n-key="nebula-f-weboff">Web results off</b><span i18n-key="nebula-f-weboff-text">Turn off web results in search.</span></li>
