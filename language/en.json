@@ -473,7 +473,7 @@
   "nebula-f-icons": "Icon packs and shapes",
   "nebula-f-icons-text": "Icon packs, icon shapes and sizes, and glass icons.",
   "nebula-f-tinted": "Themed icons",
-  "nebula-f-tinted-text": "Every icon in your wallpaper's colors or ones you choose, with or without a plate behind it.",
+  "nebula-f-tinted-text": "Every icon in your wallpaper's colors or ones you choose, with or without a plate behind it. An app without a themed icon gets one generated from its own.",
   "nebula-f-font": "Your own font",
   "nebula-f-font-text": "Use your own font for labels.",
   "nebula-f-modes": "Light and dark",

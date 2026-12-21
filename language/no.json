@@ -473,7 +473,7 @@
   "nebula-f-icons": "Ikonpakker og ikonformer",
   "nebula-f-icons-text": "Ikonpakker, ikonformer og ikonstørrelser, og glassikoner.",
   "nebula-f-tinted": "Temaikoner",
-  "nebula-f-tinted-text": "Hvert ikon i bakgrunnsbildets farger eller i dem du velger, med eller uten en plate bak.",
+  "nebula-f-tinted-text": "Hvert ikon i bakgrunnsbildets farger eller i dem du velger, med eller uten en plate bak. En app uten temaikon får ett laget av sitt eget ikon.",
   "nebula-f-font": "Din egen skrift",
   "nebula-f-font-text": "Bruk din egen skrift til etiketter.",
   "nebula-f-modes": "Lys og mørk",
