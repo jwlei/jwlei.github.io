@@ -1,0 +1,537 @@
+/* The guide wears the Nebula page's clothes (../nebula.css): the same void,
+   type and pills. This file adds what a manual needs on top: a contents
+   column, a search box, numbered steps, option lists, notes and tables.
+   Layout idea: contents on the left and always in view, one reading column,
+   and screens at phone size under the words they belong to. */
+
+:root {
+    --text: #D6CFEC;
+    --measure: 40rem;
+    --bar: 3.7rem;
+}
+
+/* A link here can be a hundred screens away: jump, don't glide. */
+html { scroll-padding-top: calc(var(--bar) + 1.25rem); scroll-behavior: auto; }
+body { color: var(--text); }
+h1, h2, h3, b, dt, summary, th { color: var(--haze); }
+b { font-weight: 650; }
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   The bar: brand, contents button (narrow screens), search, the way back.
+   --------------------------------------------------------------------------- */
+
+.top-in { max-width: 82rem; gap: 1rem; }
+.top .brand { flex: none; }
+.top .back { flex: none; }
+
+.toc-toggle {
+    display: none;
+    flex: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--haze);
+    background: rgba(241, 236, 255, 0.05);
+    border: 0;
+    box-shadow: inset 0 0 0 1px var(--line);
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+}
+.toc-toggle[aria-expanded="true"] { background: var(--haze); color: var(--void); box-shadow: none; }
+
+.search {
+    position: relative;
+    flex: 1 1 18rem;
+    max-width: 34rem;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+.search svg {
+    position: absolute;
+    left: 0.9rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    color: var(--dust);
+    pointer-events: none;
+}
+.search input {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--haze);
+    background: rgba(241, 236, 255, 0.06);
+    border: 0;
+    box-shadow: inset 0 0 0 1px var(--line);
+    border-radius: 999px;
+    padding: 0.55rem 2.6rem 0.55rem 2.5rem;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.search input::placeholder { color: var(--dust); opacity: 1; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.search input:focus-visible {
+    outline: 2px solid var(--flare);
+    outline-offset: 2px;
+    background: rgba(241, 236, 255, 0.1);
+}
+.search kbd {
+    position: absolute;
+    right: 0.75rem;
+    pointer-events: none;
+}
+.search input:focus ~ kbd, .search input:not(:placeholder-shown) ~ kbd { display: none; }
+
+kbd {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--dust);
+    border-radius: 0.35rem;
+    box-shadow: inset 0 0 0 1px var(--line);
+    padding: 0.05rem 0.4rem;
+}
+
+/* What the search found: a list under the box, each line a topic. */
+.results {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: 0;
+    right: 0;
+    z-index: 8;
+    max-height: min(70vh, 34rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.4rem;
+    border-radius: 1.1rem;
+    background: color-mix(in srgb, var(--deeper) 96%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 0 0 1px var(--line), 0 1.5rem 3rem -0.75rem rgba(0, 0, 0, 0.7);
+}
+.results[hidden] { display: none; }
+.results a {
+    display: block;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.75rem;
+    color: var(--text);
+    text-decoration: none;
+}
+.results a:hover, .results a[aria-selected="true"] { background: rgba(241, 236, 255, 0.08); }
+.results a[aria-selected="true"] { box-shadow: inset 0 0 0 1px var(--line); }
+.results .r-where {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--flare);
+}
+.results .r-title { display: block; font-weight: 650; color: var(--haze); line-height: 1.3; }
+.results .r-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--dust);
+    margin-top: 0.15rem;
+}
+.results .r-none, .results .r-more {
+    margin: 0;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.9rem;
+    color: var(--dust);
+    max-width: none;
+}
+.results .r-none a { display: inline; padding: 0; color: var(--haze); text-decoration: underline; }
+
+mark {
+    background: color-mix(in srgb, var(--flare) 32%, transparent);
+    color: var(--haze);
+    border-radius: 0.2rem;
+    padding: 0 0.1em;
+    margin: 0 -0.1em;
+}
+
+/* ---------------------------------------------------------------------------
+   The page: contents beside one reading column.
+   --------------------------------------------------------------------------- */
+
+.guide {
+    max-width: 82rem;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 5vw, 3rem);
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    align-items: start;
+}
+.guide > main { max-width: none; margin: 0; padding: 0; min-width: 0; }
+.foot { max-width: 82rem; }
+
+.toc {
+    position: sticky;
+    top: var(--bar);
+    max-height: calc(100vh - var(--bar));
+    max-height: calc(100dvh - var(--bar));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2rem 0.5rem 3rem 0;
+    font-size: 0.92rem;
+    line-height: 1.3;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc-group + .toc-group { margin-top: 1.1rem; }
+.toc-head {
+    display: block;
+    padding: 0 0.7rem 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dust);
+    opacity: 0.75;
+}
+.toc a {
+    display: block;
+    padding: 0.36rem 0.7rem;
+    border-radius: 0.5rem;
+    color: var(--dust);
+    text-decoration: none;
+}
+.toc a:hover { color: var(--haze); background: rgba(241, 236, 255, 0.05); }
+.toc .toc-chapter > a { font-weight: 600; color: var(--text); }
+.toc .toc-chapter > ol { display: none; margin: 0.1rem 0 0.4rem 0.7rem; border-left: 1px solid var(--line); }
+.toc .toc-chapter.open > ol { display: block; }
+.toc .toc-chapter > ol a { font-size: 0.86rem; padding: 0.28rem 0.7rem; border-radius: 0 0.5rem 0.5rem 0; margin-left: -1px; border-left: 1px solid transparent; }
+.toc a[aria-current="true"] { color: var(--haze); }
+.toc .toc-chapter.open > a { color: var(--flare); }
+.toc .toc-chapter > ol a[aria-current="true"] { border-left-color: var(--flare); background: rgba(241, 236, 255, 0.05); }
+
+/* ---------------------------------------------------------------------------
+   Opening: what this is, and a door to each part.
+   --------------------------------------------------------------------------- */
+
+.guide-hero { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 3.5rem); }
+.guide-hero h1 { font-size: clamp(2.5rem, 5.5vw, 4rem); max-width: 16ch; }
+.guide-hero .lede { max-width: 38rem; }
+.guide-hero .hint { color: var(--dust); font-size: 0.95rem; }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+.cards a {
+    display: block;
+    padding: 1rem 1.1rem;
+    border-radius: 1.1rem;
+    text-decoration: none;
+    background: rgba(241, 236, 255, 0.04);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: background-color 150ms, box-shadow 150ms;
+}
+.cards a:hover { background: color-mix(in srgb, var(--deep) 70%, transparent); box-shadow: inset 0 0 0 1px var(--dust); }
+.cards b { display: block; font-size: 1.02rem; margin-bottom: 0.15rem; }
+.cards span { display: block; font-size: 0.88rem; line-height: 1.4; color: var(--dust); }
+
+/* ---------------------------------------------------------------------------
+   Chapters and topics.
+   --------------------------------------------------------------------------- */
+
+.chapter { padding: clamp(2.75rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--line); }
+.chapter-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom: 0.8rem; }
+.chapter-head .lede { font-size: 1.12rem; color: var(--haze); max-width: var(--measure); margin: 0; }
+.chapter-part { font-size: 0.9rem; font-weight: 600; color: var(--flare); margin-bottom: 0.6rem; }
+
+.topic { margin-top: clamp(2.25rem, 4vw, 3rem); }
+.topic h3, .faq-group h3 { font-size: 1.32rem; letter-spacing: -0.01em; line-height: 1.25; margin: 0 0 0.6rem; text-wrap: balance; }
+.topic > :last-child { margin-bottom: 0; }
+
+/* A # beside a heading, to copy the link to it. */
+.anchor {
+    margin-left: 0.4rem;
+    color: var(--dust);
+    text-decoration: none;
+    font-weight: 400;
+    opacity: 0;
+    transition: opacity 120ms;
+}
+h2:hover .anchor, h3:hover .anchor, summary:hover .anchor, .anchor:focus-visible { opacity: 1; }
+.anchor:hover { color: var(--flare); }
+@media (hover: none) { .anchor { opacity: 0.5; } }
+
+.topic a:not(.anchor), .chapter-head a, .faq a:not(.anchor) { color: var(--haze); text-decoration-color: var(--dust); text-underline-offset: 0.18em; }
+.topic a:not(.anchor):hover, .faq a:not(.anchor):hover { text-decoration-color: var(--flare); }
+
+/* Where a setting lives: Settings › Dock › Shape. */
+.path {
+    font-weight: 600;
+    color: var(--haze);
+    background: rgba(241, 236, 255, 0.07);
+    border-radius: 0.4rem;
+    padding: 0.12rem 0.45rem;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.where { font-size: 0.98rem; }
+.where::before {
+    content: "Where";
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dust);
+    margin-right: 0.6rem;
+}
+code {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.88em;
+    color: var(--haze);
+    background: rgba(241, 236, 255, 0.07);
+    border-radius: 0.35rem;
+    padding: 0.1rem 0.35rem;
+    overflow-wrap: anywhere;
+}
+
+.topic ul, .faq ul { margin: 0 0 1rem; padding-left: 1.2rem; max-width: var(--measure); }
+.topic ul li, .faq ul li { margin-bottom: 0.35rem; }
+.topic ul li::marker { color: var(--dust); }
+
+/* Steps: numbered, each number on a disc. */
+.steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0 0 1.1rem;
+    padding: 0;
+    max-width: var(--measure);
+}
+.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding: 0.3rem 0 0.3rem 2.5rem;
+}
+.steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--haze);
+    background: color-mix(in srgb, var(--violet) 55%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--violet) 80%, var(--haze));
+}
+.steps > li > ul { margin: 0.4rem 0 0; }
+
+/* Options: the name on the left, what it does on the right. */
+.opts { margin: 0 0 1.1rem; max-width: 46rem; }
+.opts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    gap: 0.25rem 1.25rem;
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--line);
+}
+.opts > div:last-child { border-bottom: 1px solid var(--line); }
+.opts dt { font-weight: 600; }
+.opts dd { margin: 0; color: var(--text); }
+
+/* Notes: a requirement, a tip, a warning. */
+.note {
+    position: relative;
+    max-width: var(--measure);
+    margin: 0 0 1.1rem;
+    padding: 0.8rem 1rem 0.8rem 1.1rem;
+    border-radius: 0.2rem 0.9rem 0.9rem 0.2rem;
+    border-left: 3px solid var(--dust);
+    background: rgba(241, 236, 255, 0.04);
+    font-size: 0.97rem;
+}
+.note::before {
+    content: "Note";
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dust);
+    margin-bottom: 0.15rem;
+}
+.note.tip { border-left-color: #9C7CF4; background: color-mix(in srgb, var(--violet) 14%, transparent); }
+.note.tip::before { content: "Tip"; color: #B9A2FF; }
+.note.warn { border-left-color: var(--flare); background: color-mix(in srgb, var(--flare) 9%, transparent); }
+.note.warn::before { content: "Careful"; color: var(--flare); }
+
+/* Tables: gestures and actions, permissions, intents. */
+.table-wrap { overflow-x: auto; margin: 0 0 1.1rem; }
+table.grid { width: 100%; max-width: 52rem; border-collapse: collapse; font-size: 0.95rem; }
+table.grid th, table.grid td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.6rem 1rem 0.6rem 0;
+    border-top: 1px solid var(--line);
+}
+table.grid thead th {
+    border-top: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dust);
+    white-space: nowrap;
+}
+table.grid tbody tr:last-child td, table.grid tbody tr:last-child th { border-bottom: 1px solid var(--line); }
+table.grid td:first-child, table.grid tbody th { font-weight: 600; color: var(--haze); }
+
+/* Screens: at phone size, in a row, a tap away from full size. */
+.topic .shots, .faq .shots { margin: 1.5rem 0 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 13rem)); }
+.shots img { cursor: zoom-in; transition: box-shadow 150ms; }
+.shots img:hover { box-shadow: 0 0 0 1px var(--dust); }
+.shots img:focus-visible { outline: 2px solid var(--flare); outline-offset: 3px; }
+
+.lightbox {
+    padding: 0;
+    border: 0;
+    background: none;
+    max-width: none;
+    max-height: none;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+.lightbox::backdrop { background: rgba(5, 4, 16, 0.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lightbox form {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    padding: 1.25rem;
+}
+.lightbox button {
+    all: unset;
+    cursor: zoom-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    max-height: 100%;
+    min-height: 0;
+}
+.lightbox img {
+    max-height: calc(100vh - 6rem);
+    max-height: calc(100dvh - 6rem);
+    width: auto;
+    max-width: 100%;
+    border-radius: var(--screen-radius);
+    box-shadow: 0 0 0 1px var(--line), 0 2.5rem 5rem -1.5rem color-mix(in srgb, var(--violet) 55%, transparent);
+}
+.lightbox span { color: var(--haze); font-size: 0.95rem; text-align: center; max-width: 34rem; }
+.lightbox button:focus-visible img { outline: 2px solid var(--flare); outline-offset: 4px; }
+
+/* Questions: grouped, each answer opening in place. */
+.faq-group { margin-top: clamp(2rem, 4vw, 2.75rem); }
+.faq { max-width: 46rem; }
+.faq summary { font-size: 1.08rem; padding: 0.95rem 2rem 0.95rem 0; }
+.faq summary::after { top: 0.7rem; }
+.faq details > :not(summary) { color: var(--text); }
+.faq details p { color: var(--text); }
+.faq details > :last-child { padding-bottom: 0.9rem; margin-bottom: 0; }
+
+/* In the page, the words searched for are marked more quietly than in the list of results. */
+mark.hit { background: color-mix(in srgb, var(--flare) 20%, transparent); }
+
+/* A heading the search moved focus to says so with the mark in the margin, not a frame. */
+h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outline: none; }
+
+/* A topic the reader was sent to: a mark in the margin that fades. */
+.landed { animation: landed 1.6s ease-out; }
+@keyframes landed {
+    from { box-shadow: -1.1rem 0 0 -0.9rem var(--flare); }
+    to { box-shadow: -1.1rem 0 0 -0.9rem transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .landed { animation: none; } }
+
+.end {
+    padding: clamp(2.5rem, 6vw, 4rem) 0;
+    border-top: 1px solid var(--line);
+}
+.end h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.end .cta { margin: 1.25rem 0 0; }
+
+/* ---------------------------------------------------------------------------
+   Narrower screens: contents become a sheet behind a button.
+   --------------------------------------------------------------------------- */
+
+@media (max-width: 64rem) {
+    .guide { grid-template-columns: minmax(0, 1fr); }
+    .toc-toggle { display: block; }
+    .toc {
+        display: none;
+        position: fixed;
+        z-index: 7;
+        top: var(--bar);
+        left: 0;
+        bottom: 0;
+        width: min(22rem, 88vw);
+        max-height: none;
+        padding: 1.25rem 1rem 3rem;
+        background: color-mix(in srgb, var(--void) 96%, transparent);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 1px 0 0 var(--line), 2rem 0 4rem rgba(0, 0, 0, 0.5);
+        font-size: 1rem;
+    }
+    .toc.open { display: block; }
+    .top .back { display: none; }
+}
+@media (max-width: 40rem) {
+    .top-in { position: relative; gap: 0.6rem; padding-left: 1rem; padding-right: 1rem; }
+    .top .brand .brand-rest, .top .brand .brand-name { display: none; }
+    .top .top-get { display: none; }
+    .search kbd { display: none; }
+    /* While it is typed in or shows what it found, the search box takes the whole bar. */
+    .search:focus-within, .search:has(.results:not([hidden])) {
+        position: absolute;
+        z-index: 2;
+        left: 0.6rem;
+        right: 0.6rem;
+        top: 50%;
+        transform: translateY(-50%);
+        max-width: none;
+        border-radius: 999px;
+        background: var(--void);
+    }
+    .opts > div { grid-template-columns: 1fr; }
+    .topic .shots, .faq .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+    .top, .toc, .anchor, .cards, .end { display: none; }
+    .guide { display: block; }
+    body { background: #fff; color: #000; }
+    h1, h2, h3, b, dt, summary, th, .path, code { color: #000; }
+    details > * { display: block; }
+}

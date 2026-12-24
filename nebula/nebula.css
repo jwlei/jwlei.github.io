@@ -392,6 +392,7 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 .tabs button:hover { color: var(--haze); }
 .tabs button[aria-selected="true"] { color: var(--haze); border-bottom-color: var(--flare); }
 .also { margin-top: 2.5rem; color: var(--dust); }
+.also a { color: var(--haze); }
 .sub .details { margin-top: 2.5rem; }
 
 /* Live preview: the stage is the phone's Theme preview, the form its
