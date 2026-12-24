@@ -270,6 +270,8 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 }
 .button:hover { background: #fff; }
 .button:active { transform: scale(0.97); }
+.button.violet { background: var(--violet); color: var(--haze); }
+.button.violet:hover { background: #6A3BDD; }
 .button.ghost {
     background: transparent;
     color: var(--haze);
