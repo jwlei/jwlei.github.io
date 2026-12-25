@@ -55,7 +55,7 @@
                     <a href="#start"><b>Getting started</b><span>Install, the first run, making Nebula your home app.</span></a>
                     <a href="#home"><b>Home screen</b><span>Pages, the grid, edit mode and the search bar.</span></a>
                     <a href="#widgets"><b>Widgets</b><span>Stacks, Nebula's own widgets and their style.</span></a>
-                    <a href="#drawer"><b>App drawer</b><span>Layouts, tabs, your own order and the drawer dock.</span></a>
+                    <a href="#drawer"><b>App drawer</b><span>Layouts, sort order, tabs and the drawer dock.</span></a>
                     <a href="#search"><b>Search</b><span>What it finds, what it does, and Search by index.</span></a>
                     <a href="#gestures"><b>Gestures and actions</b><span>Swipes and taps on the screen and on every icon.</span></a>
                     <a href="#look"><b>Theme and colors</b><span>Presets, blur, glass, shadows and Material You.</span></a>
@@ -189,14 +189,14 @@
 
                 <article class="topic" id="start-language" data-keywords="translation, translate, locale, german, spanish, english">
                     <h3>Change the language</h3>
-                    <p>Nebula follows your phone's language, and you can also give it one of its own.</p>
+                    <p>Nebula follows your phone's language, and you can also pick another language for Nebula alone.</p>
                     <p class="where"><span class="path">Settings › Language and app › Language</span></p>
                     <ul>
                         <li>On Android 13 and newer, the row opens Android's language page for Nebula.</li>
                         <li>On Android 12 and older, the row opens Nebula's own list. <b>System default</b> follows the phone again.</li>
                     </ul>
                     <p>You can choose English, German, Greek, Spanish, French, Italian, Japanese, Norwegian (Bokmål), Polish, Portuguese (Brazil), Russian, Turkish or Chinese (Simplified).</p>
-                    <p class="note">English and Norwegian are the most complete. In the other languages, some text still shows in English. Nebula's own list marks these as partial.</p>
+                    <p class="note">All except English and Norwegian were partly translated with AI, so some wording may be wrong. Nebula's own list marks these as AI-assisted.</p>
                     <p>To help with a language, see <a href="https://github.com/jwlei/nebula-launcher/blob/main/TRANSLATING.md">how to translate</a>.</p>
                 </article>
 
@@ -221,7 +221,7 @@
 
                 <article class="topic" id="home-edit" data-keywords="customize, rearrange, wiggle mode, options menu, home settings, long press empty space">
                     <h3>Edit mode</h3>
-                    <p>Hold an empty spot on the home screen. The pages shrink into a row of small home screens, with controls around them. This is also a quick way to Nebula's Settings.</p>
+                    <p>Edit mode is where you add widgets, and add, move and remove pages. To open it, hold an empty spot on the home screen. The pages shrink into a row of small home screens, with controls around them.</p>
                     <dl class="opts">
                         <div><dt>Widgets &amp; shortcuts</dt><dd>Opens the list of widgets and shortcuts to add to the page in view.</dd></div>
                         <div><dt>Wallpapers</dt><dd>Changes the wallpaper.</dd></div>
@@ -332,7 +332,7 @@
                         <div><dt>Show search bar</dt><dd>Turns the bar on or off.</dd></div>
                         <div><dt>Search bar placement</dt><dd><b>Top</b>, <b>Above dock</b>, <b>Bottom</b> or <b>Placed freely, on one page</b>.</dd></div>
                         <div><dt>Wireframe style</dt><dd>Only an outline, with no fill.</dd></div>
-                        <div><dt>Buttons</dt><dd>What stands in the bar, such as voice search or the date.</dd></div>
+                        <div><dt>Buttons</dt><dd>Small buttons inside the bar: <b>Voice search</b>, <b>Assistant</b>, <b>Date</b>, <b>App store</b> and <b>Settings</b>.</dd></div>
                     </dl>
                     <p>To place the bar freely, hold it and tap <b>Place freely</b>. From then on you hold it to move or resize it, like a widget. <b>Back to fixed place</b> in the same menu undoes that.</p>
                     <p class="note">With <b>Above dock</b>, the bar hides when you turn the dock off. For what the bar finds, see <a href="#search-finds">What search finds</a>. For how search opens, see <a href="#search-window">The search window</a>.</p>
@@ -380,9 +380,9 @@
                     <dl class="opts">
                         <div><dt>Hide status bar</dt><dd>Removes the bar with the time and battery from the home screen.</dd></div>
                         <div><dt>Transparent status bar</dt><dd>When off, the bar is black.</dd></div>
-                        <div><dt>Status bar icon color</dt><dd>Light or dark icons, or <b>Match wallpaper</b>. It needs a transparent status bar that is not hidden.</dd></div>
+                        <div><dt>Status bar icon color</dt><dd><b>Follow light or dark mode</b>, <b>Match wallpaper</b>, <b>Light icons</b> or <b>Dark icons</b>. It needs a transparent status bar that is not hidden.</dd></div>
                         <div><dt>Transparent navigation bar</dt><dd>When off, the bar is black.</dd></div>
-                        <div><dt>Navigation bar button color</dt><dd>Its own color choice, or <b>Same as status bar</b>.</dd></div>
+                        <div><dt>Navigation bar button color</dt><dd>The same four choices, or <b>Same as status bar</b>. It needs a transparent navigation bar.</dd></div>
                     </dl>
                     <p class="note tip">You can also give a gesture the action <b>Show or hide the status bar</b>. See <a href="#gestures-set">Change what a gesture does</a>.</p>
                 </article>
@@ -398,14 +398,14 @@
                     </ol>
                     <p>You can also tap <b>Unlock layout</b> at the top of Settings, or <b>Unlock</b> on the message <b>Layout is locked</b> when it appears.</p>
                     <p class="note"><b>Relock automatically</b> is on by default. After you unlock from the home screen, the layout locks again when you open an app or the screen turns off. Change it in <span class="path">Settings › Home screen › Relock automatically</span>.</p>
-                    <p>The order of the app drawer has a lock of its own: see <a href="#drawer-order">Your own order</a>.</p>
+                    <p>To lock the order of the apps in the app drawer, see <a href="#drawer-order">Your own order</a>.</p>
                 </article>
             </section>
 
             <section class="chapter" id="dock" data-part="Home screen">
                 <header class="chapter-head">
                     <h2>Dock</h2>
-                    <p class="lede">The dock is the row of apps at the bottom that stays put while you swipe between pages. Give it more rows, pages of its own, a background and any shape up to a pill.</p>
+                    <p class="lede">The dock is the row of apps at the bottom that stays put while you swipe between pages. It can have up to three rows and five pages of apps, and a background with corners from square to a pill.</p>
                 </header>
 
                 <article class="topic" id="dock-apps" data-keywords="favorites, hotseat, bottom bar, pin app, taskbar">
@@ -447,7 +447,7 @@
                         <li>Add a <b>Border</b> or a <b>Shadow</b> if you like.</li>
                     </ol>
                     <p>If the color rows are grayed out, turn on <b>Custom style</b> at the top of the page. Until then the dock follows the general style on the Theme page. <a href="#look-own">Give one part its own look</a> explains this for every part of Nebula.</p>
-                    <p class="note"><b>Draw behind navigation bar</b> runs the background down to the edge of the screen. It has no effect while the search bar is at the bottom, which is where a new install has it.</p>
+                    <p class="note"><b>Draw behind navigation bar</b> runs the background down to the edge of the screen. The bottom corners are then square, or follow the screen's, unless <b>Round bottom corners</b> is on. Neither has any effect while the search bar is at the bottom, which is where a new install has it.</p>
                     <div class="shots">
                         <figure>
                             <video controls muted loop playsinline preload="none" poster="../media/live_preview_poster.webp" width="540" height="1212" aria-label="The Dock page: the corner and opacity sliders change the preview at the top">
@@ -480,7 +480,7 @@
                         <div><dt>Show dock</dt><dd>Turns the whole dock off. Its apps come back when you turn it on again.</dd></div>
                         <div><dt>Custom icon size</dt><dd>Lets the dock's icons be larger or smaller than those on your pages.</dd></div>
                         <div><dt>Icon labels</dt><dd>Shows names under the dock's icons, whatever the pages do.</dd></div>
-                        <div><dt>Display as overlay</dt><dd>Under <b>Advanced</b>. The home screen uses the full height, so its lowest icons can end up behind the dock.</dd></div>
+                        <div><dt>Display as overlay</dt><dd>Under <b>Advanced</b>. Puts the dock over the home screen, not below it. The pages then use the full height, so their lowest icons can end up behind the dock.</dd></div>
                         <div><dt>Hide after launching</dt><dd>Shows under <b>Display as overlay</b> while that is on. The dock hides when you open an app and comes back when you return to the home screen.</dd></div>
                     </dl>
                     <p class="note tip">The action <b>Show or hide the dock</b> can sit on a gesture. See <a href="#gestures-set">Change what a gesture does</a>.</p>
@@ -515,7 +515,7 @@
                         <div><dt>Sort</dt><dd>Hold the folder and tap <b>Sort</b> for A to Z. The bar that follows has an <b>Undo</b>.</dd></div>
                         <div><dt>Take an app out</dt><dd>Drag it past the edge of the open folder, or hold it and tap <b>Move to Home</b>.</dd></div>
                         <div><dt>Remove an app or the folder</dt><dd>Hold it and tap <b>Remove</b>. The apps stay installed.</dd></div>
-                        <div><dt>Move the folder to the app drawer</dt><dd>Hold it and tap <b>Move to drawer</b>. It becomes a drawer folder or a tab of its own. Shortcuts stay on the home screen.</dd></div>
+                        <div><dt>Move the folder to the app drawer</dt><dd>Hold it and tap <b>Move to drawer</b>, then choose <b>Drawer folder</b> or <b>New tab</b>. Shortcuts stay on the home screen.</dd></div>
                     </dl>
                     <p class="note">A folder left with a single app goes away, and that app takes its place.</p>
                     <p class="note">An immersive folder has no edge to drag past, so use <b>Move to Home</b> there.</p>
@@ -558,7 +558,7 @@
                         <div><dt>Folder icon appearance</dt><dd>The shape and color behind the small icons, with an outline if you want one.</dd></div>
                         <div><dt>Folder badges</dt><dd>Shows notification badges on folders. See <a href="#apps-badges">notification badges</a> for the access they need.</dd></div>
                     </dl>
-                    <p>To give one folder a cover of its own, hold it, tap <b>Edit</b>, then <b>Icon</b>. You can use an app's icon, one from an icon pack or a photo. <b>Hide label</b> in the same sheet removes the name under it.</p>
+                    <p>To show one picture instead of the small icons on an individual folder, hold it, tap <b>Edit</b>, then <b>Icon</b>. You can use an app's icon, one from an icon pack or a photo. <b>Hide label</b> in the same sheet removes the name under it.</p>
                 </article>
 
                 <article class="topic" id="folders-look" data-keywords="folder background, transparent folder, dim, blur behind, spacing, app count">
@@ -570,14 +570,14 @@
                         <div><dt>Darken behind the folder</dt><dd>How dark the home screen gets behind an open folder.</dd></div>
                         <div><dt>Blur behind the folder</dt><dd>Blurs what is behind it, on phones that can.</dd></div>
                         <div><dt>Icon labels</dt><dd>Names under the apps inside.</dd></div>
-                        <div><dt>Show folder name, Show app count</dt><dd>The title at the top of the open folder. The folder's menu button goes away with the name.</dd></div>
+                        <div><dt>Show folder name, Show app count</dt><dd>The title of the open folder. <b>Name position</b> puts it at the top or bottom, on the left, middle or right. The folder's menu button goes away with the name.</dd></div>
                         <div><dt>Close after launching</dt><dd>When off, the folder is still open when you come back.</dd></div>
                     </dl>
                 </article>
 
                 <article class="topic" id="folders-one" data-keywords="individual folder, per folder, different color, single folder settings, override">
                     <h3>Style one folder on its own</h3>
-                    <p>Every folder follows the Folders page until you change it. A single folder can have its own colors, corners, border, columns, rows, labels and way of opening.</p>
+                    <p>Every folder follows the Folders page until you change it. For an individual folder you can set the colors, corners, border, columns, rows, labels and how it opens.</p>
                     <ol class="steps">
                         <li>Hold the folder and tap <b>Folder style</b>.</li>
                         <li>Change what should be different. Each row says whether it is <b>Same as Folders</b> or set for this folder.</li>
@@ -617,7 +617,7 @@
                         <li>Tap outside the frame when you are done.</li>
                     </ol>
                     <p>If the text inside is too large or too small for the space, change <b>Scale</b> on the widget's <a href="#widgets-style">Style</a> page.</p>
-                    <p>For smaller steps, open <span class="path">Settings › Home screen › Widgets › Widgets snap to</span> and pick a part of a cell. One widget can have its own step, under <b>Snaps to</b> on its Style page.</p>
+                    <p>For smaller steps, open <span class="path">Settings › Home screen › Widgets › Widgets snap to</span> and pick a part of a cell. To set another step for an individual widget, use <b>Snaps to</b> on its Style page.</p>
                     <p>Widgets can overlap if you set <b>Dropping onto other items</b> in <span class="path">Settings › Home screen</span> to <b>Over widgets only</b> or <b>Over anything</b>. Then hold a widget and use <b>Bring to front</b> or <b>Send to back</b> to choose which one is on top.</p>
                 </article>
 
@@ -672,7 +672,7 @@
                         <li>Resize it to the space you want. When the icons don't all fit, the folder scrolls.</li>
                     </ol>
                     <p>Hold an icon in it to open its menu, or drag it to change the order. Drag it out of the widget to put it on the home screen. If the icons fill the widget, hold one and tap <b>Widget options</b> to reach the widget's own menu.</p>
-                    <p>On its <b>Style</b> page you set the <b>Columns</b> and <b>Rows</b>, the <b>Icon labels</b>, a <b>Scroll hint</b>, and a <b>Header</b> with the folder's name in one of six places. It looks like your folders until you change that.</p>
+                    <p>On its <b>Style</b> page you set the <b>Columns</b> and <b>Rows</b>, the <b>Icon labels</b>, and a <b>Header</b> with the folder's name in one of six places. <b>Scroll hint</b> shows an arrow and a soft edge where there are more icons. The widget looks like your folders until you change that.</p>
                     <div class="shots">
                         <figure><img loading="lazy" src="media/g_widgets_open_folder.webp" width="540" height="1212" alt="An Open folder widget on the home screen, showing a folder's name and its apps on a panel"><figcaption>The folder's apps, without opening it first.</figcaption></figure>
                     </div>
@@ -690,14 +690,14 @@
                     <ul>
                         <li>where the <b>Date</b> goes and, behind the arrow on that row, its <b>Date format</b></li>
                         <li>the <b>Align</b>, <b>Font</b>, <b>Time size</b> and <b>Text opacity</b></li>
-                        <li><b>Tight digits</b> and <b>Gradient from the wallpaper</b></li>
+                        <li><b>Tight digits</b> (less space between them) and <b>Gradient from the wallpaper</b> (the text fades into a wallpaper color)</li>
                         <li>the <b>Shadow</b> and whether the <b>Next alarm</b> shows</li>
                     </ul>
                 </article>
 
                 <article class="topic" id="widgets-nebula" data-keywords="music widget, now playing, battery level, digital wellbeing, usage, picture widget, smartspace">
                     <h3>Nebula's other widgets</h3>
-                    <p>They are all in the <b>Nebula</b> row of the widget list. Hold one and tap <b>Style</b> for its own settings.</p>
+                    <p>They are all in the <b>Nebula</b> row of the widget list. Hold one and tap <b>Style</b> for its settings.</p>
                     <dl class="opts">
                         <div><dt>Media player</dt><dd>What is playing, with play, previous and next. It needs <a href="#privacy-notifications">notification access</a>. With nothing playing, it can resume the app that played last.</dd></div>
                         <div><dt>Battery</dt><dd>The battery level as a ring, a bar or a number.</dd></div>
@@ -714,11 +714,11 @@
 
                 <article class="topic" id="widgets-style" data-keywords="widget background, transparent widget, widget theme, recolor, tint, rounded corners, widget text color">
                     <h3>Style one widget</h3>
-                    <p>Every widget, from any app, has a Style page of its own with a preview of that widget.</p>
+                    <p>Every widget, from any app, has a Style page with a preview of that widget.</p>
                     <ol class="steps">
                         <li>Hold the widget and tap <b>Style</b>.</li>
-                        <li>Set <b>Colors from</b>: the widget's <b>Its own</b>, <b>Widgets look</b>, <b>Phone colors (Material You)</b> or <b>Wallpaper colors</b>.</li>
-                        <li>Change the rest to taste.</li>
+                        <li>Under <b>Colors from</b>, pick where its colors come from: <b>Its own</b>, <b>Widgets look</b> (a look several widgets share), <b>Phone colors (Material You)</b> or <b>Wallpaper colors</b>.</li>
+                        <li>Change the other rows, described below.</li>
                     </ol>
                     <dl class="opts">
                         <div><dt>Colors and background</dt><dd>A color, opacity and blur behind the widget. For another app's widget, the <b>Tint</b> tab lays a color over what it shows.</dd></div>
@@ -738,10 +738,10 @@
                     <p class="where"><span class="path">Settings › Home screen › Widgets</span></p>
                     <p>The page has two parts.</p>
                     <dl class="opts">
-                        <div><dt>Every widget</dt><dd>The corner radius, the padding and margins, and the steps that widgets snap to. These reach every widget that has no value of its own.</dd></div>
+                        <div><dt>Every widget</dt><dd>The corner radius, the padding and margins, and the steps that widgets snap to. These apply to every widget, unless you set something else on its Style page.</dd></div>
                         <div><dt>Widgets look</dt><dd>One shared set of colors, opacity, blur and border. Shadows are set on each widget's own Style page.</dd></div>
                     </dl>
-                    <p>Only widgets with <b>Colors from</b> set to <b>Widgets look</b> wear the shared look. To add a widget to it, hold the widget, tap <b>Style</b> and pick <b>Widgets look</b>.</p>
+                    <p>To give a widget the shared look, hold it, tap <b>Style</b> and pick <b>Widgets look</b> under <b>Colors from</b>. Other widgets are not affected.</p>
                     <p class="note tip">To match your widgets to the dock, turn on <b>Custom style</b> on this page and set <b>Widgets look the same as</b> to the dock. They then follow the dock when you change it.</p>
                 </article>
             </section>
@@ -749,19 +749,19 @@
             <section class="chapter" id="feed" data-part="Home screen">
                 <header class="chapter-head">
                     <h2>Feed</h2>
-                    <p class="lede">An extra page before your first home page, for cards you want one swipe away. You choose what goes on it: there is no news and no ads.</p>
+                    <p class="lede">An extra page before your first home page, one swipe away. You choose its cards: widgets, apps and shortcuts, media controls, your calendar or starred contacts. There is no news and no ads.</p>
                 </header>
 
                 <article class="topic" id="feed-open" data-keywords="minus one page, discover, google feed, left page, disable feed, turn off">
                     <h3>Open the feed or turn it off</h3>
-                    <p>On your first home page, swipe as if there were a page before it. You can also swipe in from the left edge of the screen on any page. Swipe back to close it.</p>
+                    <p>On your first home page, swipe right, as if there were a page before it. You can also swipe in from the left edge of the screen on any page. Swipe back to close it.</p>
                     <p class="where"><span class="path">Settings › Feed</span></p>
                     <dl class="opts">
                         <div><dt>Show the feed</dt><dd>Turns the page on or off. It is on by default.</dd></div>
                         <div><dt>Open from every home page</dt><dd>The swipe from the left edge. When off, only a swipe on the first page opens the feed.</dd></div>
-                        <div><dt>Show search bar</dt><dd>A search bar at the top of the feed, with its own <b>Buttons</b>. It looks like the home screen's bar.</dd></div>
+                        <div><dt>Show search bar</dt><dd>A search bar at the top of the feed, with the look of the home screen's bar. <b>Buttons</b> sets what stands in it, such as <b>Voice search</b>.</dd></div>
                     </dl>
-                    <p class="note">While the feed is on, it takes the place of the swipe gesture on that side. Turn the feed off to use the gesture for something else.</p>
+                    <p class="note">To give the gesture <b>Swipe right on the first page</b> another action, turn the feed off. While the feed is on, that swipe opens it.</p>
                     <p class="note">With <b>Loop home pages</b> on and more than one page, only the swipe from the left edge opens the feed.</p>
                 </article>
 
@@ -809,8 +809,8 @@
                     <p>The look is on the same page:</p>
                     <dl class="opts">
                         <div><dt>Background</dt><dd>The color and opacity over your wallpaper, and its blur on phones that can blur.</dd></div>
-                        <div><dt>Custom style for the cards</dt><dd>Gives the cards their own colors instead of the general style from the Theme page.</dd></div>
-                        <div><dt>Card colors, Border</dt><dd>How each card looks.</dd></div>
+                        <div><dt>Custom style for the cards</dt><dd>Until this is on, the cards follow the general style from the Theme page, and <b>Card colors</b> is grayed out.</dd></div>
+                        <div><dt>Card colors, Border</dt><dd>The color, opacity and blur of the cards, and a line around them.</dd></div>
                     </dl>
                 </article>
             </section>
@@ -833,7 +833,7 @@
                         <div><dt>Swipe indicator</dt><dd>A small arrow above the dock. It needs the dock, and swipe up set to open the drawer.</dd></div>
                         <div><dt>Pull to search</dt><dd>Swipe up past the end of the list to open search or Search by index. Set it to <b>Search by typing</b> or <b>Search by index</b>.</dd></div>
                     </dl>
-                    <p class="note tip">The animation is on another page: <span class="path">Settings › Animations › App drawer opening</span>. For how to open Settings itself, see <a href="#settings-open">Open Settings</a>.</p>
+                    <p class="note tip">To change the opening animation to <b>Slide up</b>, <b>Zoom</b> or <b>Fade</b>, open <span class="path">Settings › Animations › App drawer opening</span>. For how to open Settings itself, see <a href="#settings-open">Open Settings</a>.</p>
                 </article>
 
                 <article class="topic" id="drawer-layout" data-keywords="columns, rows, grid size, horizontal, paged, vertical, icon size, app names">
@@ -848,10 +848,11 @@
                     <p>These rows on the same page change what fits:</p>
                     <dl class="opts">
                         <div><dt>Drawer grid</dt><dd>Columns and rows, for portrait and for landscape. <b>Auto</b> picks a number that suits the screen.</dd></div>
-                        <div><dt>Custom icon size</dt><dd>Gives the drawer its own <b>Icon size</b>. When it is off, the drawer uses the size from <a href="#icons-size">Icons and labels</a>.</dd></div>
+                        <div><dt>Custom icon size</dt><dd>Lets you set an <b>Icon size</b> for the drawer alone. When it is off, the drawer uses the size from <a href="#icons-size">Icons and labels</a>.</dd></div>
                         <div><dt>Padding and margins</dt><dd>Space at the sides of the apps, and above and below them.</dd></div>
                         <div><dt>Icon labels</dt><dd>Show or hide the app names.</dd></div>
                         <div><dt>Top row</dt><dd>A row of recently opened apps above the list.</dd></div>
+                        <div><dt>Position of the apps</dt><dd><b>Top</b> or <b>Bottom</b>, while there are too few apps to fill the drawer. The bottom is nearer your thumb.</dd></div>
                     </dl>
                     <p class="note">Horizontal pages leave some things out: grouping by letter, the scrollbar, and dragging apps into your own order. Use the grid or the list for those.</p>
                 </article>
@@ -868,7 +869,7 @@
                         <div><dt>Custom (as you arrange them)</dt><dd>The order you drag into place. See <a href="#drawer-order">Your own order</a>.</dd></div>
                     </dl>
                     <p>Turn on <b>Sort button</b> to change the order from the top of the app list, without going to Settings.</p>
-                    <p>Folders have a place of their own. <b>Folder placement</b> puts them at the top of the list or after the apps. When the list goes by letter, they can also sit at their letter, before its apps or sorted among them.</p>
+                    <p><b>Folder placement</b> puts folders at the top of the list or after the apps. When the list goes by letter, they can also sit at their letter, before its apps or sorted among them.</p>
                     <p class="note">Nebula counts which apps you open on your phone only. Nothing is sent anywhere: see <a href="#privacy-offline">What stays on your phone</a>.</p>
                 </article>
 
@@ -926,9 +927,9 @@
                         <li>Choose whether to <b>Keep its apps in the main list too</b>. When this is off, they show only in the tab.</li>
                         <li>Tap <b>Select apps</b>, tick the apps and save.</li>
                     </ol>
-                    <p>Tap a tab on that page to rename it, change its icon, turn it into a folder, make it the default tab or delete it. Drag a row to set the order in the tab bar. In the drawer itself, hold a tab you made and drag it along the bar.</p>
+                    <p>Tap a tab on that page to rename it, change its icon, turn it into a folder, make it the default tab or delete it. The <b>All</b> tab can be renamed and given another icon too. Drag a row to set the order in the tab bar. In the drawer itself, hold a tab and drag it along the bar.</p>
                     <p>To move one app to a tab, hold the app and drag it onto the tab, then keep it there until the tab opens. Or tap <b>Add to</b>, then <b>Tab</b>.</p>
-                    <p class="note tip">Hold any tab for its menu: <b>Select apps</b>, <b>Edit</b>, <b>New folder</b> and more. The <b>All</b> tab's menu has <b>Show hidden apps</b> and <b>Hide apps</b>.</p>
+                    <p class="note tip">Hold a tab for its menu, with <b>Select apps</b>, <b>Edit</b>, <b>Set as default tab</b> and <b>New folder</b>. The <b>All</b> tab's menu has <b>Show hidden apps</b> and <b>Hide apps</b> instead of <b>Select apps</b>.</p>
                     <div class="shots">
                         <figure><img loading="lazy" src="media/g_drawer_tabs_folders.webp" width="540" height="1212" alt="The Drawer tabs and folders page with a preview of the tab bar, a card of tabs and a card of folders"><figcaption>Tabs and folders on one page, with a preview of the tab bar.</figcaption></figure>
                     </div>
@@ -941,15 +942,15 @@
                     <dl class="opts">
                         <div><dt>Tab bar</dt><dd>Turns the bar on or off. When it is off, the drawer shows all apps.</dd></div>
                         <div><dt>Tab bar position</dt><dd><b>Top</b> or <b>Bottom</b>.</dd></div>
-                        <div><dt>Tab type</dt><dd><b>Classic</b> or <b>Bubble</b>.</dd></div>
-                        <div><dt>Tab content</dt><dd>A label, an icon, or both.</dd></div>
+                        <div><dt>Tab type</dt><dd>How the open tab is marked: <b>Classic</b> is a line, <b>Bubble</b> a rounded shape behind its name.</dd></div>
+                        <div><dt>Tab content</dt><dd><b>Label</b>, <b>Icon</b>, or <b>Label and icon</b>.</dd></div>
                         <div><dt>Tab alignment</dt><dd><b>Left</b> or <b>Center</b>.</dd></div>
                         <div><dt>Default tab</dt><dd>The tab the drawer opens on. It is not used while <b>Remember position</b> is on.</dd></div>
                         <div><dt>Hide the All tab</dt><dd>Only your own tabs show.</dd></div>
                         <div><dt>Swipe between tabs</dt><dd>Swipe sideways in the list to change tab. <b>Loop tabs</b> goes from the last tab to the first.</dd></div>
                     </dl>
                     <p class="note warn">With <b>Hide the All tab</b> on, an app that is in none of your tabs is not listed in the drawer. That includes apps you install later. Search still finds them.</p>
-                    <p class="note">On <b>Horizontal pages</b>, a sideways swipe turns the page, so tap a tab to change it.</p>
+                    <p class="note">With <b>Horizontal pages</b>, a sideways swipe turns the page, and <b>Swipe between tabs</b> starts off. Turn it on to reach the next tab by swiping past the last page. <b>Loop drawer pages</b> then does nothing.</p>
                 </article>
 
                 <article class="topic" id="drawer-folders" data-keywords="group apps, app folders, categories, automatic folders, organize">
@@ -982,7 +983,7 @@
                     <p>To add an app's shortcut or a widget one row tall, hold a drawer tab and tap <b>Add to drawer dock</b>. You can also add, move and remove apps and shortcuts in Settings, under <b>Apps in the dock</b>.</p>
                     <dl class="opts">
                         <div><dt>One dock per tab</dt><dd>Each tab has its own dock, starting with the apps in the dock now. When it is off, one dock serves all tabs.</dd></div>
-                        <div><dt>Dock background, corners, padding</dt><dd>The dock follows the drawer's look until you give it its own.</dd></div>
+                        <div><dt>Dock background, corners, padding</dt><dd>How the dock looks. Its colors follow the drawer's until you turn on <b>Custom style</b> on this page.</dd></div>
                     </dl>
                     <p class="note">When the dock holds more than there are columns, it shows a number such as <b>+2</b>. Tap it for the rest.</p>
                     <p class="note tip">Icons in the drawer dock can have swipes and a double tap, like those on the home screen: see <a href="#gestures-icons">Gestures on an icon</a>.</p>
@@ -1010,7 +1011,7 @@
                     <dl class="opts">
                         <div><dt>Letter column width</dt><dd>The strip along the edge that your finger slides on. Make it wider if you miss it.</dd></div>
                         <div><dt>Letter column height</dt><dd>How much of the screen's height the letters take.</dd></div>
-                        <div><dt>Where a letter's apps land</dt><dd>At the top, in the middle or at the bottom of the list. The bottom is nearer your thumb.</dd></div>
+                        <div><dt>Where a letter's apps land</dt><dd>Where the list stops when you pick a letter: its apps at the top, in the middle or at the bottom. The bottom is nearer your thumb.</dd></div>
                         <div><dt>Show the letter beside your finger</dt><dd>A large copy of the letter you are on.</dd></div>
                         <div><dt>Vibrate at each letter</dt><dd>A tick as you pass each one.</dd></div>
                         <div><dt>Hide until used</dt><dd>The scrollbar shows while the list moves. The letters show when you touch their edge of the screen.</dd></div>
@@ -1130,7 +1131,7 @@
                         <div><dt>Drawer tabs and folders</dt><dd>Drawer only: a tick list of your tabs and folders, inside <b>Add to</b>.</dd></div>
                         <div><dt>Hide from drawer, Make private</dt><dd>Drawer only. Untick them if you never use them.</dd></div>
                     </dl>
-                    <p>The same page has the menu's shape, colors and arrow, and <b>Actions as icons</b>, which puts the menu's actions in one row of icons.</p>
+                    <p>The same page has the menu's colors and its <b>Menu shape</b>: <b>One panel</b>, <b>Separate pills</b> or <b>Rounded and roomy</b>. <b>Show arrow</b> adds an arrow that points at what you held, except with <b>Separate pills</b>. <b>Actions as icons</b> puts the menu's actions in one row of icons.</p>
                 </article>
 
                 <article class="topic" id="apps-edit" data-keywords="rename app, change icon, custom icon, custom name, hide name">
@@ -1197,7 +1198,7 @@
                         <li>In Search by index, hold the app drawer button at the top and tap <b>Show private apps</b>.</li>
                         <li>Set a gesture to the action <b>Private apps</b>.</li>
                     </ul>
-                    <p>Hold an app there for its own menu:</p>
+                    <p>Hold an app in that list for a menu:</p>
                     <dl class="opts">
                         <div><dt>Lock now</dt><dd>Closes the list and locks it at once.</dd></div>
                         <div><dt>Remove from private apps</dt><dd>The app goes back to the drawer.</dd></div>
@@ -1209,7 +1210,7 @@
 
                 <article class="topic" id="apps-private-space" data-keywords="android 15, second profile, hidden profile, separate space">
                     <h3>Android's private space</h3>
-                    <p>Android 15 and newer can have a private space of their own. It is separate from Nebula's private apps, with its own lock and its settings in Android's settings.</p>
+                    <p>Android 15 and newer can keep apps in a private space with a separate lock. It has nothing to do with Nebula's private apps, and you set it up in Android's settings.</p>
                     <p>When your phone has one and Nebula is your <a href="#start-default-home">default home app</a>, the drawer shows it in a <b>Private</b> tab, or at the end of the list when there are no other tabs. Tap <b>Unlock</b> to see its apps and <b>Lock</b> to close it.</p>
                     <p>If Android hides the space while it is locked, search for “Private”, or set a gesture to the action <b>Private space</b>. Apps in it stay in the drawer and can't be put on the home screen.</p>
                 </article>
@@ -1229,7 +1230,7 @@
                         <div><dt>Badge position, Badge on the corner</dt><dd>Which corner, and whether the badge sits half outside the icon.</dd></div>
                         <div><dt>Badge size</dt><dd>From 60% to 160%.</dd></div>
                     </dl>
-                    <p>Folders have a switch of their own: <span class="path">Settings › Folders › Folder badges</span>.</p>
+                    <p>To show badges on folders too, turn on <span class="path">Settings › Folders › Folder badges</span>.</p>
                     <p class="note">A private app's badge never shows a sender's picture while the app is locked.</p>
                 </article>
 
@@ -1253,7 +1254,7 @@
                         <li>Tap the search bar on the home screen. For where the bar goes, see <a href="#home-search-bar">the search bar</a>.</li>
                         <li>Open the app drawer and type in its search bar. It finds the same things.</li>
                         <li>Set a gesture to <b>Open search</b>: see <a href="#gestures-set">Change what a gesture does</a>.</li>
-                        <li>In the drawer, swipe up past the end of the list, once <b>Pull to search</b> is set to <b>Search by typing</b>.</li>
+                        <li>In the drawer, swipe up past the end of the list, once <b>Pull to search</b>, on the App drawer page of Settings, is set to <b>Search by typing</b>.</li>
                     </ul>
                     <p>Press Enter on the keyboard to open the first result. When the best match starts with what you typed, the rest of its name shows in gray after your text.</p>
                     <p>Hold an app in the results for its <a href="#apps-menu">menu</a>, or hold it and drag it to the home screen. Press Back to clear what you typed, and again to close search.</p>
@@ -1278,7 +1279,7 @@
                         </tbody>
                     </table>
                     <p>The last six are folded together under <b>Also finds</b>. Tap that row to see them.</p>
-                    <p>Hidden and private apps stay out of the results. Their switches are under <span class="path">Settings › Hidden and private apps</span>.</p>
+                    <p>Hidden and private apps stay out of the results. The switches <b>Find hidden apps in search</b> and <b>Show “Private apps” in search</b> are under <span class="path">Settings › Hidden and private apps</span>.</p>
                 </article>
 
                 <article class="topic" id="search-apps" data-keywords="fuzzy, typo, misspelled, initials, pinyin, romaji, umlaut, diacritics">
@@ -1373,8 +1374,8 @@
                         <div><dt>Window at the top</dt><dd>A window under the status bar, over your home screen.</dd></div>
                         <div><dt>Window above the keyboard</dt><dd>The window sits on the keyboard and grows upward, with the results nearest your thumb. It needs Android 11 or newer.</dd></div>
                     </dl>
-                    <p>A new install starts on <b>Full screen</b>. Before you type, the two windows show tabs: <b>Frequent</b>, <b>Recent</b> and <b>New/Updated</b>. Nebula remembers the tab you were on. Turn <b>Suggested apps</b> off to remove them.</p>
-                    <p><b>Limit apps to one row</b> keeps the app results in one row that scrolls sideways, which leaves room for the rest.</p>
+                    <p>A new install starts on <b>Full screen</b>. Before you type, the two windows show apps in tabs: <b>Frequent</b>, <b>Recent</b> and <b>New/Updated</b>. Nebula remembers the tab you were on. Turn <b>Suggested apps</b> off to remove them.</p>
+                    <p><b>Limit apps to one row</b> shows only the best matching apps, as many as fit in one row, which leaves room for the other results.</p>
                     <p>The window takes its background from the app drawer and its field from the home screen's search bar. Change their colors to change it: see <a href="#look-own">Give one part its own look</a>.</p>
                     <div class="shots">
                         <figure><img loading="lazy" src="media/g_search_window_tabs.webp" width="540" height="1212" alt="The search window standing on the keyboard, with the tabs Frequent, Recent and New/Updated over two rows of apps"><figcaption>The window above the keyboard, with its tabs.</figcaption></figure>
@@ -1401,7 +1402,7 @@
                     </ol>
                     <p>Back returns to the letters, and Back again closes the drawer. The app drawer button at the top opens the full list. Hold it to show your hidden or private apps for the moment.</p>
                     <p>If the button isn't there, turn on <span class="path">Settings › App drawer › Search by index › Search by index button</span>.</p>
-                    <p>You don't need the button in the drawer: a gesture set to <b>Search by index</b> opens it from the home screen, and so does <b>Pull to search</b>.</p>
+                    <p>You don't need the button in the drawer: a gesture set to <b>Search by index</b> opens it from the home screen, and so does swiping up past the end of the drawer's list with <b>Pull to search</b> set to <b>Search by index</b>.</p>
                     <p class="note tip">It can also be your whole home screen: see <a href="#labs-styles">Home styles</a>.</p>
                     <div class="shots">
                         <figure>
@@ -1418,13 +1419,13 @@
                     <h3>Search by index: layout and look</h3>
                     <p class="where"><span class="path">Settings › App drawer › Search by index</span></p>
                     <dl class="opts">
-                        <div><dt>Button placement</dt><dd>Left or right of the tab bar, left of the search bar, or in the search bar at the right.</dd></div>
-                        <div><dt>Button style, Button shape</dt><dd>Letters filled, outlined or alone, on rounded, round or square buttons.</dd></div>
-                        <div><dt>Button size, Button columns, Button rows</dt><dd>How large the letters are and how they are spread. <b>Auto</b> fits them for you.</dd></div>
+                        <div><dt>Button placement</dt><dd>Where the button that opens it sits in the app drawer: left or right of the tab bar, left of the search bar, or in the search bar at the right.</dd></div>
+                        <div><dt>Button style, Button shape</dt><dd>How the letters look: <b>Filled</b>, <b>Outlined</b> or <b>Letter only</b>, and <b>Rounded</b>, <b>Circle</b> or <b>Square</b>.</dd></div>
+                        <div><dt>Button size, Button columns, Button rows</dt><dd>How large the letter buttons are, and in how many columns and rows they stand. <b>Auto</b> fits them for you.</dd></div>
                         <div><dt>Numbers under one #</dt><dd>One button for every app that starts with a number or a symbol.</dd></div>
-                        <div><dt>Sort within each letter</dt><dd>By name, use or date.</dd></div>
+                        <div><dt>Sort within each letter</dt><dd>The order of a letter's apps: by name, install date, or how often or how recently you open them.</dd></div>
                         <div><dt>Keep the panel's height</dt><dd>The panel stays as tall with a letter's apps as with the letters.</dd></div>
-                        <div><dt>Same layout as the app drawer</dt><dd>Turn it off to give the apps their own columns, icon size and labels.</dd></div>
+                        <div><dt>Same layout as the app drawer</dt><dd>Turn it off to lay out a letter's apps differently from the drawer: grid or list, columns, icon size and labels.</dd></div>
                     </dl>
                     <p>The panel and its buttons take colors, blur and borders like every other part: see <a href="#look-own">Give one part its own look</a>.</p>
                 </article>
@@ -1433,7 +1434,7 @@
             <section class="chapter" id="gestures" data-part="Apps and search">
                 <header class="chapter-head">
                     <h2>Gestures and actions</h2>
-                    <p class="lede">Swipes, taps and pinches on the home screen can open apps or do things on your phone, and every icon can have gestures of its own. This chapter lists them all, and how to lock the screen with one.</p>
+                    <p class="lede">Swipes, taps and pinches on the home screen can open apps or do things on your phone, and so can gestures on individual icons. This chapter lists them all, and how to lock the screen with one.</p>
                 </header>
 
                 <article class="topic" id="gestures-set" data-keywords="customize swipe, assign shortcut, double tap, change swipe down, configure">
@@ -1476,8 +1477,8 @@
                         </tbody>
                     </table>
                     <p>The left and right swipes turn the page, so their actions only run where there is no page left that way. They are off while <b>Loop home pages</b> is on and you have more than one page. The swipe right is also taken while the <a href="#feed-open">feed</a> is on.</p>
-                    <p>With swipe down on <b>Open notifications</b>, <b>Vibrate on swipe down</b> gives a small tick as they open.</p>
-                    <p class="note">The list and index <a href="#labs-styles">home styles</a> can have gestures of their own. A switch for that is at the top of the Gestures page while you use one of them.</p>
+                    <p>With swipe down on <b>Open notifications</b>, <b>Vibrate on swipe down</b> makes the phone vibrate briefly as they open. <b>Vibrate on gestures</b>, at the top of the page, does the same for most other gestures.</p>
+                    <p class="note">The List and Index <a href="#labs-styles">home styles</a> can have different gestures from the usual home screen. The switch for that is at the top of the Gestures page while you use one of them.</p>
                 </article>
 
                 <article class="topic" id="gestures-actions" data-keywords="torch, take screenshot, reboot, play pause, skip song, google assistant, gemini">
@@ -1487,14 +1488,14 @@
                         <tbody>
                             <tr><td><b>Open app drawer</b></td><td>Opens the drawer.</td></tr>
                             <tr><td><b>Open search</b></td><td>Opens search, ready to type.</td></tr>
-                            <tr><td><b>Search by index</b></td><td>Opens the letters.</td></tr>
+                            <tr><td><b>Search by index</b></td><td>Opens a grid of letters, to find an app by its first letter.</td></tr>
                             <tr><td><b>Voice search</b></td><td>Starts your phone's voice search.</td></tr>
                             <tr><td><b>Open the feed</b></td><td>Opens the feed. The feed must be on.</td></tr>
                             <tr><td><b>Go to home page</b></td><td>Shows your home page.</td></tr>
                             <tr><td><b>Jump to page</b></td><td>Shows the page you pick.</td></tr>
                             <tr><td><b>Page overview</b></td><td>Shows all your home pages at once.</td></tr>
-                            <tr><td><b>Show or hide the dock</b></td><td>Switches the dock. The dock must be on.</td></tr>
-                            <tr><td><b>Show or hide the status bar</b></td><td>Switches the status bar.</td></tr>
+                            <tr><td><b>Show or hide the dock</b></td><td>Hides the dock, or shows it again. The dock must be on.</td></tr>
+                            <tr><td><b>Show or hide the status bar</b></td><td>Hides the status bar, or shows it again.</td></tr>
                             <tr><td><b>Private apps</b></td><td>Opens your <a href="#apps-private">private apps</a>, after the unlock.</td></tr>
                             <tr><td><b>Private space</b></td><td>Opens Android's private space. Listed only if your phone has one.</td></tr>
                             <tr><td><b>Open launcher settings</b></td><td>Opens Nebula's Settings.</td></tr>
@@ -1512,7 +1513,7 @@
                             <tr><td><b>Volume</b></td><td>Shows the volume slider.</td></tr>
                         </tbody>
                     </table>
-                    <p>Actions marked * need Nebula's accessibility service: see <a href="#privacy-accessibility">the accessibility service</a>. Lock screen also has other ways.</p>
+                    <p>Actions marked * need Nebula's accessibility service: see <a href="#privacy-accessibility">the accessibility service</a>. <b>Lock screen</b> can use device admin or root instead.</p>
                     <p>At the end of the list, <b>App screens</b> opens one particular screen of any app.</p>
                 </article>
 
@@ -1606,7 +1607,7 @@
                             <tr><td>Clear glass</td><td>An almost clear dock and search bar with a thin light edge, and icons on clear glass.</td></tr>
                         </tbody>
                     </table>
-                    <p>A preset sets colors, opacity, blur, borders, corners and the docks' backgrounds. It also switches off every <b>Custom style</b>. Light or dark mode, your layout and your apps stay as they are.</p>
+                    <p>A preset sets colors, opacity, blur, borders, corners and the docks' backgrounds. It also switches off every <b>Custom style</b>, the separate look you gave to a single part. Light or dark mode, your layout and your apps stay as they are.</p>
                     <p class="note">Presets with blur need an extra permission to show it. See <a href="#look-blur">Blur</a>.</p>
                     <div class="shots">
                         <figure><img loading="lazy" src="media/g_look_presets.webp" width="540" height="1212" alt="The Presets page: one preset drawn large as a home screen, with the Apply preset button under it"><figcaption>Swipe to a preset, then tap Apply preset.</figcaption></figure>
@@ -1692,7 +1693,7 @@
 
                 <article class="topic" id="look-general" data-keywords="surfaces, global style, shared colors, panels, category">
                     <h3>General styles: change several parts together</h3>
-                    <p>Nebula sorts its surfaces into three kinds. Each kind has a general style that its members follow until you give one of them a style of its own.</p>
+                    <p>Nebula sorts its surfaces into three kinds. Each kind has a general style that its members follow until you turn on <b>Custom style</b> for one of them.</p>
                     <table class="grid">
                         <thead><tr><th>General style</th><th>What follows it</th></tr></thead>
                         <tbody>
@@ -1765,7 +1766,7 @@
 
                 <article class="topic" id="look-blur" data-keywords="frosted, blurry background, acrylic, translucent, gaussian">
                     <h3>Blur</h3>
-                    <p>Blur softens the wallpaper behind a surface, so that text on it stays readable. Each surface has its own strength, from <b>Off</b> to 100%.</p>
+                    <p>Blur softens the wallpaper behind a surface, so that text on it stays readable. You set the strength for each surface, from <b>Off</b> to 100%.</p>
                     <ol class="steps">
                         <li>Open the color page of a part or of a <a href="#look-general">general style</a>.</li>
                         <li>On <b>Background</b>, move the <b>Blur</b> slider under <b>Opacity</b>.</li>
@@ -1786,9 +1787,9 @@
 
                 <article class="topic" id="look-glass" data-keywords="liquid glass, frosted glass, clear background, transparent icons">
                     <h3>Glass</h3>
-                    <p>Glass is a finish for icons, search bars and the open folder's window. It has three settings:</p>
+                    <p>Glass is a clear or frosted glass background for icons, search bars and the open folder's window. It has three settings:</p>
                     <dl class="opts">
-                        <div><dt>Frost</dt><dd>From <b>Clear</b> to <b>Frosted</b>.</dd></div>
+                        <div><dt>Frost</dt><dd>How milky the glass is, from <b>Clear</b> to <b>Frosted</b>.</dd></div>
                         <div><dt>Tint color</dt><dd>Colors the glass, or <b>None</b>.</dd></div>
                         <div><dt>Glass blur</dt><dd>Blurs what is behind the glass. Folder window only.</dd></div>
                     </dl>
@@ -1885,7 +1886,7 @@
                     <h3>Icon size</h3>
                     <p>Set the size of your icons, from 50% to 200%.</p>
                     <p class="where"><span class="path">Settings › Icons and labels › Icon size</span></p>
-                    <p>The dock and app drawer use the same size until you give them their own. Folders start with a size of their own. To change any of them:</p>
+                    <p>The dock and app drawer use the same size until you set another for them. Open folders have <b>Custom icon size</b> on from the start, so their icons don't follow it. To change any of them:</p>
                     <ol class="steps">
                         <li>Open <span class="path">Settings › Dock</span>, <span class="path">Settings › App drawer</span> or <span class="path">Settings › Folders</span>.</li>
                         <li>Turn on <b>Custom icon size</b>, or turn it off to follow <b>Icons and labels</b>.</li>
@@ -1920,7 +1921,7 @@
 
                 <article class="topic" id="icons-one-app" data-keywords="single icon, own picture as icon, replace icon, photo icon, rename app">
                     <h3>Change one app's icon</h3>
-                    <p>Any app can have its own icon, shape and style.</p>
+                    <p>You can change the icon, shape and style of individual apps.</p>
                     <ol class="steps">
                         <li>Hold the app and tap <b>Edit</b>.</li>
                         <li>Tap the icon row and choose a source: <b>Default</b>, <b>App icons</b> (the icon of another app), <b>Photo from gallery</b>, <b>Photo from files</b>, or one of your icon packs.</li>
@@ -1948,7 +1949,7 @@
                         <div><dt>Text shadow color and Text shadow strength</dt><dd>For labels with a shadow, and also for clocks and the List style.</dd></div>
                         <div><dt>Reset hidden labels</dt><dd>Shows every label you hid one at a time.</dd></div>
                     </dl>
-                    <p>The dock, app drawer and folders each have an <b>Icon labels</b> switch on their own page. Turn on <b>Custom labels</b> under it to give that place its own size, font and shadow.</p>
+                    <p>The dock, app drawer and folders each have an <b>Icon labels</b> switch on their own page. Turn on <b>Custom labels</b> under it to set a different label size, font and shadow for that place.</p>
                     <p class="note tip">To hide the name of one app only, hold it, tap <b>Edit</b> and turn on <b>Hide label</b>.</p>
                 </article>
 
@@ -1972,16 +1973,16 @@
                     <p>How to turn them on and choose a style is in <a href="#apps-badges">Notification badges</a>.</p>
                 </article>
 
-                <article class="topic" id="icons-animation" data-keywords="transition, opening effect, launch effect, motion, faster animations, speed up">
+                <article class="topic" id="icons-animation" data-keywords="transition, opening effect, launch effect, motion, faster animations, speed up, drawer animation, page effect">
                     <h3>App animation and speed</h3>
-                    <p>Choose how an app opens, how fast, and how pages turn.</p>
+                    <p>Choose the animations for opening an app, opening the app drawer and turning pages, and how fast they are.</p>
                     <p class="where"><span class="path">Settings › Animations</span></p>
                     <dl class="opts">
-                        <div><dt>App animation</dt><dd><b>Adaptive icon</b> to start with. The others are <b>System default</b>, <b>Circle</b>, <b>Reveal</b>, <b>Slide up</b>, <b>Zoom</b>, <b>Blink</b> and <b>Slide left</b>. The list previews each one.</dd></div>
+                        <div><dt>App animation</dt><dd>The animation when you open an app, <b>Adaptive icon</b> to start with. The others are <b>System default</b>, <b>Circle</b>, <b>Reveal</b>, <b>Slide up</b>, <b>Zoom</b>, <b>Blink</b> and <b>Slide left</b>. The list previews each one.</dd></div>
                         <div><dt>Open from icon</dt><dd>With <b>Adaptive icon</b>, the app opens out of the icon you tap and settles back on it when you return.</dd></div>
                         <div><dt>Animation speed</dt><dd><b>Relaxed</b> or <b>Fast</b>.</dd></div>
-                        <div><dt>Home page transition and Drawer swipe transition</dt><dd>The effect when you swipe between pages. The drawer can be <b>Same as Home</b>.</dd></div>
-                        <div><dt>App drawer opening</dt><dd>How the drawer comes in.</dd></div>
+                        <div><dt>Home page transition and Drawer swipe transition</dt><dd>The animation when you swipe between home pages, and between the drawer's pages or tabs, such as <b>Cube</b>, <b>Flip</b> or <b>Card stack</b>, or <b>None</b>. The drawer can be <b>Same as Home</b>.</dd></div>
+                        <div><dt>App drawer opening</dt><dd>The animation when you open the app drawer: <b>Slide up</b>, <b>Zoom</b> or <b>Fade</b>.</dd></div>
                         <div><dt>Turn off animations</dt><dd>Stops Nebula's animations.</dd></div>
                     </dl>
                     <p class="note">If animations are off in your phone's own settings, most of Nebula's are off too. Their rows then say <b>Animations are off in your phone's settings</b>. The page transitions still play under your finger.</p>
@@ -2127,7 +2128,7 @@
 
                 <article class="topic" id="settings-look" data-keywords="settings theme, settings background, black settings, settings dark mode">
                     <h3>Change how Settings itself looks</h3>
-                    <p>The settings pages have colors of their own.</p>
+                    <p>You can pick the colors of the settings pages apart from the launcher's.</p>
                     <p class="where"><span class="path">Settings › Language and app › Settings palette</span></p>
                     <dl class="opts">
                         <div><dt>Settings palette</dt><dd><b>Follow the theme</b> takes the launcher's colors. <b>Default</b> is Nebula's own look, and <b>Black in dark mode</b> is the same on pure black. <b>Phone colors (Material You)</b> needs Android 12 or newer.</dd></div>
@@ -2246,6 +2247,7 @@
                         <div><dt>Home screen and dock</dt><dd>Replaces your Nebula home screen. Some settings change to fit it, such as the grid and the dock, and the next dialog names them.</dd></div>
                         <div><dt>Drawer tabs</dt><dd>The app drawer's tabs, with the apps in each. A tab or folder you made in Nebula is replaced if the backup brings one with the same name.</dd></div>
                         <div><dt>App names</dt><dd>Names you gave to apps. A name you already gave an app in Nebula stays.</dd></div>
+                        <div><dt>Hidden apps</dt><dd>Apps you hid from the old launcher's app drawer. Nebula hides them too.</dd></div>
                         <div><dt>Folder</dt><dd>One line for each folder in the app drawer, with the number of apps in it.</dd></div>
                     </dl>
                     <p>A Super Launcher backup has no checklist. It is restored whole, like one of Nebula's own.</p>
@@ -2261,19 +2263,18 @@
                         </thead>
                         <tbody>
                             <tr><td>Super Launcher</td><td>Everything</td><td>Everything</td><td>All settings</td></tr>
-                            <tr><td>Nova Launcher</td><td>Pages, dock, folders, widgets and grid size</td><td>Tabs, folders and grid size</td><td>Icon sizes, labels, icon pack, the look of folders, icon swipes and the place of the search bar</td></tr>
-                            <tr><td>Lawnchair</td><td>Pages, dock, folders, widgets and grid size</td><td>Folders and number of columns</td><td>Number of columns in folders</td></tr>
-                            <tr><td>Smart Launcher</td><td>Pages, dock, folders, widgets and grid size</td><td>Categories as tabs, folders and number of columns</td><td>Names you gave to apps</td></tr>
+                            <tr><td>Nova Launcher</td><td>Pages, dock, folders, widgets and grid size</td><td>Tabs, folders and grid size</td><td>Icon sizes, labels, icon pack, the look of folders, icon swipes, the place of the search bar, names you gave to apps and hidden apps</td></tr>
+                            <tr><td>Lawnchair</td><td>Pages, dock, folders, widgets and grid size</td><td>Folders and number of columns</td><td>Number of columns in folders, names you gave to apps and hidden apps</td></tr>
+                            <tr><td>Smart Launcher</td><td>Pages, dock, folders, widgets and grid size</td><td>Categories as tabs, folders and number of columns</td><td>Names you gave to apps and hidden apps</td></tr>
                         </tbody>
                     </table>
                     <p>Some things stay behind:</p>
                     <ul>
                         <li>apps that are not on this phone. The summary counts them and names a few,</li>
                         <li>widgets built into the other launcher, such as Smart Launcher's own clock,</li>
-                        <li>widgets in the dock, which Nebula has no place for,</li>
                         <li>an icon pack that is not installed. Install it first if you want it to come over.</li>
                     </ul>
-                    <p>Widgets from other apps may need setting up again after the import.</p>
+                    <p>A widget that was in the old launcher's dock moves to a home page. Widgets from other apps may need setting up again after the import.</p>
                 </article>
 
                 <article class="topic" id="backup-reset" data-keywords="factory reset, erase, clean slate, wipe, start fresh">
@@ -2340,12 +2341,12 @@
                     <p class="where"><span class="path">Settings › Permissions</span></p>
                     <p>To open Settings, hold an empty spot on the home screen and tap <b>Settings</b>. The <b>Permissions</b> page shows whether each permission is on, and what uses it. Tap a row to change it:</p>
                     <dl class="opts">
-                        <div><dt>Contacts, Calendar, Post notifications</dt><dd>If it is off, Android asks you. If it is on, Android's App info page opens: tap <b>Permissions</b> there to take it back.</dd></div>
-                        <div><dt>Notification access, Accessibility</dt><dd>Opens the Android screen with the switch.</dd></div>
+                        <div><dt>Contacts, Calendar, Phone, Post notifications</dt><dd>If it is off, Android asks you. If it is on, Android's App info page opens: tap <b>Permissions</b> there to take it back.</dd></div>
+                        <div><dt>Notification access, Usage access, Accessibility</dt><dd>Opens the Android screen with the switch.</dd></div>
                         <div><dt>Device admin</dt><dd>If it is on, Nebula offers to turn it off right there.</dd></div>
                         <div><dt>Wallpaper picture for blur</dt><dd>Says whether the picture is taken. Tap to take it again.</dd></div>
                     </dl>
-                    <p>Three are not on this page. Take back Phone in Android's App info for Nebula, usage access in Android's own usage access settings, and root in your root app.</p>
+                    <p>Root is not on this page. Take it back in your root app.</p>
                     <p><b>Show permission explanations again</b>, at the bottom, makes each explanation from Nebula show again before its next request.</p>
                     <div class="shots">
                         <figure><img loading="lazy" src="media/g_privacy_permissions.webp" width="540" height="1212" alt="Nebula's Permissions page, each row saying whether the permission is on and what it is used for"><figcaption>Each row says its state and what uses it.</figcaption></figure>
@@ -2425,7 +2426,7 @@
             <section class="chapter" id="labs" data-part="More">
                 <header class="chapter-head">
                     <h2>Labs: home styles and screen layouts</h2>
-                    <p class="lede">Labs holds features that are still in beta: two other kinds of home screen, and separate home screens for a foldable or for landscape. All of them are off until you turn them on.</p>
+                    <p class="lede">Labs holds features that are still in beta: two other kinds of home screen (an A to Z list and letter buttons), and separate home screens for a foldable or for landscape. All of them are off until you turn them on.</p>
                 </header>
 
                 <article class="topic" id="labs-styles" data-keywords="niagara, minimal launcher, alphabet, list launcher, launcher mode, beta">
@@ -2438,10 +2439,10 @@
                     <dl class="opts">
                         <div><dt>Grid</dt><dd>Icons, folders and widgets. The usual home screen.</dd></div>
                         <div><dt>List</dt><dd>Your favorites, then every app from A to Z.</dd></div>
-                        <div><dt>Index</dt><dd>Tap a letter to see its apps.</dd></div>
+                        <div><dt>Index</dt><dd>Letter buttons. Tap one to see the apps that start with it.</dd></div>
                     </dl>
                     <p>Each style has its own home screen, with room for widgets. Your grid is kept as it is and comes back when you pick <b>Grid</b> again.</p>
-                    <p>The styles share your gestures. To give one style its own, turn on <b>Separate gestures for the List style</b>, or the one for the Index style, in <span class="path">Settings › Gestures</span> while that style is in use.</p>
+                    <p>The styles share your gestures. To set different ones for a style, turn on <b>Separate gestures for the List style</b>, or the one for the Index style, in <span class="path">Settings › Gestures</span> while that style is in use.</p>
                     <div class="shots">
                         <figure><img loading="lazy" src="media/g_labs_page.webp" width="540" height="1212" alt="The Labs page with Launcher styles (beta) turned on, and the Screen layouts switches under it"><figcaption>Labs turns the styles on. You pick one on the main list.</figcaption></figure>
                     </div>
@@ -2474,13 +2475,13 @@
                 </article>
 
                 <article class="topic" id="labs-list-options" data-keywords="list settings, left handed, swipe app, hide letters, list font, list background">
-                    <h3>Make the List yours</h3>
+                    <h3>Settings for the List</h3>
                     <p>While the List is in use, the main list of Settings has a <b>List</b> card with four pages.</p>
                     <dl class="opts">
-                        <div><dt>List layout and apps</dt><dd>Margins, font, favorites and all apps. The favorites and the apps can each be a list or a grid. <b>Dock</b> adds a dock under the list, with apps of its own.</dd></div>
+                        <div><dt>List layout and apps</dt><dd>Margins, font, favorites and all apps. The favorites and the apps can each be a list or a grid. <b>Dock</b> adds a second dock, under the list, that starts with the apps of your usual one.</dd></div>
                         <div><dt>List backgrounds</dt><dd>A background behind the whole list, one behind the apps, or none.</dd></div>
                         <div><dt>Letters and search button</dt><dd>The color, width and side of the letters, <b>Hide letters until used</b>, and the search button under them.</dd></div>
-                        <div><dt>List behavior</dt><dd>How the list scrolls when you pick a letter, and what swiping an app left or right does: its shortcuts and menu, add to or remove from favorites, App info or hide the app.</dd></div>
+                        <div><dt>List behavior</dt><dd>Whether picking a letter shows only its apps or scrolls to it among all apps, and what swiping an app left or right does: its shortcuts and menu, add to or remove from favorites, App info, hide the app, or nothing.</dd></div>
                     </dl>
                     <p class="note">Swiping an app to the right opens its shortcuts and menu from the start. While either swipe has an action, no sideways swipe on an app reaches your home screen gestures. Set both to <b>Nothing</b> to use those on the apps too.</p>
                 </article>
@@ -2516,8 +2517,8 @@
                     <h3>Separate home screens for unfolded and landscape</h3>
                     <p class="where"><span class="path">Settings › Labs › Screen layouts (beta)</span></p>
                     <dl class="opts">
-                        <div><dt>Separate home screen when unfolded</dt><dd>A foldable's inner screen, or a tablet, gets a home screen of its own.</dd></div>
-                        <div><dt>Separate home screen in landscape</dt><dd>Your phone held sideways gets one of its own.</dd></div>
+                        <div><dt>Separate home screen when unfolded</dt><dd>A second home screen for a foldable's inner screen, or for a tablet.</dd></div>
+                        <div><dt>Separate home screen in landscape</dt><dd>A second home screen for when you hold your phone sideways.</dd></div>
                     </dl>
                     <p>Each starts as a copy of the home screen you have. After that you arrange it separately. The rows under each switch set its columns, rows and dock icons.</p>
                     <p>To start over, tap <b>Unfolded: copy the main home screen again</b> or <b>Landscape: copy the main home screen again</b>.</p>
@@ -3018,7 +3019,7 @@
 
                         <details class="qa" id="faq-supernova" data-keywords="fork, difference, original, upstream, compare, tanujnotes">
                             <summary>How is Nebula different from Super Launcher (Supernova)?</summary>
-                            <p>Nebula is an independent fork of Super Launcher, formerly Supernova, by tanujnotes. It follows that app's updates and adds its own work, such as blur for each surface, presets and themes, live previews in Settings, its own widgets, Search by index and private apps.</p>
+                            <p>Nebula is an independent fork of Super Launcher, formerly Supernova, by tanujnotes. It adds, among other things, blur you set for each surface, presets and saved themes, live previews in Settings, widgets such as At a glance and Media player, Search by index and private apps.</p>
                             <p>You can have both installed, and Nebula can <a href="#backup-import">import a Super Launcher backup</a>. Please report bugs in Nebula to Nebula, not to Super Launcher.</p>
                         </details>
 
@@ -3039,7 +3040,7 @@
 
                         <details class="qa" id="faq-import-parts" data-keywords="partial import, only folders, only tabs, nova, selective">
                             <summary>Can I import only part of my old launcher's setup?</summary>
-                            <p>Yes, from Nova Launcher, Lawnchair and Smart Launcher. After you choose the file, a checklist lets you pick the home screen and dock, the drawer's tabs, app names and each drawer folder, if the backup has them. Without the home screen ticked, your Nebula home screen stays as it is. A Super Launcher backup always comes whole. See <a href="#backup-import">Import from another launcher</a>.</p>
+                            <p>Yes, from Nova Launcher, Lawnchair and Smart Launcher. After you choose the file, a checklist lets you pick the home screen and dock, the drawer's tabs, app names, hidden apps and each drawer folder, if the backup has them. Without the home screen ticked, your Nebula home screen stays as it is. A Super Launcher backup always comes whole. See <a href="#backup-import">Import from another launcher</a>.</p>
                         </details>
 
                         <details class="qa" id="faq-report-bug" data-keywords="feedback, support, contact, feature request, suggestion, help">
