@@ -349,7 +349,7 @@
   "nebula-perm-internet": "Internet",
   "nebula-perm-internet-text": "Never requested. No ads, no analytics, no account, no update pings.",
   "nebula-perm-contacts": "Contacts",
-  "nebula-perm-contacts-text": "Off until you turn on contact search or the contacts card.",
+  "nebula-perm-contacts-text": "Off until you turn on contact search or the contacts card. Search can also show a contact's chats and calls in your other apps.",
   "nebula-perm-calendar": "Calendar",
   "nebula-perm-calendar-text": "Off until you add the events card, the Calendar widget or events in the At a glance widget.",
   "nebula-perm-notifications": "Notifications",

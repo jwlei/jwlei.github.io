@@ -349,7 +349,7 @@
   "nebula-perm-internet": "Internett",
   "nebula-perm-internet-text": "Blir aldri bedt om. Ingen reklame, ingen analyse, ingen konto, ingen sjekk etter oppdateringer.",
   "nebula-perm-contacts": "Kontakter",
-  "nebula-perm-contacts-text": "Av til du slår på kontaktsøk eller kontaktkortet.",
+  "nebula-perm-contacts-text": "Av til du slår på kontaktsøk eller kontaktkortet. Søket kan også vise samtaler og anrop en kontakt har i de andre appene dine.",
   "nebula-perm-calendar": "Kalender",
   "nebula-perm-calendar-text": "Av til du legger til avtalekortet, Kalender-modulen eller avtaler i modulen Et raskt blikk.",
   "nebula-perm-notifications": "Varsler",
