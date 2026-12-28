@@ -1,10 +1,10 @@
 // Nebula's page: the language, the hero stepping through six setups, the preset
 // picker with its wallpaper switch, the customization tabs, a working model of
-// the Theme page's live preview, the feature list, videos that play only while
-// in view, and the contents rail.
+// the Theme page's live preview, videos that play only while in view, and the
+// contents rail. The features page (features/) uses it for its language and facts.
 
 // What changes with each release. The release skill updates these lines and
-// every element marked data-fact in index.html, so the two always agree.
+// every element marked data-fact in the pages, so they always agree.
 const FACTS = {
     version: "0.3.6.2",
     apkMb: "9.0",
@@ -145,6 +145,7 @@ async function setLocale(next, first) {
     const canonical = `${url.origin}${url.pathname}${next === "en" ? "" : `?lang=${next}`}`;
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonical);
     document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonical);
+    document.querySelectorAll("a[data-keep-lang]").forEach((a) => { a.search = next === "en" ? "" : `?lang=${next}`; });
     translatePage();
     renderFacts();
     onLocale.forEach((redraw) => redraw());
@@ -461,36 +462,6 @@ function setUpLivePreview() {
     render();
 }
 
-// The feature list is in index.html, one row per feature with its kind in
-// data-kind. Chips, in the order the kinds first appear, narrow it to one kind.
-function setUpFeatures() {
-    const chips = document.getElementById("chips");
-    const rows = [...document.querySelectorAll("#feat > li")].map((row) => ({ kind: row.dataset.kind, row }));
-    const kinds = ["all", ...new Set(rows.map((r) => r.kind))];
-
-    const buttons = kinds.map((kind) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.setAttribute("role", "radio");
-        const label = document.createElement("span");
-        label.setAttribute("i18n-key", `nebula-kind-${kind}`);
-        label.textContent = t(`nebula-kind-${kind}`);
-        const small = document.createElement("small");
-        small.textContent = kind === "all" ? rows.length : rows.filter((r) => r.kind === kind).length;
-        button.append(label, small);
-        chips.append(button);
-        return button;
-    });
-
-    function pick(i) {
-        checkOne(buttons, i);
-        rows.forEach((r) => { r.row.hidden = i !== 0 && r.kind !== kinds[i]; });
-    }
-    buttons.forEach((button, i) => button.addEventListener("click", () => pick(i)));
-    arrowKeys(buttons, pick);
-    pick(0);
-}
-
 // Clips play while on screen, muted, with the player's own controls to stop
 // them. With reduced motion they wait for a tap. The long first-run clip never
 // starts by itself.
@@ -521,10 +492,11 @@ function setUpRail() {
 }
 
 setUpLanguage();
-setUpHero();
-setUpPresets();
-setUpTabs();
-setUpLivePreview();
-setUpFeatures();
-setUpVideos();
-setUpRail();
+if (document.getElementById("hero-picks")) {
+    setUpHero();
+    setUpPresets();
+    setUpTabs();
+    setUpLivePreview();
+    setUpVideos();
+    setUpRail();
+}

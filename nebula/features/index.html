@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A081C" />
+    <meta name="description" content="Every feature of Nebula Launcher, a private, open-source Android launcher: search, app drawer, home screen, folders, widgets, gestures, themes, icons, privacy and backups." i18n-content="nebula-features-description" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.jleiros.com/nebula/features/" />
+    <meta property="og:title" content="Nebula Launcher features" />
+    <meta property="og:description" content="Every feature of Nebula Launcher, a private, open-source Android launcher: search, app drawer, home screen, folders, widgets, gestures, themes, icons, privacy and backups." i18n-content="nebula-features-description" />
+    <meta property="og:image" content="https://www.jleiros.com/nebula/media/h_widgets.webp" />
+    <title>Nebula Launcher features</title>
+    <link rel="canonical" href="https://www.jleiros.com/nebula/features/" />
+    <link rel="alternate" href="https://www.jleiros.com/nebula/features/" hreflang="en" />
+    <link rel="alternate" href="https://www.jleiros.com/nebula/features/?lang=no" hreflang="nb" />
+    <link rel="alternate" href="https://www.jleiros.com/nebula/features/" hreflang="x-default" />
+    <link rel="icon" type="image/svg+xml" href="/media/images/icons/favicon.svg" />
+    <!-- The HTML is in English, the site's default. For ?lang=no the text that will be translated stays hidden
+         until nebula.js has put the Norwegian in place (it removes the class), and shows after 3 s whatever happens. -->
+    <script>
+        (function () {
+            if (new URLSearchParams(location.search).get("lang") !== "no") return;
+            var root = document.documentElement;
+            root.classList.add("i18n-pending");
+            setTimeout(function () { root.classList.remove("i18n-pending"); }, 3000);
+        })();
+    </script>
+    <style>
+        .i18n-pending [i18n-key] { visibility: hidden; }
+    </style>
+    <link rel="stylesheet" href="../nebula.css" />
+</head>
+<body>
+    <!-- Every feature of Nebula, in groups. A feature is one row, in the group people would look for it in;
+         its words are i18n keys in /language/*.json. A new group also goes in the two lists of links to the
+         groups: here and under "Everything in Nebula" on the Nebula page. -->
+    <header class="top">
+        <div class="top-in">
+            <a class="brand" href="../" data-keep-lang><img src="../nebula-mark.svg" alt="" width="28" height="28" /> Nebula<span class="brand-rest">&nbsp;launcher for Android</span></a>
+            <a class="back" href="../" data-keep-lang i18n-key="nebula-features-back">← Nebula</a>
+            <nav aria-label="Sections" i18n-aria-label="nebula-nav-label">
+                <a href="../guide/" i18n-key="nebula-nav-guide">Guide</a>
+            </nav>
+            <div class="langs" role="group" aria-label="Language selection" i18n-aria-label="language-selector">
+                <button type="button" class="language-switcher" data-locale="no" aria-label="Switch to Norwegian" i18n-aria-label="language-norwegian" aria-pressed="false">NO</button>
+                <button type="button" class="language-switcher" data-locale="en" aria-label="Switch to English" i18n-aria-label="language-english" aria-pressed="true">EN</button>
+            </div>
+            <a class="top-get" href="../#get" data-keep-lang i18n-key="nebula-nav-get">Download</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="features-hero" id="top" aria-labelledby="features-title">
+            <p class="product">Nebula Launcher <span data-fact="version">0.3.6.2</span></p>
+            <h1 id="features-title" i18n-key="nebula-features-title">Everything Nebula can do</h1>
+            <p class="lede" i18n-key="nebula-features-text">The full list, in plain words. For how each one works and where to find it, there is a guide.</p>
+            <nav class="chips" aria-label="Kind of feature" i18n-aria-label="nebula-chips-label">
+                <a href="#find" i18n-key="nebula-g-find">Find your apps</a>
+                <a href="#drawer" i18n-key="nebula-g-drawer">App drawer</a>
+                <a href="#home" i18n-key="nebula-g-home">Home screen and dock</a>
+                <a href="#folders" i18n-key="nebula-g-folders">Folders</a>
+                <a href="#widgets" i18n-key="nebula-g-widgets">Widgets</a>
+                <a href="#gestures" i18n-key="nebula-g-gestures">Gestures</a>
+                <a href="#look" i18n-key="nebula-g-look">Colors and style</a>
+                <a href="#icons" i18n-key="nebula-g-icons">Icons and labels</a>
+                <a href="#easy" i18n-key="nebula-g-easy">Easy to change</a>
+                <a href="#private" i18n-key="nebula-g-private">Private</a>
+                <a href="#fast" i18n-key="nebula-g-fast">Built light</a>
+                <a href="#keep" i18n-key="nebula-g-keep">Yours to keep</a>
+            </nav>
+        </section>
+
+        <section class="band group" id="find" aria-labelledby="find-title">
+            <div class="section-head">
+                <h2 id="find-title" i18n-key="nebula-g-find">Find your apps</h2>
+                <p i18n-key="nebula-g-find-text">The app you want, in a tap or two.</p>
+            </div>
+            <div class="group-in">
+                <figure class="group-shot"><img loading="lazy" src="../media/x_nebula.webp" width="540" height="1212" alt="Search by index, with a button for each letter" i18n-alt="nebula-g-find-alt" /></figure>
+                <ul class="feat">
+                    <li><b i18n-key="nebula-f-index">Search by index</b><span i18n-key="nebula-f-index-text">Tap a letter to see only the apps that start with it.</span></li>
+                    <li><b i18n-key="nebula-f-alpha">Alphabet bar</b><span i18n-key="nebula-f-alpha-text">Slide along the letters on the left or right to jump through the app drawer.</span></li>
+                    <li><b i18n-key="nebula-f-search">Search</b><span i18n-key="nebula-f-search-text">Apps, contacts and phone settings. Accents are ignored, and a contact can be dragged to the home screen.</span></li>
+                    <li><b i18n-key="nebula-f-acts">Quick actions in search</b><span i18n-key="nebula-f-acts-text">Set a timer or an alarm, create an event, open a web address, or call or message a phone number you type, from the search bar.</span></li>
+                    <li><b i18n-key="nebula-f-chat">Contacts in chat apps</b><span i18n-key="nebula-f-chat-text">A contact found in search opens in your messaging apps, such as WhatsApp or Signal.</span></li>
+                    <li><b i18n-key="nebula-f-lowwin">Search above the keyboard</b><span i18n-key="nebula-f-lowwin-text">A search window just above the keyboard, near your thumb, with tabs for frequent, recent and new or updated apps.</span></li>
+                    <li><b i18n-key="nebula-f-topcard">Top result card</b><span i18n-key="nebula-f-topcard-text">The best match as a card with the app's shortcuts, or turned off.</span></li>
+                    <li><b i18n-key="nebula-f-sound">Search by sound</b><span i18n-key="nebula-f-sound-text">Finds Chinese and Japanese app names by how they sound.</span></li>
+                    <li><b i18n-key="nebula-f-weboff">Web results off</b><span i18n-key="nebula-f-weboff-text">Turn off web results in search.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="band group" id="drawer" aria-labelledby="drawer-title">
+            <div class="section-head">
+                <h2 id="drawer-title" i18n-key="nebula-g-drawer">App drawer</h2>
+                <p i18n-key="nebula-g-drawer-text">Sorted, grouped and split into tabs the way you think of your apps.</p>
+            </div>
+            <div class="group-in">
+                <figure class="group-shot"><img loading="lazy" src="../media/n_drawer_dock_tabs.webp" width="540" height="1212" alt="The Media tab of the app drawer with a dock of its own" i18n-alt="nebula-g-drawer-alt" /></figure>
+                <ul class="feat">
+                    <li><b i18n-key="nebula-f-drawer">App drawer layout</b><span i18n-key="nebula-f-drawer-text">A grid, a list or pages, sorted by name, grouped by letter or in an order you drag into place, filled from the top or bottom, with folders and tabs you can move, rename and give an icon. Hold an app over a tab to move it there.</span></li>
+                    <li><b i18n-key="nebula-f-ddock">Drawer dock</b><span i18n-key="nebula-f-ddock-text">A dock of apps and folders in the app drawer, the same in every tab or one per tab.</span></li>
+                    <li><b i18n-key="nebula-f-tabrows">Tabs in several rows</b><span i18n-key="nebula-f-tabrows-text">App drawer tabs that don't fit on the bar can stand in several rows, or scroll sideways.</span></li>
+                    <li><b i18n-key="nebula-f-taborder">An order for each kind</b><span i18n-key="nebula-f-taborder-text">The All tab and your other tabs can have different sort orders, alphabet bars and scrollbars.</span></li>
+                    <li><b i18n-key="nebula-f-newapps">A place for new apps</b><span i18n-key="nebula-f-newapps-text">New apps can wait in a tab named New until you move them, or go straight to a tab you pick.</span></li>
+                    <li><b i18n-key="nebula-f-remember">Remembers your place</b><span i18n-key="nebula-f-remember-text">The app drawer can reopen on the tab and at the place in the list you left.</span></li>
+                    <li><b i18n-key="nebula-f-toprow">Recent apps on top</b><span i18n-key="nebula-f-toprow-text">Up to five rows of recently opened apps above the list in the app drawer.</span></li>
+                    <li><b i18n-key="nebula-f-dim">Wallpaper dim</b><span i18n-key="nebula-f-dim-text">Set how dark the wallpaper gets behind the app drawer, down to none for a clear one.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="band group" id="home" aria-labelledby="home-title">
+            <div class="section-head">
+                <h2 id="home-title" i18n-key="nebula-g-home">Home screen and dock</h2>
+                <p i18n-key="nebula-g-home-text">Put anything anywhere, at the size you like.</p>
+            </div>
+            <div class="group-in">
+                <figure class="group-shot"><img loading="lazy" src="../media/l_dock3.webp" width="540" height="1212" alt="Home screen with a dock of three rows holding fifteen apps" i18n-alt="nebula-g-home-alt" /></figure>
+                <ul class="feat">
+                    <li><b i18n-key="nebula-f-grid">Home screen grid</b><span i18n-key="nebula-f-grid-text">Pages with a grid you size, widgets, folders and a search bar on top, at the bottom or off.</span></li>
+                    <li><b i18n-key="nebula-f-dock">Dock of three rows</b><span i18n-key="nebula-f-dock-text">Up to three rows of apps, as a pill, rounded or square.</span></li>
+                    <li><b i18n-key="nebula-f-resize">Resizable icons and folders</b><span i18n-key="nebula-f-resize-text">Resize a home screen icon or folder like a widget, wide, tall or large, with a background if you want one.</span></li>
+                    <li><b i18n-key="nebula-f-draggrid">Grid while you drag</b><span i18n-key="nebula-f-draggrid-text">Dots, lines and a frame show every place an icon, folder or widget can land, and where it will.</span></li>
+                    <li><b i18n-key="nebula-f-freebar">Search bar anywhere</b><span i18n-key="nebula-f-freebar-text">Place the search bar freely on a page, then move and resize it like a widget.</span></li>
+                    <li><b i18n-key="nebula-f-overview">Page overview</b><span i18n-key="nebula-f-overview-text">Pinch to see every home page at once, in a grid or a row, and drag a page to move it.</span></li>
+                    <li><b i18n-key="nebula-f-editmode">Edit mode your way</b><span i18n-key="nebula-f-editmode-text">Reorder its buttons, and hide their names, the title or the Done button.</span></li>
+                    <li><b i18n-key="nebula-f-pages">Tidy pages</b><span i18n-key="nebula-f-pages-text">Empty pages can go by themselves, and a small house can mark your home page among the dots.</span></li>
+                    <li><b i18n-key="nebula-f-feed">Feed and cards</b><span i18n-key="nebula-f-feed-text">A feed page beside the first home page, with cards for your calendar, contacts and playing media.</span></li>
+                    <li><b><span i18n-key="nebula-f-styles">Launcher styles</span><em i18n-key="nebula-beta">Beta</em></b><span i18n-key="nebula-f-styles-text">An A to Z list or Search by index as the home screen itself. The list can also sit on a home page, like a widget.</span></li>
+                    <li><b><span i18n-key="nebula-f-landscape">Screen layouts</span><em i18n-key="nebula-beta">Beta</em></b><span i18n-key="nebula-f-landscape-text">A separate home screen for landscape and for an unfolded phone, under Labs.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="band group" id="folders" aria-labelledby="folders-title">
+            <div class="section-head">
+                <h2 id="folders-title" i18n-key="nebula-g-folders">Folders</h2>
+                <p i18n-key="nebula-g-folders-text">From a small icon to the whole screen.</p>
+            </div>
+            <div class="group-in">
+                <figure class="group-shot"><img loading="lazy" src="../guide/media/g_widgets_open_folder.webp" width="540" height="1212" alt="A folder that stays open on the home screen, with eight apps" i18n-alt="nebula-g-folders-alt" /></figure>
+                <ul class="feat">
+                    <li><b i18n-key="nebula-f-folders">Folders</b><span i18n-key="nebula-f-folders-text">Open as a window by the icon or in a fixed place, or full screen as a card or from edge to edge. Pick the columns, colors, folder icon and place for the name, and darken or blur what is behind.</span></li>
+                    <li><b i18n-key="nebula-f-foldericon">Folder icon layouts</b><span i18n-key="nebula-f-foldericon-text">Many ways to arrange the small apps in a folder's icon, at the size you set, with or without a background, for all folders or one.</span></li>
+                    <li><b i18n-key="nebula-f-swipe">Swipe to open folders</b><span i18n-key="nebula-f-swipe-text">A tap opens the folder's first app, a swipe up opens the folder.</span></li>
+                    <li><b i18n-key="nebula-f-folderg">Folder gestures</b><span i18n-key="nebula-f-folderg-text">A tap can open a folder's first app, and a double tap the folder itself.</span></li>
+                    <li><b i18n-key="nebula-f-addfolder">Folders from the menu</b><span i18n-key="nebula-f-addfolder-text">Create a folder from an app's long-press menu, or add to one you have.</span></li>
+                    <li><b i18n-key="nebula-f-openfolder">Open folder widget</b><span i18n-key="nebula-f-openfolder-text">A folder that stays open on the home screen, alone or in a widget stack. Drag its icons to reorder them.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="band group" id="widgets" aria-labelledby="widgets-title">
+            <div class="section-head">
+                <h2 id="widgets-title" i18n-key="nebula-g-widgets">Widgets</h2>
+                <p i18n-key="nebula-g-widgets-text">Nebula's own and every other app's, in one look.</p>
+            </div>
+            <div class="group-in">
+                <figure class="group-shot"><img loading="lazy" src="../media/h_widgets.webp" width="540" height="1212" alt="Home screen with Clock, Battery and At a glance widgets on panels that match the dock" i18n-alt="nebula-g-widgets-alt" /></figure>
+                <ul class="feat">
+                    <li><b i18n-key="nebula-f-widgets">Nebula's widgets</b><span i18n-key="nebula-f-widgets-text">Clock, Clock line, Calendar, Media player, Battery, At a glance, Photo frame, Screen time, Open folder and a blurred background panel.</span></li>
+                    <li><b i18n-key="nebula-f-stacks">Widget stacks</b><span i18n-key="nebula-f-stacks-text">Up to four widgets in one spot: swipe sideways or up and down, with optional dots and background.</span></li>
+                    <li><b i18n-key="nebula-f-wstyle">Widget style</b><span i18n-key="nebula-f-wstyle-text">One look for all widgets or a separate one for each, previewed on your wallpaper: color, blur, corners, border, shadows, padding, margin and scale.</span></li>
+                    <li><b i18n-key="nebula-f-clock">Clock widget</b><span i18n-key="nebula-f-clock-text">Pick the font, size, alignment, opacity and a wallpaper gradient.</span></li>
+                    <li><b i18n-key="nebula-f-fine">Fine positioning</b><span i18n-key="nebula-f-fine-text">Move a widget in tiny steps, even past the edge of the grid.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="band group" id="gestures" aria-labelledby="gestures-title">
+            <div class="section-head">
+                <h2 id="gestures-title" i18n-key="nebula-g-gestures">Gestures</h2>
+                <p i18n-key="nebula-g-gestures-text">A swipe can do almost anything, on the screen or on a single icon.</p>
+            </div>
+            <div class="group-in">
+                <figure class="group-shot"><img loading="lazy" src="../guide/media/g_gestures_picker.webp" width="540" height="1212" alt="The list of actions to pick for a gesture" i18n-alt="nebula-g-gestures-alt" /></figure>
+                <ul class="feat">
+                    <li><b i18n-key="nebula-f-home">Home gestures</b><span i18n-key="nebula-f-home-text">Actions for swipes, double tap, pinch and two fingers on the home screen.</span></li>
+                    <li><b i18n-key="nebula-f-icong">Icon gestures</b><span i18n-key="nebula-f-icong-text">Pick an action for swipe up, down, left and right on an icon, and double tap.</span></li>
+                    <li><b i18n-key="nebula-f-actions">Gesture actions</b><span i18n-key="nebula-f-actions-text">Open an app or shortcut, the drawer, search, notifications, quick settings, recent apps or camera, lock the screen, take a screenshot, or control flashlight, playback and volume.</span></li>
+                    <li><b i18n-key="nebula-f-tasker">Automation apps</b><span i18n-key="nebula-f-tasker-text">Apps such as Tasker can open search, the drawer, feed or quick settings by intent.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="band group" id="look" aria-labelledby="look-title">
+            <div class="section-head">
+                <h2 id="look-title" i18n-key="nebula-g-look">Colors and style</h2>
+                <p i18n-key="nebula-g-look-text">Start from a finished look, then change any part of it.</p>
+            </div>
+            <div class="group-in">
+                <figure class="group-shot"><img loading="lazy" src="../media/h_material_solid_green.webp" width="540" height="1212" alt="Home screen in the Material solid preset on a green wallpaper" i18n-alt="nebula-g-look-alt" /></figure>
+                <ul class="feat">
+                    <li><b i18n-key="nebula-f-presets">Seven presets</b><span i18n-key="nebula-f-presets-text">Ready-made looks, from pure black to glass and blur, as starting points.</span></li>
+                    <li><b i18n-key="nebula-f-themes">My themes</b><span i18n-key="nebula-f-themes-text">Save a whole look under a name, switch between themes, and share one as a file.</span></li>
+                    <li><b i18n-key="nebula-f-material">Material You</b><span i18n-key="nebula-f-material-text">Your phone's colors across the whole launcher, Nebula's widgets too, or any color you pick.</span></li>
+                    <li><b i18n-key="nebula-f-picker">Color picker</b><span i18n-key="nebula-f-picker-text">Any color and opacity, or a gradient made from your wallpaper's colors.</span></li>
+                    <li><b i18n-key="nebula-f-blur">Blur per surface</b><span i18n-key="nebula-f-blur-text">Dock, drawer, folders, menus, search bars and feed, each with its own strength. Needs the accessibility service.</span></li>
+                    <li><b i18n-key="nebula-f-glass">Glass</b><span i18n-key="nebula-f-glass-text">Clear or frosted glass for icons, folders and search bars.</span></li>
+                    <li><b i18n-key="nebula-f-shadow">Shadows your way</b><span i18n-key="nebula-f-shadow-text">The dock, search bars, menus and widgets cast a shadow in your color, strength and direction.</span></li>
+                    <li><b i18n-key="nebula-f-shape">Borders and corners</b><span i18n-key="nebula-f-shape-text">Borders, corners, padding and margins, per surface.</span></li>
+                    <li><b i18n-key="nebula-f-general">General styles</b><span i18n-key="nebula-f-general-text">Style all search bars, all windows and menus, or dock and drawer at once.</span></li>
+                    <li><b i18n-key="nebula-f-copy">Copy a look</b><span i18n-key="nebula-f-copy-text">Copy one surface's colors, opacity and blur to another.</span></li>
+                    <li><b i18n-key="nebula-f-modes">Light and dark</b><span i18n-key="nebula-f-modes-text">The Clear blur and Clear glass presets have separate colors for each mode.</span></li>
+                    <li><b i18n-key="nebula-f-appanim">App opening animation</b><span i18n-key="nebula-f-appanim-text">Apps can open out of the icon you tap, and settle back on it when you leave.</span></li>
+                    <li><b i18n-key="nebula-f-anims">Animations you pick</b><span i18n-key="nebula-f-anims-text">How the app drawer, apps, folders, home pages, menus and the search window open and close, each previewed in Settings.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="band group" id="icons" aria-labelledby="icons-title">
+            <div class="section-head">
+                <h2 id="icons-title" i18n-key="nebula-g-icons">Icons and labels</h2>
+                <p i18n-key="nebula-g-icons-text">Every icon to match, or each one different.</p>
+            </div>
+            <div class="group-in">
+                <figure class="group-shot"><img loading="lazy" src="../media/p_arcticons.webp" width="540" height="1212" alt="The home screen with a line-drawn icon pack on a crimson wallpaper" i18n-alt="nebula-g-icons-alt" /></figure>
+                <ul class="feat">
+                    <li><b i18n-key="nebula-f-icons">Icon packs and shapes</b><span i18n-key="nebula-f-icons-text">Icon packs, icon shapes and sizes, and glass icons.</span></li>
+                    <li><b i18n-key="nebula-f-tinted">Themed icons</b><span i18n-key="nebula-f-tinted-text">Every icon in your wallpaper's colors or ones you choose, with or without a plate behind it. An app without a themed icon gets one generated from its own.</span></li>
+                    <li><b i18n-key="nebula-f-changeicon">Change icon page</b><span i18n-key="nebula-f-changeicon-text">An app's icon in every icon pack on one page, or a transparent icon you can still tap.</span></li>
+                    <li><b i18n-key="nebula-f-placepack">Another pack at home</b><span i18n-key="nebula-f-placepack-text">A different icon pack for the home screen, the dock or folders, while the drawer keeps its own.</span></li>
+                    <li><b i18n-key="nebula-f-labels">Labels for each screen</b><span i18n-key="nebula-f-labels-text">Set size, font and shadow once, or differently for the home screen, dock, drawer, folders and search.</span></li>
+                    <li><b i18n-key="nebula-f-font">Your own font</b><span i18n-key="nebula-f-font-text">Use your own font file for app names.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="band group" id="easy" aria-labelledby="easy-title">
+            <div class="section-head">
+                <h2 id="easy-title" i18n-key="nebula-g-easy">Easy to change</h2>
+                <p i18n-key="nebula-g-easy-text">See it before you keep it, and undo it if you don't.</p>
+            </div>
+            <div class="group-in">
+                <figure class="group-shot"><img loading="lazy" src="../media/e_settings_search.webp" width="540" height="1212" alt="Settings search, with switches and values in the results" i18n-alt="nebula-g-easy-alt" /></figure>
+                <ul class="feat">
+                    <li><b i18n-key="nebula-f-previews">Live previews</b><span i18n-key="nebula-f-previews-text">Every settings page previews the change on your own wallpaper as you make it.</span></li>
+                    <li><b i18n-key="nebula-f-fold">Fold or enlarge the preview</b><span i18n-key="nebula-f-fold-text">Fold the preview to a strip, or tap it to see it larger.</span></li>
+                    <li><b i18n-key="nebula-f-undo">Undo and reset</b><span i18n-key="nebula-f-undo-text">Undo a change with one tap, or reset a whole page.</span></li>
+                    <li><b i18n-key="nebula-f-ssearch">Settings search</b><span i18n-key="nebula-f-ssearch-text">A search over all settings, and a list of everything you changed.</span></li>
+                    <li><b i18n-key="nebula-f-firstrun">Six-tap setup</b><span i18n-key="nebula-f-firstrun-text">Pick a look, color, icon shape, material, grid and names at first start, or again later.</span></li>
+                    <li><b i18n-key="nebula-f-try">Try it first</b><span i18n-key="nebula-f-try-text">Look around before making Nebula your home screen.</span></li>
+                    <li><b i18n-key="nebula-f-reader">Screen readers</b><span i18n-key="nebula-f-reader-text">Drags and gestures are also screen reader actions, and what is only drawn is read out.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="band group" id="private" aria-labelledby="private-title">
+            <div class="section-head">
+                <h2 id="private-title" i18n-key="nebula-g-private">Private</h2>
+                <p i18n-key="nebula-g-private-text">What you do on your phone stays on your phone.</p>
+            </div>
+            <div class="group-in">
+                <figure class="group-shot"><img loading="lazy" src="../media/p_private_apps.webp" width="540" height="1212" alt="The Private apps folder open over the darkened app drawer" i18n-alt="nebula-g-private-alt" /></figure>
+                <ul class="feat">
+                    <li><b i18n-key="nebula-f-internet">No internet permission</b><span i18n-key="nebula-f-internet-text">Nebula cannot go online. No ads, no tracking, no account.</span></li>
+                    <li><b i18n-key="nebula-f-google">No Google services</b><span i18n-key="nebula-f-google-text">Runs the same on a phone without Google Play Services.</span></li>
+                    <li><b i18n-key="nebula-f-private">Private apps</b><span i18n-key="nebula-f-private-text">Lock apps behind your fingerprint, face or PIN.</span></li>
+                    <li><b i18n-key="nebula-f-hidden">Hidden apps</b><span i18n-key="nebula-f-hidden-text">Keep apps out of the drawer until you ask for them.</span></li>
+                    <li><b i18n-key="nebula-f-perms">Optional permissions</b><span i18n-key="nebula-f-perms-text">Contacts, calendar, notifications and accessibility are asked for only when you turn on the feature that uses them.</span></li>
+                    <li><b i18n-key="nebula-f-source">Open source</b><span i18n-key="nebula-f-source-text">AGPL-3.0, with the source on GitHub.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="band group" id="fast" aria-labelledby="fast-title">
+            <div class="section-head">
+                <h2 id="fast-title" i18n-key="nebula-g-fast">Built light</h2>
+                <p i18n-key="nebula-g-fast-text">Quick to start, and quiet when you are not using it.</p>
+            </div>
+            <div class="group-in wide">
+                <ul class="feat">
+                    <li><b i18n-key="nebula-f-compiled">Compiled for first start</b><span i18n-key="nebula-f-compiled-text">Start-up code comes compiled, so the first start has less to do.</span></li>
+                    <li><b><span data-fact="apk-mb">9.0</span> MB</b><span i18n-key="nebula-f-size-text">The download size, with unused code stripped out.</span></li>
+                    <li><b i18n-key="nebula-f-quiet">Quiet in the background</b><span i18n-key="nebula-f-quiet-text">No network or sync; services only for features you turn on.</span></li>
+                    <li><b i18n-key="nebula-f-cache">Cached icons</b><span i18n-key="nebula-f-cache-text">Scrolling doesn't wait for icons and shortcuts to load.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="band group" id="keep" aria-labelledby="keep-title">
+            <div class="section-head">
+                <h2 id="keep-title" i18n-key="nebula-g-keep">Yours to keep</h2>
+                <p i18n-key="nebula-g-keep-text">Bring your setup with you, and never lose it.</p>
+            </div>
+            <div class="group-in wide">
+                <ul class="feat">
+                    <li><b i18n-key="nebula-f-backup">Backup and restore</b><span i18n-key="nebula-f-backup-text">Backups to a file, and automatic backups before big changes, which can also be copied to a folder you pick.</span></li>
+                    <li><b i18n-key="nebula-f-backpic">Backups you can see</b><span i18n-key="nebula-f-backpic-text">Each automatic backup shows a picture of its home page and what a restore would change.</span></li>
+                    <li><b i18n-key="nebula-f-import">Bring your setup</b><span i18n-key="nebula-f-import-text">Import a Supernova backup, or the parts you pick of a Nova Launcher, Lawnchair or Smart Launcher one.</span></li>
+                    <li><b i18n-key="nebula-f-beside">Installs beside Supernova</b><span i18n-key="nebula-f-beside-text">Both keep working, so trying Nebula costs nothing.</span></li>
+                    <li><b i18n-key="nebula-f-updates">Check for updates</b><span i18n-key="nebula-f-updates-text">A row in Settings opens the latest release. Nebula itself never goes online.</span></li>
+                    <li><b><span i18n-key="nebula-f-langs-a">In</span> <span data-fact="language-count">13</span> <span i18n-key="nebula-f-langs-b">languages</span></b><span><span data-fact="languages">English, German, Greek, Spanish, French, Italian, Japanese, Norwegian, Polish, Portuguese (Brazil), Russian, Turkish and Chinese (Simplified)</span>.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="band">
+            <p class="cta">
+                <a class="button" href="../#get" data-keep-lang i18n-key="nebula-hero-get">Get Nebula</a>
+                <a class="button violet" href="../guide/" hreflang="en" i18n-key="nebula-features-guide">Read the guide</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="../nebula.js" defer></script>
+</body>
+</html>

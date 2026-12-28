@@ -338,7 +338,7 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
    screen and app drawer in the one picked. */
 .preset-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem 2.5rem; margin-bottom: 2rem; }
 .picker { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 46rem; }
-.picker button, .chips button {
+.picker button, .chips a {
     font-size: 0.95rem;
     font-weight: 550;
     color: var(--haze);
@@ -352,8 +352,8 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
     align-items: center;
     gap: 0.5rem;
 }
-.picker button:hover, .chips button:hover { background: rgba(241, 236, 255, 0.1); }
-.picker button[aria-checked="true"], .chips button[aria-checked="true"] {
+.picker button:hover, .chips a:hover { background: rgba(241, 236, 255, 0.1); }
+.picker button[aria-checked="true"] {
     background: var(--haze);
     color: var(--void);
     box-shadow: none;
@@ -545,9 +545,21 @@ input[type="range"] { width: 100%; accent-color: var(--flare); margin: 0; }
 .perms dd { margin: 0; color: var(--dust); }
 .perms .never dt, .perms .never dd { color: var(--flare); }
 
-/* Everything: the whole feature list, filtered by what you care about. */
+/* Features: links to the groups, and on features/ each group's rows beside a screen. */
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
-.chips button small { font-size: 0.8rem; opacity: 0.65; font-variant-numeric: tabular-nums; }
+.chips a { text-decoration: none; }
+.features-hero { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3.5rem); }
+.features-hero .chips { margin: 2rem 0 0; }
+.group-in { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.group-in.wide { grid-template-columns: minmax(0, 1fr); }
+.group-shot { margin: 0; }
+.group-shot img {
+    width: 100%;
+    height: auto;
+    border-radius: calc(var(--screen-radius) * 0.7);
+    box-shadow: 0 0 0 1px var(--line);
+    background: var(--deeper);
+}
 .feat {
     list-style: none;
     margin: 0;
@@ -556,7 +568,6 @@ input[type="range"] { width: 100%; accent-color: var(--flare); margin: 0; }
     column-gap: clamp(1.5rem, 4vw, 3rem);
 }
 .feat li { break-inside: avoid; padding: 0.7rem 0; border-top: 1px solid var(--line); }
-.feat li[hidden] { display: none; }
 .feat b { display: block; font-weight: 600; }
 .feat li > span { color: var(--dust); font-size: 0.95rem; line-height: 1.45; display: block; }
 .feat em {
@@ -648,7 +659,8 @@ input[type="range"] { width: 100%; accent-color: var(--flare); margin: 0; }
     .lp-stage { max-width: 18rem; width: 100%; justify-self: center; }
     .lineage li + li::before { display: none; }
     .pillars, .details { grid-template-columns: 1fr; }
-    .offline-grid { grid-template-columns: 1fr; }
+    .offline-grid, .group-in { grid-template-columns: minmax(0, 1fr); }
+    .group-shot { max-width: 14rem; }
     .rail { display: none; }
     /* The three preset screens scroll sideways, each big enough to see. */
     .trio { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(62%, 15rem); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
