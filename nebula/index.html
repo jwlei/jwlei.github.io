@@ -449,7 +449,7 @@
             </div>
             <dl class="perms fast-list">
                 <div><dt i18n-key="nebula-fast-start">Ready on first start</dt><dd i18n-key="nebula-fast-start-text">The code a cold start runs is compiled ahead of time, so a fresh install doesn't warm up slowly.</dd></div>
-                <div><dt><span data-fact="apk-mb">8.2</span> MB</dt><dd i18n-key="nebula-fast-size-text">Unused code is stripped out, and there are no ad, analytics or Google Play libraries to carry.</dd></div>
+                <div><dt><span data-fact="apk-mb">9.0</span> MB</dt><dd i18n-key="nebula-fast-size-text">Unused code is stripped out, and there are no ad, analytics or Google Play libraries to carry.</dd></div>
                 <div><dt i18n-key="nebula-fast-quiet">Quiet in the background</dt><dd i18n-key="nebula-fast-quiet-text">No network, no sync. Its services run only for features you turn on, like badges or the Calendar widget.</dd></div>
                 <div><dt i18n-key="nebula-fast-icons">No waiting for icons</dt><dd i18n-key="nebula-fast-icons-text">Icons and shortcuts are cached and loaded in the background, so the drawer scrolls without waiting on them.</dd></div>
             </dl>
@@ -471,7 +471,7 @@
                 </li>
                 <li class="here">
                     <b>Nebula</b>
-                    <span i18n-key="nebula-roots-nebula">An independent fork of Supernova. It adds live previews, presets and themes, blur, glass and shadows, its own widgets, Material You across the launcher, per-surface styles, Search by index, private apps and more.</span>
+                    <span i18n-key="nebula-roots-nebula">An independent fork of Supernova. It adds live previews, presets and themes, blur, glass and shadows, its own widgets, Material You across the launcher, per-surface styles, Search by index, private apps, animations you pick, icons and folders of any size and more.</span>
                 </li>
             </ol>
             <p class="also" i18n-key="nebula-roots-also">Nebula installs beside Supernova, so you can run both and compare. Please report Nebula's bugs to Nebula, not to Supernova.</p>
@@ -509,7 +509,13 @@
                 <li data-kind="look"><b i18n-key="nebula-f-modes">Light and dark</b><span i18n-key="nebula-f-modes-text">The Clear blur and Clear glass presets have separate colors for each mode.</span></li>
                 <li data-kind="look"><b i18n-key="nebula-f-shadow">Shadows your way</b><span i18n-key="nebula-f-shadow-text">The dock, search bars, menus and widgets cast a shadow in your color, strength and direction.</span></li>
                 <li data-kind="look"><b i18n-key="nebula-f-appanim">App opening animation</b><span i18n-key="nebula-f-appanim-text">Apps can open out of the icon you tap, and settle back on it when you leave.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-anims">Animations you pick</b><span i18n-key="nebula-f-anims-text">How the app drawer, apps, folders, home pages, menus and the search window open and close, each previewed in Settings.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-foldericon">Folder icon layouts</b><span i18n-key="nebula-f-foldericon-text">Many ways to arrange the small apps in a folder's icon, at the size you set, with or without a background, for all folders or one.</span></li>
+                <li data-kind="look"><b i18n-key="nebula-f-changeicon">Change icon page</b><span i18n-key="nebula-f-changeicon-text">An app's icon in every icon pack on one page, or a transparent icon you can still tap.</span></li>
                 <li data-kind="layout"><b i18n-key="nebula-f-grid">Home screen grid</b><span i18n-key="nebula-f-grid-text">Pages with a grid you size, widgets, folders and a search bar on top, at the bottom or off.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-resize">Resizable icons and folders</b><span i18n-key="nebula-f-resize-text">Resize a home screen icon or folder like a widget, wide, tall or large, with a background if you want one.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-draggrid">Grid while you drag</b><span i18n-key="nebula-f-draggrid-text">Dots, lines and a frame show every place an icon, folder or widget can land, and where it will.</span></li>
+                <li data-kind="layout"><b i18n-key="nebula-f-tabrows">Tabs in several rows</b><span i18n-key="nebula-f-tabrows-text">App drawer tabs that don't fit on the bar can stand in several rows, or scroll sideways.</span></li>
                 <li data-kind="layout"><b i18n-key="nebula-f-freebar">Search bar anywhere</b><span i18n-key="nebula-f-freebar-text">Place the search bar freely on a page, then move and resize it like a widget.</span></li>
                 <li data-kind="layout"><b i18n-key="nebula-f-dock">Dock of three rows</b><span i18n-key="nebula-f-dock-text">Up to three rows of apps, as a pill, rounded or square.</span></li>
                 <li data-kind="layout"><b i18n-key="nebula-f-feed">Feed and cards</b><span i18n-key="nebula-f-feed-text">A feed page beside the first home page, with cards for your calendar, contacts and playing media.</span></li>
@@ -533,6 +539,7 @@
                 <li data-kind="find"><b i18n-key="nebula-f-index">Search by index</b><span i18n-key="nebula-f-index-text">Tap a letter to see only the apps that start with it.</span></li>
                 <li data-kind="find"><b i18n-key="nebula-f-alpha">Alphabet bar</b><span i18n-key="nebula-f-alpha-text">Slide along the letters on the left or right to jump through the app drawer.</span></li>
                 <li data-kind="find"><b i18n-key="nebula-f-search">Search</b><span i18n-key="nebula-f-search-text">Apps, contacts and phone settings. Accents are ignored, and a contact can be dragged to the home screen.</span></li>
+                <li data-kind="find"><b i18n-key="nebula-f-chat">Contacts in chat apps</b><span i18n-key="nebula-f-chat-text">A contact found in search opens in your messaging apps, such as WhatsApp or Signal.</span></li>
                 <li data-kind="find"><b i18n-key="nebula-f-acts">Quick actions in search</b><span i18n-key="nebula-f-acts-text">Set a timer or an alarm, create an event, open a web address, or call or message a phone number you type, from the search bar.</span></li>
                 <li data-kind="find"><b i18n-key="nebula-f-lowwin">Search above the keyboard</b><span i18n-key="nebula-f-lowwin-text">A search window just above the keyboard, near your thumb, with tabs for frequent, recent and new or updated apps.</span></li>
                 <li data-kind="find"><b i18n-key="nebula-f-weboff">Web results off</b><span i18n-key="nebula-f-weboff-text">Turn off web results in search.</span></li>
@@ -544,7 +551,7 @@
                 <li data-kind="easy"><b i18n-key="nebula-f-firstrun">Six-tap setup</b><span i18n-key="nebula-f-firstrun-text">Pick a look, color, icon shape, material, grid and names at first start, or again later.</span></li>
                 <li data-kind="easy"><b i18n-key="nebula-f-try">Try it first</b><span i18n-key="nebula-f-try-text">Look around before making Nebula your home screen.</span></li>
                 <li data-kind="fast"><b i18n-key="nebula-f-compiled">Compiled for first start</b><span i18n-key="nebula-f-compiled-text">Start-up code comes compiled, so the first start has less to do.</span></li>
-                <li data-kind="fast"><b><span data-fact="apk-mb">8.2</span> MB</b><span i18n-key="nebula-f-size-text">The download size, with unused code stripped out.</span></li>
+                <li data-kind="fast"><b><span data-fact="apk-mb">9.0</span> MB</b><span i18n-key="nebula-f-size-text">The download size, with unused code stripped out.</span></li>
                 <li data-kind="fast"><b i18n-key="nebula-f-quiet">Quiet in the background</b><span i18n-key="nebula-f-quiet-text">No network or sync; services only for features you turn on.</span></li>
                 <li data-kind="fast"><b i18n-key="nebula-f-cache">Cached icons</b><span i18n-key="nebula-f-cache-text">Scrolling doesn't wait for icons and shortcuts to load.</span></li>
                 <li data-kind="keep"><b i18n-key="nebula-f-backup">Backup and restore</b><span i18n-key="nebula-f-backup-text">Backups to a file, and automatic backups before big changes, which can also be copied to a folder you pick.</span></li>
@@ -599,7 +606,7 @@
 
         <section class="get" id="get" aria-labelledby="get-title">
             <h2 id="get-title" i18n-key="nebula-get-title">Get Nebula</h2>
-            <p><span i18n-key="nebula-get-a">Nebula</span> <span data-fact="version">0.3.6.1</span><span i18n-key="nebula-get-b">, for Android 9 or newer. It installs beside the launcher you have, so you can try it without giving anything up.</span></p>
+            <p><span i18n-key="nebula-get-a">Nebula</span> <span data-fact="version">0.3.6.2</span><span i18n-key="nebula-get-b">, for Android 9 or newer. It installs beside the launcher you have, so you can try it without giving anything up.</span></p>
             <ul class="ways">
                 <li class="now">
                     <span class="state" i18n-key="nebula-get-now">Available now</span>
