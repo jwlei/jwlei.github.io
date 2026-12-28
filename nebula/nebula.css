@@ -256,6 +256,8 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
     color: var(--flare);
     margin-bottom: 1rem;
 }
+/* On the Nebula page the name is part of the heading, so that the heading says what the page is about. */
+h1 .product { display: block; line-height: 1.6; letter-spacing: normal; }
 
 .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 1rem; max-width: none; }
 .button {

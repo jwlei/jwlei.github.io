@@ -1,8 +1,5 @@
+# Crawlers must be able to load js/, css/, language/ and media/: without them they cannot render the pages.
 User-agent: *
-Disallow: 
-Disallow: /language/
-Disallow: /js/
 Disallow: /files/
-Disallow: /css/
-Disallow: /media/
-Sitemap: http://www.jleiros.com/sitemap.xml
+
+Sitemap: https://www.jleiros.com/sitemap.xml

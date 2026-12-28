@@ -4,17 +4,74 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0A081C" />
-    <meta name="description" content="Organize and find your apps the way you want, with one hand if you like. Nebula is a private, open-source Android launcher that works and looks exactly the way you want. No internet permission." i18n-content="nebula-meta-description" />
+    <meta name="description" content="Nebula Launcher is a free, open-source Android launcher with no ads, no tracking and no internet permission. Organize your apps your way and reach them with one hand." i18n-content="nebula-meta-description" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.jleiros.com/nebula/" />
     <meta property="og:title" content="Nebula Launcher for Android" />
     <meta property="og:description" content="Works and looks exactly the way you want. A private, open-source Android launcher: organize your apps your way, find any of them quickly, and reach it all with one hand." i18n-content="nebula-og-description" />
-    <meta property="og:image" content="https://www.jleiros.com/nebula/media/h_widgets.webp" />
-    <title>Nebula Launcher for Android</title>
+    <meta property="og:image" content="https://www.jleiros.com/nebula/media/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nebula Launcher for Android, with three home screen and app drawer setups" />
+    <meta property="og:site_name" content="Nebula Launcher" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title i18n-key="nebula-meta-title">Nebula Launcher for Android: private, open source, no ads</title>
     <link rel="canonical" href="https://www.jleiros.com/nebula/" />
     <link rel="alternate" href="https://www.jleiros.com/nebula/" hreflang="en" />
     <link rel="alternate" href="https://www.jleiros.com/nebula/?lang=no" hreflang="nb" />
     <link rel="alternate" href="https://www.jleiros.com/nebula/" hreflang="x-default" />
+    <!-- No version here: it would be one more place for a release to update. No rating either: Google wants a real one. -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": "https://www.jleiros.com/nebula/#app",
+  "name": "Nebula Launcher",
+  "alternateName": "Nebula",
+  "url": "https://www.jleiros.com/nebula/",
+  "description": "Nebula Launcher is a free, open-source Android launcher with no ads, no tracking and no internet permission. Organize your apps your way and reach them with one hand.",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Android launcher",
+  "operatingSystem": "Android 9 or newer",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/jwlei/nebula-launcher/releases/latest",
+  "softwareHelp": {
+    "@type": "CreativeWork",
+    "name": "Nebula Launcher guide",
+    "url": "https://www.jleiros.com/nebula/guide/"
+  },
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "image": "https://www.jleiros.com/nebula/media/og.jpg",
+  "screenshot": [
+    "https://www.jleiros.com/nebula/media/h_widgets.webp",
+    "https://www.jleiros.com/nebula/media/n_drawer_dock_tabs.webp",
+    "https://www.jleiros.com/nebula/media/h_material_solid.webp"
+  ],
+  "featureList": [
+    "App drawer with tabs, folders and a dock",
+    "Search by index: tap a letter to see its apps",
+    "One-handed and left-handed layouts",
+    "Blur, glass and Material You themes",
+    "Icon packs and icon shapes",
+    "Backup import from Nova Launcher, Lawnchair and Smart Launcher",
+    "No internet permission, ads or tracking"
+  ],
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.jleiros.com/#person",
+    "name": "Joachim Leiros",
+    "url": "https://www.jleiros.com/"
+  },
+  "sameAs": [
+    "https://github.com/jwlei/nebula-launcher"
+  ]
+}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/media/images/icons/favicon.svg" />
     <!-- The HTML is in English, the site's default. For ?lang=no the text that will be translated stays hidden
          until nebula.js has put the Norwegian in place (it removes the class), and shows after 3 s whatever happens. -->
@@ -74,8 +131,7 @@
     <main>
         <section class="hero" id="top" aria-labelledby="hero-title">
             <div class="hero-text">
-                <p class="product">Nebula Launcher for Android</p>
-                <h1 id="hero-title" i18n-key="nebula-hero-title">Works and looks exactly the way you want.</h1>
+                <h1 id="hero-title"><span class="product">Nebula Launcher for Android</span> <span i18n-key="nebula-hero-title">Works and looks exactly the way you want.</span></h1>
                 <p class="lede" i18n-key="nebula-hero-lede">Organize your apps your way and find any of them quickly: tabs, folders and a dock inside the app drawer, one tap on a letter, the alphabet under your thumb. Put the bars, buttons and apps where one hand reaches them. Nebula is a private, open-source Android launcher, and every surface can look the way you want.</p>
                 <p class="cta">
                     <a class="button" href="#get" i18n-key="nebula-hero-get">Get Nebula</a>
@@ -86,7 +142,7 @@
             </div>
             <figure class="hero-shot">
                 <div class="phone">
-                    <img id="hero-img" src="media/h_widgets.webp" alt="Home screen with Clock, Battery and At a glance widgets on panels that match the dock, on a night-sky wallpaper" i18n-alt="nebula-hero-widgets-alt" width="540" height="1212" />
+                    <img id="hero-img" src="media/h_widgets.webp" alt="Home screen with Clock, Battery and At a glance widgets on panels that match the dock, on a night-sky wallpaper" i18n-alt="nebula-hero-widgets-alt" width="540" height="1212" fetchpriority="high" />
                 </div>
                 <figcaption id="hero-name" i18n-key="nebula-hero-widgets">Nebula, with widgets to match</figcaption>
             </figure>
@@ -612,6 +668,10 @@
                     <p i18n-key="nebula-q-lose-b">To bring a setup with you, import a backup from Supernova, Nova Launcher, Lawnchair or Smart Launcher: all of it, or just the parts you fancy, such as the home screen and dock, the drawer's tabs and folders, and app names.</p>
                 </details>
                 <details>
+                    <summary i18n-key="nebula-q-nova">Can I switch from Nova Launcher and keep my setup?</summary>
+                    <p><span i18n-key="nebula-q-nova-a">Yes, most of it. Make a backup in Nova Launcher, then open that file in Nebula. It brings over your pages, dock, folders, widgets and grid size, the app drawer's tabs and folders, app names, hidden apps and icon pack. Lawnchair and Smart Launcher backups work too. Widgets from other apps may need setting up again.</span> <a href="guide/#backup-import-what" hreflang="en" i18n-key="nebula-q-nova-link">What comes over from each launcher</a>.</p>
+                </details>
+                <details>
                     <summary i18n-key="nebula-q-a11y">Why does blur ask for the accessibility service?</summary>
                     <p i18n-key="nebula-q-a11y-a">Android does not let a launcher read your wallpaper. To blur it, Nebula takes one picture of the wallpaper through the accessibility service, with its own screen hidden, and keeps it on your phone. It reads no screen content and nothing you type. With blur off, only a few gestures need the service, such as locking the screen.</p>
                 </details>
@@ -663,7 +723,7 @@
     </main>
 
     <footer class="foot">
-        <p i18n-key="nebula-foot">Screens recorded on a Pixel 9 emulator in December 2026. The Theme preview on this page is a model built in the browser; the screenshot beside it is the app. Icon packs shown belong to their authors. Nova Launcher is a trademark of its owner, named here only to say where Supernova's idea came from.</p>
+        <p i18n-key="nebula-foot">Screens recorded on a Pixel 9 emulator in December 2026. The Theme preview on this page is a model built in the browser; the screenshot beside it is the app. Icon packs shown belong to their authors. Nova Launcher is a trademark of its owner, named here only to say where Supernova's idea came from and which backups Nebula can read.</p>
     </footer>
 
     <!-- Words that nebula.js puts in place itself: the hero's setups, the presets' lines and the preview's messages.

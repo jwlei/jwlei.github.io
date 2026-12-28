@@ -31,8 +31,9 @@
 // -----------------------------------------------------------------------------------
 // LANGUAGE
 // -----------------------------------------------------------------------------------
-// English is the default; Norwegian is ?lang=no. The HTML itself is written in Norwegian, so the text stays hidden
-// (class i18n-pending, set by the script in <head>) until the chosen language is in place.
+// English is the default, and the HTML itself is written in it; Norwegian is ?lang=no. For Norwegian the text stays
+// hidden (class i18n-pending, set by the script in <head>) until it is in place. A text changed in language/en.json is
+// changed in index.html too: tests/seo.test.cjs fails when they differ.
 const defaultLocale = 'en';
 const supportedLocales = ['en', 'no'];
 // The active locale
