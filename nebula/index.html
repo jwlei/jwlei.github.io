@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0A081C" />
-    <meta name="description" content="Find and launch your apps quickly, with a workflow that fits you best. Nebula is a private, open-source Android launcher that works and looks exactly the way you want. No internet permission." i18n-content="nebula-meta-description" />
+    <meta name="description" content="Organize and find your apps the way you want, with one hand if you like. Nebula is a private, open-source Android launcher that works and looks exactly the way you want. No internet permission." i18n-content="nebula-meta-description" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.jleiros.com/nebula/" />
     <meta property="og:title" content="Nebula Launcher for Android" />
-    <meta property="og:description" content="Works and looks exactly the way you want. A private, open-source Android launcher: find and launch your apps quickly, with a workflow that fits you best." i18n-content="nebula-og-description" />
+    <meta property="og:description" content="Works and looks exactly the way you want. A private, open-source Android launcher: organize your apps your way, find any of them quickly, and reach it all with one hand." i18n-content="nebula-og-description" />
     <meta property="og:image" content="https://www.jleiros.com/nebula/media/h_widgets.webp" />
     <title>Nebula Launcher for Android</title>
     <link rel="canonical" href="https://www.jleiros.com/nebula/" />
@@ -34,8 +34,10 @@
 <body>
     <nav class="rail" aria-label="On this page" i18n-aria-label="nebula-rail-label">
         <ol>
-            <li><a href="#works" i18n-key="nebula-rail-works">Workflow</a></li>
+            <li><a href="#works" i18n-key="nebula-rail-works">Organize</a></li>
             <li><a href="#find" i18n-key="nebula-rail-find">Finding apps</a></li>
+            <li><a href="#reach" i18n-key="nebula-rail-reach">One-handed</a></li>
+            <li><a href="#place" i18n-key="nebula-rail-place">Arranging</a></li>
             <li><a href="#looks" i18n-key="nebula-rail-looks">Presets</a></li>
             <li><a href="#material" i18n-key="nebula-rail-material">Material You</a></li>
             <li><a href="#yours" i18n-key="nebula-rail-yours">Every surface</a></li>
@@ -74,7 +76,7 @@
             <div class="hero-text">
                 <p class="product">Nebula Launcher for Android</p>
                 <h1 id="hero-title" i18n-key="nebula-hero-title">Works and looks exactly the way you want.</h1>
-                <p class="lede" i18n-key="nebula-hero-lede">Find and launch your apps quickly, with a workflow that fits you best: a dock inside the app drawer, one tap on a letter, the alphabet under your thumb, search that does more than find. Nebula is a private, open-source Android launcher, and every surface can look the way you want.</p>
+                <p class="lede" i18n-key="nebula-hero-lede">Organize your apps your way and find any of them quickly: tabs, folders and a dock inside the app drawer, one tap on a letter, the alphabet under your thumb. Put the bars, buttons and apps where one hand reaches them. Nebula is a private, open-source Android launcher, and every surface can look the way you want.</p>
                 <p class="cta">
                     <a class="button" href="#get" i18n-key="nebula-hero-get">Get Nebula</a>
                     <a class="button violet" href="guide/" hreflang="en" i18n-key="nebula-hero-guide">Read the guide</a>
@@ -102,7 +104,7 @@
             <a class="pillar" href="#works">
                 <span class="eyebrow" i18n-key="nebula-pillar-works-kick">Function</span>
                 <h2 i18n-key="nebula-pillar-works-title">Works the way you want</h2>
-                <p i18n-key="nebula-pillar-works-text">Find and launch apps fast, your way: a drawer dock, one-tap letters, search, gestures.</p>
+                <p i18n-key="nebula-pillar-works-text">Organize and find your apps your way, with everything placed for one hand or two.</p>
             </a>
             <a class="pillar" href="#looks">
                 <span class="eyebrow" i18n-key="nebula-pillar-looks-kick">Form</span>
@@ -119,8 +121,8 @@
         <section class="band" id="works" aria-labelledby="works-title">
             <div class="section-head">
                 <p class="eyebrow" i18n-key="nebula-works-kick">Your workflow</p>
-                <h2 id="works-title" i18n-key="nebula-works-title">Works the way you do</h2>
-                <p i18n-key="nebula-works-text">Start from how you reach for your apps, not from a fixed grid. Keep your everyday apps and folders in a dock inside the drawer, the same in every tab or one per tab, sort the rest your way, and find any app with one tap on its letter.</p>
+                <h2 id="works-title" i18n-key="nebula-works-title">Organize your apps the way you think of them</h2>
+                <p i18n-key="nebula-works-text">Sort them by name, by use or in an order you drag into place. Split them into tabs, gather them in folders, and keep the ones you open every day in a dock inside the drawer. The full list and your own tabs can work differently: letters to slide along in one, only the apps you picked in the other.</p>
             </div>
             <div class="shots">
                 <figure>
@@ -137,9 +139,22 @@
                     </video>
                     <figcaption i18n-key="nebula-works-add">Hold an app, Add to, Drawer dock. Remove it the same way, with Undo.</figcaption>
                 </figure>
+                <figure>
+                    <video data-auto controls muted loop playsinline preload="none" poster="media/split_tabs_poster.webp" width="540" height="1212" aria-label="Sliding along the letters in the All tab keeps one letter's apps bright and fades the rest, then the Everyday tab shows a few picked apps at the bottom, with no letters" i18n-aria-label="nebula-works-split-label">
+                        <source src="media/split_tabs.webm" type="video/webm" />
+                        <source src="media/split_tabs.mp4" type="video/mp4" />
+                    </video>
+                    <figcaption i18n-key="nebula-works-split">All apps from A to Z in one tab, a clean set of your own in the next.</figcaption>
+                </figure>
                 <figure><img loading="lazy" src="media/n_drawer_dock_tabs.webp" width="540" height="1212" alt="The Media tab of the app drawer with a dock of its own" i18n-alt="nebula-works-tabs-alt" /><figcaption i18n-key="nebula-works-tabs">One dock per tab: the Media tab has other apps in its dock.</figcaption></figure>
-                <figure><img loading="lazy" src="media/n_scroller_left.webp" width="540" height="1212" alt="The app drawer with its letter bar on the left edge" i18n-alt="nebula-works-left-alt" /><figcaption i18n-key="nebula-works-left">The alphabet bar on the left, for the other hand.</figcaption></figure>
                 <figure><img loading="lazy" src="media/n_color_order.webp" width="540" height="1212" alt="The app drawer in an order dragged by hand: red icons first, then yellow, green, blue and purple" i18n-alt="nebula-works-order-alt" /><figcaption i18n-key="nebula-works-order">Custom sort order: drag the apps into place. Here by color.</figcaption></figure>
+                <figure>
+                    <video data-auto controls muted loop playsinline preload="none" poster="media/organize_poster.webp" width="540" height="1212" aria-label="An app is dragged to another place in the order while the others make room, then another app is dragged onto a tab" i18n-aria-label="nebula-works-drag-label">
+                        <source src="media/organize.webm" type="video/webm" />
+                        <source src="media/organize.mp4" type="video/mp4" />
+                    </video>
+                    <figcaption i18n-key="nebula-works-drag">Drag an app to where it belongs, or onto a tab.</figcaption>
+                </figure>
             </div>
 
             <div class="sub" id="find">
@@ -185,6 +200,80 @@
                 </div>
                 <p class="beta" i18n-key="nebula-find-beta">The list and Search by index as home screens are in beta. Turn them on in Settings, Labs. Your grid waits where you left it.</p>
                 <p class="also" i18n-key="nebula-find-gestures">Gestures too: swipes, double tap, pinch and two fingers on the home screen, and five gestures on every icon, each with an action you pick.</p>
+            </div>
+
+            <div class="sub" id="reach">
+                <h3 i18n-key="nebula-reach-title">Everything within reach of one hand</h3>
+                <p i18n-key="nebula-reach-text">Phones grew, thumbs didn't. Every part you touch has a place you pick, so set Nebula up for your right hand, your left hand or both.</p>
+                <div class="shots">
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/one_hand_poster.webp" width="540" height="1212" aria-label="One hand at the bottom of the screen: the app drawer opens, a tab is tapped, the letters scroll the list and a folder opens from the drawer dock" i18n-aria-label="nebula-reach-hand-label">
+                            <source src="media/one_hand.webm" type="video/webm" />
+                            <source src="media/one_hand.mp4" type="video/mp4" />
+                        </video>
+                        <figcaption i18n-key="nebula-reach-hand">Search, tabs, buttons, dock and apps, all at the bottom.</figcaption>
+                    </figure>
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/one_hand_search_poster.webp" width="540" height="1212" aria-label="Typing in the search window above the keyboard, with the results growing up from the search bar" i18n-aria-label="nebula-reach-type-label">
+                            <source src="media/one_hand_search.webm" type="video/webm" />
+                            <source src="media/one_hand_search.mp4" type="video/mp4" />
+                        </video>
+                        <figcaption i18n-key="nebula-reach-type">The search window sits on the keyboard, and its results grow upward.</figcaption>
+                    </figure>
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/one_hand_left_poster.webp" width="540" height="1212" aria-label="Set up for the left hand: a thumb slides along the letters at the left edge, then taps the Search by index button at the left and a letter" i18n-aria-label="nebula-reach-left-label">
+                            <source src="media/one_hand_left.webm" type="video/webm" />
+                            <source src="media/one_hand_left.mp4" type="video/mp4" />
+                        </video>
+                        <figcaption i18n-key="nebula-reach-left">The same for the left hand: letters and buttons on the left.</figcaption>
+                    </figure>
+                    <figure><img loading="lazy" src="media/r_folder.webp" width="540" height="1212" alt="A home screen folder open at the bottom of the screen" i18n-alt="nebula-reach-folder-alt" /><figcaption i18n-key="nebula-reach-folder">A folder that always opens at the bottom.</figcaption></figure>
+                </div>
+                <ul class="details">
+                    <li><b i18n-key="nebula-reach-search">Search bar</b><span i18n-key="nebula-reach-search-text">At the bottom or the top of the app drawer. On the home screen also above the dock, or anywhere you drag it.</span></li>
+                    <li><b i18n-key="nebula-reach-tabs">Tab bar</b><span i18n-key="nebula-reach-tabs-text">At the bottom or the top, with the tabs to the left or in the center.</span></li>
+                    <li><b i18n-key="nebula-reach-grow">Apps from the bottom up</b><span i18n-key="nebula-reach-grow-text">When a tab holds only a few apps, they can stand at the bottom, by your thumb.</span></li>
+                    <li><b i18n-key="nebula-reach-results">Results from the bottom up</b><span i18n-key="nebula-reach-results-text">With the search bar at the bottom, the best result is right above it.</span></li>
+                    <li><b i18n-key="nebula-reach-letters">Letters on your side</b><span i18n-key="nebula-reach-letters-text">The alphabet bar on the left or the right. The apps of the letter you pick can stop at the bottom of the screen.</span></li>
+                    <li><b i18n-key="nebula-reach-buttons">Buttons on your side</b><span i18n-key="nebula-reach-buttons-text">The Sort and Search by index buttons go to the left or right of the tab bar or the search bar.</span></li>
+                    <li><b i18n-key="nebula-reach-window">Search above the keyboard</b><span i18n-key="nebula-reach-window-text">The search window sits on the keyboard and grows upward.</span></li>
+                    <li><b i18n-key="nebula-reach-folder">A folder that always opens at the bottom.</b><span i18n-key="nebula-reach-folder-text">Every folder can open at the bottom of the screen, wherever its icon is.</span></li>
+                </ul>
+            </div>
+
+            <div class="sub" id="place">
+                <h3 i18n-key="nebula-place-title">Placed exactly where you want it</h3>
+                <p i18n-key="nebula-place-text">The grid is a help, not a limit. Make icons and folders larger, snap widgets to steps down to an eighth of a cell, then nudge one the last bit with the arrows. While you drag, dots and lines show every place it can land.</p>
+                <div class="shots">
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/resize_poster.webp" width="540" height="1212" aria-label="A folder on the home screen is resized from one cell to two by two" i18n-aria-label="nebula-lay-resize-label">
+                            <source src="media/resize.webm" type="video/webm" />
+                            <source src="media/resize.mp4" type="video/mp4" />
+                        </video>
+                        <figcaption i18n-key="nebula-lay-resize">Icons and folders resize like widgets.</figcaption>
+                    </figure>
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/grid_drag_poster.webp" width="540" height="1212" aria-label="A widget is dragged over the home screen while dots, lines and a frame show where it will land" i18n-aria-label="nebula-place-grid-label">
+                            <source src="media/grid_drag.webm" type="video/webm" />
+                            <source src="media/grid_drag.mp4" type="video/mp4" />
+                        </video>
+                        <figcaption i18n-key="nebula-place-grid">Grid precision: widgets snap to steps as fine as you set.</figcaption>
+                    </figure>
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/fine_position_poster.webp" width="540" height="1212" aria-label="Fine positioning: tapping arrows moves a widget a tiny step at a time" i18n-aria-label="nebula-place-fine-label">
+                            <source src="media/fine_position.webm" type="video/webm" />
+                            <source src="media/fine_position.mp4" type="video/mp4" />
+                        </video>
+                        <figcaption i18n-key="nebula-place-fine">Fine positioning: a hundredth of a cell with each tap.</figcaption>
+                    </figure>
+                    <figure>
+                        <video data-auto controls muted loop playsinline preload="none" poster="media/widget_stack_poster.webp" width="540" height="1212" aria-label="A stack of three widgets, swiped through" i18n-aria-label="nebula-wid-stack-label">
+                            <source src="media/widget_stack.webm" type="video/webm" />
+                            <source src="media/widget_stack.mp4" type="video/mp4" />
+                        </video>
+                        <figcaption i18n-key="nebula-place-stack">Widget stacks: up to four in one spot, a swipe apart.</figcaption>
+                    </figure>
+                </div>
             </div>
         </section>
 
@@ -363,7 +452,7 @@
                 <div class="shots">
                     <figure><img loading="lazy" src="media/e_settings_search.webp" width="540" height="1212" alt="Settings search for icon, with switches and values in the results" i18n-alt="nebula-easy-search-alt" /><figcaption i18n-key="nebula-easy-search">Search finds the setting and lets you flip it in place.</figcaption></figure>
                     <figure><img loading="lazy" src="media/e_changed.webp" width="540" height="1212" alt="The Changed settings list" i18n-alt="nebula-easy-changed-alt" /><figcaption i18n-key="nebula-easy-changed">One list of everything you changed.</figcaption></figure>
-                    <figure><img loading="lazy" src="media/e_backups.webp" width="540" height="1212" alt="The Backup page with a list of automatic backups" i18n-alt="nebula-easy-backups-alt" /><figcaption i18n-key="nebula-easy-backups">An automatic backup before big changes.</figcaption></figure>
+                    <figure><img loading="lazy" src="media/r_backups.webp" width="540" height="1212" alt="The Automatic backups page: cards with a picture of each home screen and a list of what a restore would change" i18n-alt="nebula-easy-backups-alt" /><figcaption i18n-key="nebula-easy-backups">Every automatic backup shows its home screen and what a restore would change.</figcaption></figure>
                     <figure><img loading="lazy" src="media/theme_page_light.webp" width="540" height="1212" alt="The Theme page in light mode" i18n-alt="nebula-easy-light-alt" /><figcaption i18n-key="nebula-easy-light">And all of it in light mode.</figcaption></figure>
                 </div>
             </div>
@@ -485,6 +574,7 @@
             <nav class="chips" aria-label="Kind of feature" i18n-aria-label="nebula-chips-label">
                 <a href="features/#find" data-keep-lang i18n-key="nebula-g-find">Find your apps</a>
                 <a href="features/#drawer" data-keep-lang i18n-key="nebula-g-drawer">App drawer</a>
+                <a href="features/#reach" data-keep-lang i18n-key="nebula-g-reach">One-handed use</a>
                 <a href="features/#home" data-keep-lang i18n-key="nebula-g-home">Home screen and dock</a>
                 <a href="features/#folders" data-keep-lang i18n-key="nebula-g-folders">Folders</a>
                 <a href="features/#widgets" data-keep-lang i18n-key="nebula-g-widgets">Widgets</a>
