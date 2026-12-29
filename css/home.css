@@ -162,6 +162,8 @@ section > h2 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.75rem); }
 .card-open:focus-visible { outline: none; }
 /* Inside the card, because the card clips what overflows it. */
 .card-open:focus-visible::after { outline: 3px solid var(--tone); outline-offset: -3px; }
+/* A link on a card sits over the button that covers the card. */
+.card-links { position: relative; z-index: 2; margin-top: 0.75rem; }
 .card:hover .card-open { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 
 .lead .card-text { padding: clamp(1.5rem, 3vw, 2.5rem); }
