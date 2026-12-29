@@ -96,5 +96,10 @@ test("text reaches 7:1 on the page, on cards and on filled surfaces, and cards s
 
 test("everything that moves waits for prefers-reduced-motion: no-preference", () => {
     const still = css.replace(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/, "");
-    assert.doesNotMatch(still, /\b(transition|animation|scroll-behavior|translate|scale)(-[\w-]+)?:(?! 0 1\.25rem)/);
+    assert.doesNotMatch(still, /\b(transition|animation|scroll-behavior|translate|scale)(-[\w-]+)?:/);
+});
+
+test("a project window has no entrance animation that could play again after its picture has morphed", () => {
+    for (const [, body] of css.matchAll(/\.project-dialog[^{},]*\{([^{}]*)\}/g)) assert.doesNotMatch(body, /\banimation/);
+    assert.match(css, /\.vt \.project-dialog,\s*\.vt \.project-dialog::backdrop \{ transition: none; \}/);
 });
