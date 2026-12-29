@@ -1,0 +1,340 @@
+/*
+ * The home page: Nebula beside the name, then projects as tall covers, the way a game library shows its games.
+ * Every edge is sharp: tests/home.test.cjs fails on a rounded corner.
+ */
+:root {
+    color-scheme: dark;
+    --bg: #121214;
+    --raised: #26262b;   /* cards and windows */
+    --edge: #46464e;
+    --fill: #38383f;
+    --ink: #f2f1f4;
+    --soft: #c4c2ca;
+    --accent: #e3bd94;
+    --tone: var(--accent);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* One soft colour per main project, taken from its artwork. */
+.tone-nebula { --tone: #c3b0f5; }
+.tone-gen-center { --tone: #e8b08a; }
+.tone-playbridge { --tone: #eba9b4; }
+.tone-tycoon { --tone: #a5d3b6; }
+.tone-deepfield { --tone: #a6c9ec; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    scroll-padding-top: 2rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 "Instrument Sans", system-ui, sans-serif;
+    overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: 0.22em; }
+button { color: inherit; font: inherit; cursor: pointer; }
+main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--tone); outline-offset: 3px; }
+
+.wrap { max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    top: -6rem;
+    left: 1rem;
+    z-index: 20;
+    padding: 0.75rem 1.25rem;
+    background: var(--fill);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.skip-link:focus { top: 1rem; }
+
+/* ---------- name, position and links, with Nebula beside them ---------- */
+
+.intro { display: grid; gap: 1.25rem; padding-top: 1.25rem; }
+.me { display: flex; flex-direction: column; justify-content: space-between; gap: 2.25rem; padding-block: 1.5rem; }
+h1 { font-size: clamp(2.75rem, 2rem + 3vw, 4.75rem); letter-spacing: -0.035em; }
+.title { margin-top: 0.8rem; font-size: 1.5rem; font-weight: 600; }
+.job { margin-top: 0.25rem; color: var(--soft); }
+.employer { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink); font-weight: 600; white-space: nowrap; }
+.employer img { filter: saturate(0.7) brightness(0.9); }
+
+.profiles { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.me .profiles { margin-top: 1.4rem; }
+
+.profiles a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 1.15rem;
+    border: 1px solid var(--soft);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.profiles a:hover { background: var(--fill); text-decoration: underline; }
+
+.me-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+nav a { display: inline-flex; min-height: 2.75rem; align-items: center; color: var(--ink); font-weight: 500; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+.site-languages { display: flex; }
+
+.language-switcher {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.6rem;
+    border: 1px solid transparent;
+    background: none;
+    color: var(--soft);
+    font-weight: 600;
+}
+
+.language-switcher:hover { background: var(--fill); color: var(--ink); }
+.language-switcher[aria-pressed="true"] { border-color: var(--soft); color: var(--ink); }
+
+/* ---------- cards: the title's button covers the whole card ---------- */
+
+section { padding-top: clamp(3.5rem, 8vw, 6rem); }
+section > h2 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.75rem); }
+.section-intro { margin-top: 0.4rem; color: var(--soft); font-size: 1.125rem; }
+.cards { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
+
+.card {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    background: var(--raised);
+}
+
+.card:hover { border-color: var(--tone); }
+.card-picture { overflow: hidden; }
+.card-picture img { width: 100%; filter: saturate(0.9); object-fit: cover; }
+.dim .card-picture img { filter: saturate(0.6) brightness(0.55); }
+
+.card-text { display: flex; min-width: 0; flex: 1; flex-direction: column; padding: 1.25rem 1.35rem 1.4rem; }
+.card-text p { margin-top: 0.6rem; color: var(--soft); font-size: 1rem; }
+.card-text .kind { margin-top: 0.2rem; color: var(--tone); font-weight: 600; }
+.card h3 { font-size: 1.45rem; }
+
+.card-open { padding: 0; border: 0; background: none; letter-spacing: inherit; text-align: left; }
+.card-open::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card-open:focus-visible { outline: none; }
+/* Inside the card, because the card clips what overflows it. */
+.card-open:focus-visible::after { outline: 3px solid var(--tone); outline-offset: -3px; }
+.card:hover .card-open { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
+.lead .card-text { padding: clamp(1.5rem, 3vw, 2.5rem); }
+.lead h2 { margin-top: 0.3rem; font-size: clamp(2.1rem, 1.6rem + 1.8vw, 3.25rem); }
+.lead p:not(.kind) { margin-top: 0.8rem; font-size: 1.125rem; }
+.phones { display: flex; height: 21rem; justify-content: center; gap: 1rem; padding: 2rem 1.25rem 0; background: var(--fill); }
+.phones img { width: auto; min-width: 0; height: auto; align-self: flex-start; flex: 0 1 11.5rem; border: 4px solid #0f1013; }
+.phones img:nth-child(2) { margin-top: 2.5rem; }
+
+.covers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.cover .card-picture img { aspect-ratio: 4 / 5; }
+.cover .card-text { border-top: 3px solid var(--tone); }
+/* Where each artwork's subject sits once it is cut to a tall cover. */
+.tone-gen-center .card-picture img { object-position: 11% 50%; }
+.tone-playbridge .card-picture img { object-position: 100% 50%; }
+.tone-tycoon .card-picture img { object-position: 79% 50%; }
+.tone-deepfield .card-picture img { object-position: 46% 50%; }
+
+.smalls { gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+.small { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 1.1rem; padding: 1.25rem; }
+.small .card-picture { width: 4rem; height: 4rem; }
+.small .card-text { padding: 0; }
+.small h3 { font-size: 1.2rem; }
+.small p { margin-top: 0.3rem; }
+
+.wides { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.wide .card-picture img { aspect-ratio: 2 / 1; }
+#project-breachline .card-picture img { object-position: 68% 50%; }
+
+@media (max-width: 35.99rem) {
+    .cover .card-picture img { aspect-ratio: 16 / 10; }
+}
+
+@media (min-width: 62rem) {
+    .intro { min-height: 36rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 3rem; }
+    .lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .lead .card-text { justify-content: center; }
+    .lead .langs { margin-top: 0; }
+    .phones { height: auto; max-height: 40rem; padding: 3rem 1.5rem 0; }
+}
+
+/* ---------- languages in the code ---------- */
+
+/* Pushed to the card's lower edge, so the bars line up along a row of cards. */
+.langs { margin-top: auto; padding-top: 1.1rem; }
+.lang-bar { display: flex; height: 0.5rem; overflow: hidden; gap: 2px; background: var(--fill); }
+.lang-bar span { width: var(--w); min-width: 3px; background: var(--lc); }
+.lang-legend { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin-top: 0.5rem; color: var(--ink); font-size: 0.875rem; }
+.lang-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.lang-legend li::before { content: ""; width: 0.6rem; height: 0.6rem; background: var(--lc); }
+.lang-legend data { color: var(--soft); font-variant-numeric: tabular-nums; }
+
+/* ---------- project window ---------- */
+
+.project-dialog {
+    --pad: clamp(1.25rem, 4vw, 2.75rem);
+    width: min(67rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    overflow: hidden;   /* the body scrolls, so the close bar stays put below it */
+    border: 1px solid var(--soft);
+    background: var(--raised);
+    color: var(--ink);
+}
+
+.project-dialog[open] { display: flex; flex-direction: column; }
+.project-dialog::backdrop { background: rgb(8 8 10 / 0.8); }
+.dialog-body { position: relative; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
+
+.dialog-picture { height: clamp(10rem, 28vh, 18rem); overflow: hidden; background: var(--bg); }
+.dialog-picture :is(img, video) { width: 100%; height: 100%; object-fit: cover; }
+.dialog-picture.contain img { padding: 1.4rem; object-fit: contain; }
+.dialog-picture:has(video) { height: clamp(14rem, 45vh, 28rem); }
+.dialog-picture video { object-fit: contain; }
+
+.dialog-title { padding: 1.5rem var(--pad) 0; }
+.dialog-title h3 { margin-top: 0.3rem; font-size: clamp(1.8rem, 1.4rem + 2vw, 2.75rem); }
+.dialog-kicker { color: var(--tone); font-weight: 600; }
+.dialog-caption { padding: 0.6rem var(--pad) 0; color: var(--soft); font-size: 0.9375rem; }
+
+.dialog-close,
+.dialog-done { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--soft); background: var(--raised); font-weight: 600; }
+.dialog-close:hover,
+.dialog-done:hover { background: var(--fill); }
+.dialog-close { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 3; padding: 0; font-size: 1.4rem; line-height: 1; }
+.dialog-done { min-width: 9rem; padding: 0 1.4rem; }
+.dialog-foot { display: flex; flex-shrink: 0; justify-content: center; padding: 0.65rem 1rem calc(0.75rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--edge); }
+
+/* Screenshots share one height and keep their own width; a longer row scrolls sideways. */
+.dialog-shots {
+    --shot-height: clamp(10rem, 28vh, 15.5rem);
+    display: flex;
+    gap: 1rem;
+    padding: 1.4rem var(--pad) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--pad);
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--soft) transparent;
+    scrollbar-width: thin;
+}
+
+.dialog-shots-tall { --shot-height: clamp(15rem, 40vh, 22rem); }
+/* min-content: a long caption wraps under its picture instead of widening it. */
+.shot { width: min-content; flex: none; scroll-snap-align: start; }
+.shot a { display: block; cursor: zoom-in; }
+.shot img { width: auto; max-width: none; height: var(--shot-height); border: 1px solid var(--edge); }
+.shot a:hover img { border-color: var(--tone); }
+.shot figcaption { margin-top: 0.5rem; color: var(--soft); font-size: 0.875rem; line-height: 1.5; }
+
+.dialog-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 1.5rem var(--pad) 2.25rem; }
+.dialog-main { display: flex; min-width: 0; flex-direction: column; gap: 1rem; }
+/* The links come first, on screen as the window opens. */
+.dialog-main .project-links { order: -1; }
+.dialog-long, .dialog-stack, .dialog-credit { color: var(--soft); }
+.dialog-sub { font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; }
+.dialog-features { display: grid; gap: 0.6rem; padding-left: 1.2rem; color: var(--soft); list-style: square; }
+.dialog-features ::marker { color: var(--tone); }
+
+.project-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.project-links a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 1.15rem;
+    border: 1px solid var(--soft);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-links a:hover { background: var(--fill); text-decoration: underline; }
+.project-links a.project-play-link { border-color: var(--tone); background: var(--tone); color: var(--bg); }
+
+.dialog-side { display: flex; flex-direction: column; gap: 0.5rem; }
+.dialog-side .dialog-sub { margin-top: 1rem; }
+.dialog-side .lang-legend { margin-top: 0; }
+.meta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 1rem 1.25rem; }
+.meta-grid dt { color: var(--soft); font-size: 0.9375rem; }
+.meta-grid dd { font-weight: 600; }
+
+@media (min-width: 48rem) {
+    .dialog-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: 3rem; align-items: start; }
+}
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 2.5rem;
+    margin-top: clamp(3rem, 7vw, 5rem);
+    border-top: 1px solid var(--edge);
+    color: var(--soft);
+}
+
+footer > a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+
+/* ---------- motion: all of it, and only for those who have not asked for less ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .card { transition: border-color 0.3s, translate 0.35s var(--ease); }
+    .card-picture img { transition: scale 0.5s var(--ease), translate 0.5s var(--ease); }
+    .cover:is(:hover, :focus-within) { translate: 0 -0.4rem; }
+    :is(.cover, .wide):is(:hover, :focus-within) .card-picture img { scale: 1.04; }
+    .lead:is(:hover, :focus-within) .phones img:nth-child(2) { translate: 0 -1.5rem; }
+
+    .project-dialog[open] { animation: arrive 0.3s var(--ease); }
+    .project-dialog[open]::backdrop { animation: dim 0.3s; }
+    /* While the card's picture morphs into the window's, the window's own entrance is off so the two don't fight. */
+    .vt .project-dialog[open],
+    .vt .project-dialog[open]::backdrop { animation: none; }
+    ::view-transition-group(project-morph) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+
+@keyframes arrive { from { opacity: 0; translate: 0 1.25rem; } }
+@keyframes dim { from { opacity: 0; } }
+
+@media (forced-colors: active) {
+    .lang-bar span, .lang-legend li::before { forced-color-adjust: none; }
+    .language-switcher[aria-pressed="true"] { outline: 2px solid Highlight; }
+}
