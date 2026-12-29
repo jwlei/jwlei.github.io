@@ -1,6 +1,6 @@
 /*
  * The home page: Nebula beside the name, then projects as tall covers, the way a game library shows its games.
- * Every edge is sharp: tests/home.test.cjs fails on a rounded corner.
+ * Corners are only slightly rounded, in three sizes: tests/home.test.cjs fails on any other.
  */
 :root {
     color-scheme: dark;
@@ -12,7 +12,11 @@
     --soft: #c4c2ca;
     --accent: #e3bd94;
     --tone: var(--accent);
+    --radius: 8px;           /* cards and windows */
+    --radius-control: 6px;   /* buttons and pictures */
+    --radius-small: 2px;     /* language bars */
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --intro-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* One soft colour per main project, taken from its artwork. */
@@ -60,6 +64,7 @@ main:focus { outline: none; }
 }
 
 .skip-link {
+    border-radius: var(--radius-control);
     position: absolute;
     top: -6rem;
     left: 1rem;
@@ -72,20 +77,45 @@ main:focus { outline: none; }
 
 .skip-link:focus { top: 1rem; }
 
+/* ---------- top of the page: the sections, and the language in the corner ---------- */
+
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: 1.25rem; }
+.topbar ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.topbar a { display: inline-flex; min-height: 2.75rem; align-items: center; color: var(--ink); font-weight: 500; text-decoration: none; }
+.topbar a:hover { text-decoration: underline; }
+
+/* One control with two halves; the chosen language is the filled half. */
+.site-languages {
+    display: flex;
+    flex: none;
+    align-self: flex-start;
+    overflow: hidden;
+    border: 1px solid var(--soft);
+    border-radius: var(--radius-control);
+}
+
+.language-switcher { min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.75rem; border: 0; background: none; color: var(--ink); font-weight: 600; }
+.language-switcher:hover { background: var(--fill); }
+.language-switcher[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+/* Drawn inside, because the control clips what overflows it. */
+.language-switcher:focus-visible { outline-color: currentColor; outline-offset: -5px; }
+
 /* ---------- name, position and links, with Nebula beside them ---------- */
 
 .intro { display: grid; gap: 1.25rem; padding-top: 1.25rem; }
-.me { display: flex; flex-direction: column; justify-content: space-between; gap: 2.25rem; padding-block: 1.5rem; }
+.me { display: flex; flex-direction: column; justify-content: center; padding-block: 1.5rem; }
 h1 { font-size: clamp(2.75rem, 2rem + 3vw, 4.75rem); letter-spacing: -0.035em; }
 .title { margin-top: 0.8rem; font-size: 1.5rem; font-weight: 600; }
 .job { margin-top: 0.25rem; color: var(--soft); }
-.employer { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink); font-weight: 600; white-space: nowrap; }
-.employer img { filter: saturate(0.7) brightness(0.9); }
+/* The company has the line below the position. */
+.employer { display: flex; margin-top: 0.2rem; align-items: center; gap: 0.5rem; color: var(--ink); font-weight: 600; white-space: nowrap; }
+.employer img { border-radius: var(--radius-small); filter: saturate(0.7) brightness(0.9); }
 
 .profiles { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .me .profiles { margin-top: 1.4rem; }
 
 .profiles a {
+    border-radius: var(--radius-control);
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
@@ -99,26 +129,6 @@ h1 { font-size: clamp(2.75rem, 2rem + 3vw, 4.75rem); letter-spacing: -0.035em; }
 
 .profiles a:hover { background: var(--fill); text-decoration: underline; }
 
-.me-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-nav a { display: inline-flex; min-height: 2.75rem; align-items: center; color: var(--ink); font-weight: 500; text-decoration: none; }
-nav a:hover { text-decoration: underline; }
-
-.site-languages { display: flex; }
-
-.language-switcher {
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    padding: 0 0.6rem;
-    border: 1px solid transparent;
-    background: none;
-    color: var(--soft);
-    font-weight: 600;
-}
-
-.language-switcher:hover { background: var(--fill); color: var(--ink); }
-.language-switcher[aria-pressed="true"] { border-color: var(--soft); color: var(--ink); }
-
 /* ---------- cards: the title's button covers the whole card ---------- */
 
 section { padding-top: clamp(3.5rem, 8vw, 6rem); }
@@ -127,6 +137,7 @@ section > h2 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.75rem); }
 .cards { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
 
 .card {
+    border-radius: var(--radius);
     position: relative;
     display: flex;
     min-width: 0;
@@ -147,7 +158,7 @@ section > h2 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.75rem); }
 .card h3 { font-size: 1.45rem; }
 
 .card-open { padding: 0; border: 0; background: none; letter-spacing: inherit; text-align: left; }
-.card-open::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card-open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); z-index: 1; }
 .card-open:focus-visible { outline: none; }
 /* Inside the card, because the card clips what overflows it. */
 .card-open:focus-visible::after { outline: 3px solid var(--tone); outline-offset: -3px; }
@@ -157,7 +168,7 @@ section > h2 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.75rem); }
 .lead h2 { margin-top: 0.3rem; font-size: clamp(2.1rem, 1.6rem + 1.8vw, 3.25rem); }
 .lead p:not(.kind) { margin-top: 0.8rem; font-size: 1.125rem; }
 .phones { display: flex; height: 21rem; justify-content: center; gap: 1rem; padding: 2rem 1.25rem 0; background: var(--fill); }
-.phones img { width: auto; min-width: 0; height: auto; align-self: flex-start; flex: 0 1 11.5rem; border: 4px solid #0f1013; }
+.phones img { border-radius: var(--radius); width: auto; min-width: 0; height: auto; align-self: flex-start; flex: 0 1 11.5rem; border: 4px solid #0f1013; }
 .phones img:nth-child(2) { margin-top: 2.5rem; }
 
 .covers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
@@ -171,7 +182,7 @@ section > h2 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.75rem); }
 
 .smalls { gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
 .small { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 1.1rem; padding: 1.25rem; }
-.small .card-picture { width: 4rem; height: 4rem; }
+.small .card-picture { border-radius: var(--radius-control); width: 4rem; height: 4rem; }
 .small .card-text { padding: 0; }
 .small h3 { font-size: 1.2rem; }
 .small p { margin-top: 0.3rem; }
@@ -196,16 +207,17 @@ section > h2 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.75rem); }
 
 /* Pushed to the card's lower edge, so the bars line up along a row of cards. */
 .langs { margin-top: auto; padding-top: 1.1rem; }
-.lang-bar { display: flex; height: 0.5rem; overflow: hidden; gap: 2px; background: var(--fill); }
+.lang-bar { border-radius: var(--radius-small); display: flex; height: 0.5rem; overflow: hidden; gap: 2px; background: var(--fill); }
 .lang-bar span { width: var(--w); min-width: 3px; background: var(--lc); }
 .lang-legend { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin-top: 0.5rem; color: var(--ink); font-size: 0.875rem; }
 .lang-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
-.lang-legend li::before { content: ""; width: 0.6rem; height: 0.6rem; background: var(--lc); }
+.lang-legend li::before { border-radius: var(--radius-small); content: ""; width: 0.6rem; height: 0.6rem; background: var(--lc); }
 .lang-legend data { color: var(--soft); font-variant-numeric: tabular-nums; }
 
 /* ---------- project window ---------- */
 
 .project-dialog {
+    border-radius: var(--radius);
     --pad: clamp(1.25rem, 4vw, 2.75rem);
     width: min(67rem, calc(100% - 2rem));
     max-width: none;
@@ -233,7 +245,7 @@ section > h2 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.75rem); }
 .dialog-caption { padding: 0.6rem var(--pad) 0; color: var(--soft); font-size: 0.9375rem; }
 
 .dialog-close,
-.dialog-done { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--soft); background: var(--raised); font-weight: 600; }
+.dialog-done { border-radius: var(--radius-control); min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--soft); background: var(--raised); font-weight: 600; }
 .dialog-close:hover,
 .dialog-done:hover { background: var(--fill); }
 .dialog-close { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 3; padding: 0; font-size: 1.4rem; line-height: 1; }
@@ -257,8 +269,8 @@ section > h2 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.75rem); }
 .dialog-shots-tall { --shot-height: clamp(15rem, 40vh, 22rem); }
 /* min-content: a long caption wraps under its picture instead of widening it. */
 .shot { width: min-content; flex: none; scroll-snap-align: start; }
-.shot a { display: block; cursor: zoom-in; }
-.shot img { width: auto; max-width: none; height: var(--shot-height); border: 1px solid var(--edge); }
+.shot a { border-radius: var(--radius-control); display: block; cursor: zoom-in; }
+.shot img { border-radius: var(--radius-control); width: auto; max-width: none; height: var(--shot-height); border: 1px solid var(--edge); }
 .shot a:hover img { border-color: var(--tone); }
 .shot figcaption { margin-top: 0.5rem; color: var(--soft); font-size: 0.875rem; line-height: 1.5; }
 
@@ -274,6 +286,7 @@ section > h2 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.75rem); }
 .project-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 .project-links a {
+    border-radius: var(--radius-control);
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
@@ -323,6 +336,24 @@ footer > a { display: inline-flex; min-height: 2.75rem; align-items: center; }
     :is(.cover, .wide):is(:hover, :focus-within) .card-picture img { scale: 1.04; }
     .lead:is(:hover, :focus-within) .phones img:nth-child(2) { translate: 0 -1.5rem; }
 
+    /* Loading: the name comes up first and catches the light once, the lines follow, then Nebula and its screens. */
+    .me > * { animation: intro-rise 800ms var(--intro-ease) backwards; }
+    .me > h1 {
+        animation: intro-focus 1000ms var(--intro-ease) 80ms backwards, intro-sheen 1600ms ease-in-out 700ms both;
+        background: linear-gradient(105deg, var(--ink) 42%, #ffe2b0 50%, var(--ink) 58%) 100% 0 / 260% 100% no-repeat;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .me > .title { animation-delay: 260ms; }
+    .me > .job { animation-delay: 380ms; }
+    .me > .profiles { animation-delay: 580ms; }
+    .lead { animation: intro-rise 1100ms var(--intro-ease) 300ms backwards; }
+    .phones img { animation: intro-rise 1100ms var(--intro-ease) 420ms backwards; }
+    .phones img:nth-child(2) { animation-delay: 500ms; }
+    .phones img:nth-child(3) { animation-delay: 580ms; }
+    .topbar { animation: intro-drop 700ms var(--intro-ease) 900ms backwards; }
+
     .project-dialog[open] { animation: arrive 0.3s var(--ease); }
     .project-dialog[open]::backdrop { animation: dim 0.3s; }
     /* While the card's picture morphs into the window's, the window's own entrance is off so the two don't fight. */
@@ -331,10 +362,16 @@ footer > a { display: inline-flex; min-height: 2.75rem; align-items: center; }
     ::view-transition-group(project-morph) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
 }
 
+/* Entrances move only opacity and transform, which the browser animates off the busy main thread. */
+@keyframes intro-rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes intro-focus { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+@keyframes intro-drop { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes intro-sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @keyframes arrive { from { opacity: 0; translate: 0 1.25rem; } }
 @keyframes dim { from { opacity: 0; } }
 
 @media (forced-colors: active) {
+    .me > h1 { background: none; -webkit-text-fill-color: currentColor; }
     .lang-bar span, .lang-legend li::before { forced-color-adjust: none; }
-    .language-switcher[aria-pressed="true"] { outline: 2px solid Highlight; }
+    .language-switcher[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -4px; }
 }

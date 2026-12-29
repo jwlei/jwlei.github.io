@@ -30,10 +30,22 @@ test("every card shows its language bar and opens its own window", () => {
     }
 });
 
-test("every edge is sharp", () => assert.doesNotMatch(css + markup, /border-radius|clip-path: *circle/));
+test("corners are slightly rounded: one of three small sizes, never a pill or a circle", () => {
+    const sizes = [...css.matchAll(/--radius[\w-]*: (\d+)px/g)].map((match) => Number(match[1]));
+    assert.equal(sizes.length, 3);
+    for (const size of sizes) assert.ok(size >= 2 && size <= 10, `${size}px`);
+    for (const [, value] of css.matchAll(/border-radius: ([^;]+);/g)) assert.match(value, /^var\(--radius(-control|-small)?\)$/);
+    assert.doesNotMatch(markup, /border-radius/);
+});
+
+test("the language switch is in the top bar, with one language chosen", () => {
+    const bar = markup.match(/<header class="topbar[\s\S]*?<\/header>/)[0];
+    assert.equal(bar.split('class="language-switcher"').length, 3);
+    assert.equal(bar.split('aria-pressed="true"').length, 2);
+});
 
 test("the hero has name, title, position with logo, GitHub and LinkedIn, and no CV", () => {
-    const hero = markup.slice(0, markup.indexOf("<nav"));
+    const hero = markup.slice(markup.indexOf('<div class="me">'), markup.indexOf("<article"));
     for (const part of ["<h1", "job-title", "employer-5-job", "hansen.png", "github.com/jwlei", "linkedin.com/in/jleiros"]) assert.ok(hero.includes(part), part);
     assert.doesNotMatch(html + script, /\bCV\b|cv_/);
 });
@@ -78,6 +90,7 @@ test("text reaches 7:1 on the page, on cards and on filled surfaces, and cards s
         for (const text of [colour.ink, colour.soft, colour.accent, ...tones]) assert.ok(ratio(text, surface) >= 7, `${text} on ${surface}`);
     }
     assert.ok(ratio(colour.ink, colour.fill) >= 7);
+    assert.ok(ratio(colour.bg, colour.accent) >= 7);
     assert.ok(ratio(colour.raised, colour.bg) >= 1.2);
 });
 
