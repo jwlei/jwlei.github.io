@@ -6,9 +6,9 @@
 // What changes with each release. The release skill updates these lines and
 // every element marked data-fact in the pages, so they always agree.
 const FACTS = {
-    version: "0.3.6.2",
-    apkMb: "9.0",
-    languages: ["English", "German", "Greek", "Spanish", "French", "Italian", "Japanese", "Norwegian", "Polish", "Portuguese (Brazil)", "Russian", "Turkish", "Chinese (Simplified)"]
+    version: "0.5.0",
+    apkMb: "10.3",
+    languages: ["English", "Czech", "German", "Greek", "Spanish", "French", "Hungarian", "Italian", "Japanese", "Norwegian", "Dutch", "Polish", "Portuguese (Brazil)", "Russian", "Turkish", "Chinese (Simplified)", "Chinese (Traditional)"]
 };
 
 // The hero's phone: six setups that differ in wallpaper, layout and icons.

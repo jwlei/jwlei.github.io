@@ -77,7 +77,7 @@
 
     <main>
         <section class="features-hero" id="top" aria-labelledby="features-title">
-            <p class="product">Nebula Launcher <span data-fact="version">0.3.6.2</span></p>
+            <p class="product">Nebula Launcher <span data-fact="version">0.5.0</span></p>
             <h1 id="features-title" i18n-key="nebula-features-title">Everything Nebula Launcher can do</h1>
             <p class="lede" i18n-key="nebula-features-text">The full list, in plain words. For how each one works and where to find it, there is a guide.</p>
             <nav class="chips" aria-label="Kind of feature" i18n-aria-label="nebula-chips-label">
@@ -111,8 +111,11 @@
                     <li><b i18n-key="nebula-f-acts">Quick actions in search</b><span i18n-key="nebula-f-acts-text">Type to set a timer or an alarm, create an event or open a web address. Type a phone number to call it or send it a message.</span></li>
                     <li><b i18n-key="nebula-f-chat">Message people from search</b><span i18n-key="nebula-f-chat-text">Find a contact and open a chat with them in WhatsApp, Signal and similar apps.</span></li>
                     <li><b i18n-key="nebula-f-topcard">Top result card</b><span i18n-key="nebula-f-topcard-text">The best match gets a larger card, with quick ways into the app. You can turn it off.</span></li>
-                    <li><b i18n-key="nebula-f-sound">Search by sound</b><span i18n-key="nebula-f-sound-text">Apps with Chinese and Japanese names are found when you type how the name sounds.</span></li>
+                    <li><b i18n-key="nebula-f-behind">Calmer background while searching</b><span i18n-key="nebula-f-behind-text">Darken or blur the home screen behind the search window, so that the results are easier to read.</span></li>
+                    <li><b i18n-key="nebula-f-sound">Search by sound</b><span i18n-key="nebula-f-sound-text">Apps with Chinese and Japanese names are found when you type how the name sounds. Japanese names are also found by kana, kanji reading or romaji.</span></li>
                     <li><b i18n-key="nebula-f-weboff">Search without the web</b><span i18n-key="nebula-f-weboff-text">Turn off web results, so that search only shows what is on your phone.</span></li>
+                    <li><b i18n-key="nebula-f-websites">Search any website</b><span i18n-key="nebula-f-websites-text">Add the address of a site, and search it straight from Nebula's search.</span></li>
+                    <li><b i18n-key="nebula-f-lens">Google Lens button</b><span i18n-key="nebula-f-lens-text">Add a button to a search bar that opens Google Lens, the search that uses your camera. It needs the Google app.</span></li>
                 </ul>
             </div>
         </section>
@@ -125,14 +128,18 @@
             <div class="group-in">
                 <figure class="group-shot"><img loading="lazy" src="../media/n_drawer_dock_tabs.webp" width="540" height="1212" alt="The Media tab of the app drawer with a dock of its own" i18n-alt="nebula-g-drawer-alt" /></figure>
                 <ul class="feat">
-                    <li><b i18n-key="nebula-f-drawer">App drawer layout</b><span i18n-key="nebula-f-drawer-text">Show your apps in a grid, a list or on pages. Sort them by name, group them by letter or drag them into your own order. Gather them in folders and tabs, and hold an app over a tab to move it there.</span></li>
+                    <li><b i18n-key="nebula-f-drawer">App drawer layout</b><span i18n-key="nebula-f-drawer-text">Show your apps in a grid, a list or on pages. Sort them by name, group them by letter or drag them into your own order, also on pages. Gather them in folders and tabs, and hold an app over a tab to move it there.</span></li>
+                    <li><b i18n-key="nebula-f-arrange">Arrange the app drawer</b><span i18n-key="nebula-f-arrange-text">Drag the search bar, tab bar, apps and dock into the order you want in a list. A preview shows how it will look.</span></li>
                     <li><b i18n-key="nebula-f-ddock">Drawer dock</b><span i18n-key="nebula-f-ddock-text">Keep the apps you use most in a row at the bottom of the app drawer. It can be the same in every tab, or different in each.</span></li>
                     <li><b i18n-key="nebula-f-tabrows">Tabs in several rows</b><span i18n-key="nebula-f-tabrows-text">If you have many tabs in the app drawer, they can stand in several rows, so you see them all without scrolling.</span></li>
+                    <li><b i18n-key="nebula-f-tabmark">See which tab is open</b><span i18n-key="nebula-f-tabmark-text">Mark the open tab with a line above or below it, a dot, an outline or a background.</span></li>
                     <li><b i18n-key="nebula-f-taborder">Different settings for the All tab</b><span i18n-key="nebula-f-taborder-text">The All tab can be a full A to Z list with letters to slide along, while your own tabs show only the apps you picked, in your own order.</span></li>
+                    <li><b i18n-key="nebula-f-smart">Smart folders and tabs</b><span i18n-key="nebula-f-smart-text">Nebula can sort your apps by kind, such as Games or Shopping, into folders or tabs. You see what it would make before you choose the kinds you want.</span></li>
                     <li><b i18n-key="nebula-f-fade">Keep the picked letter in focus</b><span i18n-key="nebula-f-fade-text">As you slide along the letters, the apps under the one you pick stay bright while the others fade.</span></li>
-                    <li><b i18n-key="nebula-f-newapps">A place for new apps</b><span i18n-key="nebula-f-newapps-text">New apps can wait in a tab named New until you move them, or go straight to a tab you pick.</span></li>
-                    <li><b i18n-key="nebula-f-remember">Remembers your place</b><span i18n-key="nebula-f-remember-text">The app drawer can open where you left it, on the same tab and at the same place in the list.</span></li>
-                    <li><b i18n-key="nebula-f-toprow">Recent apps on top</b><span i18n-key="nebula-f-toprow-text">The apps you opened last can stand at the top of the app drawer, in up to five rows.</span></li>
+                    <li><b i18n-key="nebula-f-newapps">A place for new apps</b><span i18n-key="nebula-f-newapps-text">New apps can wait in a tab named New until you move them, or go straight to a tab you pick. With Notification badges on, a dot marks each one until you open it.</span></li>
+                    <li><b i18n-key="nebula-f-dshort">Shortcuts in the drawer</b><span i18n-key="nebula-f-dshort-text">When you add a shortcut from another app, such as a website from your browser, choose if it goes on the home screen or in the app drawer.</span></li>
+                    <li><b i18n-key="nebula-f-remember">Remembers your place</b><span i18n-key="nebula-f-remember-text">The app drawer can open where you left it, on the same tab and at the same place in the list. The phone's Home button can also take you from an app back to the drawer you opened it from.</span></li>
+                    <li><b i18n-key="nebula-f-toprow">Favorites row</b><span i18n-key="nebula-f-toprow-text">Pin the apps you use most in a row at the top or bottom of the app drawer, followed by the apps you opened last. It can have up to five rows, and be the same in every tab or different in each.</span></li>
                     <li><b i18n-key="nebula-f-dim">Wallpaper dim</b><span i18n-key="nebula-f-dim-text">Choose how dark the wallpaper gets behind the app drawer, from not at all to black.</span></li>
                 </ul>
             </div>
@@ -146,8 +153,8 @@
             <div class="group-in">
                 <figure class="group-shot"><img loading="lazy" src="../media/r_reach.webp" width="540" height="1212" alt="The app drawer with its search bar, tabs, buttons and dock at the bottom and the letters on the right" i18n-alt="nebula-g-reach-alt" /></figure>
                 <ul class="feat">
-                    <li><b i18n-key="nebula-reach-search">Search bar</b><span i18n-key="nebula-reach-search-text">At the top or the bottom of the app drawer. On the home screen it can also stand above the dock, or anywhere you drag it.</span></li>
-                    <li><b i18n-key="nebula-reach-tabs">Tab bar</b><span i18n-key="nebula-reach-tabs-text">At the bottom or the top, with the tabs to the left or in the center.</span></li>
+                    <li><b i18n-key="nebula-reach-search">Search bar</b><span i18n-key="nebula-reach-search-text">At the top or the bottom of the app drawer. On the home screen it can be at the top, above or below the dock, or anywhere you drag it.</span></li>
+                    <li><b i18n-key="nebula-reach-tabs">Tab bar</b><span i18n-key="nebula-reach-tabs-text">Above or below your apps, with the tabs to the left or in the center.</span></li>
                     <li><b i18n-key="nebula-reach-grow">Apps from the bottom up</b><span i18n-key="nebula-reach-grow-text">When a tab holds only a few apps, they can stand at the bottom, by your thumb.</span></li>
                     <li><b i18n-key="nebula-reach-results">Results from the bottom up</b><span i18n-key="nebula-reach-results-text">With the search bar at the bottom, the best result is right above it.</span></li>
                     <li><b i18n-key="nebula-reach-letters">Letters on your side</b><span i18n-key="nebula-reach-letters-text">The letters stand on the left or the right. When you pick one, its apps can stop at the bottom of the screen, close to your thumb.</span></li>
@@ -166,13 +173,20 @@
             <div class="group-in">
                 <figure class="group-shot"><img loading="lazy" src="../media/r_resized.webp" width="540" height="1212" alt="Home screen with folders and apps in several sizes beside a clock and a battery widget" i18n-alt="nebula-g-home-alt" /></figure>
                 <ul class="feat">
-                    <li><b i18n-key="nebula-f-grid">Home screen grid</b><span i18n-key="nebula-f-grid-text">Choose how many apps fit on a page, and fill your pages with apps, folders and widgets. The search bar can be at the top, at the bottom or turned off.</span></li>
-                    <li><b i18n-key="nebula-f-dock">Dock of three rows</b><span i18n-key="nebula-f-dock-text">The dock is the row of apps at the bottom that stays put when you turn the page. It can have up to three rows, and be round like a pill, rounded or square.</span></li>
+                    <li><b i18n-key="nebula-f-grid">Home screen grid</b><span i18n-key="nebula-f-grid-text">Choose how many apps fit on a page, and fill your pages with apps, folders and widgets.</span></li>
+                    <li><b i18n-key="nebula-f-harrange">Arrange the home screen</b><span i18n-key="nebula-f-harrange-text">Drag the search bar, your apps and the dock into the order you want in a list. A preview shows your own screen. You can also turn the search bar off.</span></li>
+                    <li><b i18n-key="nebula-f-spacing">Space between things</b><span i18n-key="nebula-f-spacing-text">Set the space around your icons, the search bar, the tab bar and the dock, with a slider for each and a preview of the whole screen.</span></li>
+                    <li><b i18n-key="nebula-f-dock">Dock of five rows</b><span i18n-key="nebula-f-dock-text">The dock is the row of apps at the bottom that stays put when you turn the page. It can have up to five rows, and be round like a pill, rounded or square. You set its width, its height and the space between its rows.</span></li>
+                    <li><b i18n-key="nebula-f-expdock">Expandable dock</b><span i18n-key="nebula-f-expdock-text">Keep one row of apps in sight, and swipe up on the dock to see the rest. Swipe down to fold it again.</span></li>
+                    <li><b i18n-key="nebula-f-dockwidgets">Widgets in the dock</b><span i18n-key="nebula-f-dockwidgets-text">Widgets can stand next to the apps and folders in your dock.</span></li>
                     <li><b i18n-key="nebula-f-resize">Resizable icons and folders</b><span i18n-key="nebula-f-resize-text">Hold an app or a folder on the home screen and tap Resize to make it wide, tall or large. It can have a background too.</span></li>
                     <li><b i18n-key="nebula-f-draggrid">See where it will land</b><span i18n-key="nebula-f-draggrid-text">While you drag, dots, lines and a frame show every free place, and where your app, folder or widget will end up.</span></li>
+                    <li><b i18n-key="nebula-f-overlap">Things on top of each other</b><span i18n-key="nebula-f-overlap-text">Let a clock lie over the corner of a photo, for example. The setting is named Let items overlap.</span></li>
                     <li><b i18n-key="nebula-f-freebar">Search bar anywhere</b><span i18n-key="nebula-f-freebar-text">Place the search bar freely on a page, then move and resize it like a widget.</span></li>
+                    <li><b i18n-key="nebula-f-barsize">Thinner or taller search bars</b><span i18n-key="nebula-f-barsize-text">Set the width and height of the search bar on the home screen, and of the one in the app drawer.</span></li>
                     <li><b i18n-key="nebula-f-overview">Page overview</b><span i18n-key="nebula-f-overview-text">Pinch the home screen to see all your pages at once, and drag a page to move it.</span></li>
                     <li><b i18n-key="nebula-f-editmode">Edit mode your way</b><span i18n-key="nebula-f-editmode-text">Edit mode is what you see when you hold an empty spot. Change the order of its buttons, and hide the ones and the names you don't need.</span></li>
+                    <li><b i18n-key="nebula-f-lock">Lock home and drawer</b><span i18n-key="nebula-f-lock-text">Keep yourself from moving things by accident. If you unlock the home screen or the app drawer to change something, it can lock itself again when you leave Nebula.</span></li>
                     <li><b i18n-key="nebula-f-pages">Tidy pages</b><span i18n-key="nebula-f-pages-text">Nebula can remove empty pages by itself. Among the dots that show which page you are on, a small house can mark your home page.</span></li>
                     <li><b i18n-key="nebula-f-feed">Feed and cards</b><span i18n-key="nebula-f-feed-text">The feed is an extra page to the left of your first home page. Fill it with cards for your calendar, contacts, music and widgets.</span></li>
                     <li><b><span i18n-key="nebula-f-styles">Launcher styles</span><em i18n-key="nebula-beta">Beta</em></b><span i18n-key="nebula-f-styles-text">Use a list of all your apps from A to Z, or a grid of letters, as your home screen. Beta means that it is still being tried out. You can go back to your usual home screen at any time.</span></li>
@@ -189,12 +203,13 @@
             <div class="group-in">
                 <figure class="group-shot"><img loading="lazy" src="../guide/media/g_widgets_open_folder.webp" width="540" height="1212" alt="A folder that stays open on the home screen, with eight apps" i18n-alt="nebula-g-folders-alt" /></figure>
                 <ul class="feat">
-                    <li><b i18n-key="nebula-f-folders">Folders</b><span i18n-key="nebula-f-folders-text">A folder can open as a small window or fill the whole screen. Choose its colors, how many apps stand side by side and where its name is, and darken or blur what is behind it.</span></li>
+                    <li><b i18n-key="nebula-f-folders">Folders</b><span i18n-key="nebula-f-folders-text">A folder can open as a small window or fill the whole screen. Choose its colors, how many apps stand side by side and where its name is. It can scroll or turn pages, up and down or sideways, and what is behind it can be darker or blurred.</span></li>
+                    <li><b i18n-key="nebula-f-fmore">See that there is more</b><span i18n-key="nebula-f-fmore-text">A soft edge, an arrow, a scrollbar or dots can show that an open folder has more apps than you see.</span></li>
                     <li><b i18n-key="nebula-f-foldericon">Looks for folder icons</b><span i18n-key="nebula-f-foldericon-text">Choose how the small apps in a folder's icon are arranged, how big they are, and if they have a background. Do it for all folders or for one.</span></li>
                     <li><b i18n-key="nebula-f-swipe">Swipe to open folders</b><span i18n-key="nebula-f-swipe-text">Tap a folder to open its first app, and swipe up on it to see the rest.</span></li>
                     <li><b i18n-key="nebula-f-folderg">Double tap to open folders</b><span i18n-key="nebula-f-folderg-text">Tap a folder to open its first app, and double tap it to open the folder.</span></li>
                     <li><b i18n-key="nebula-f-addfolder">Folders from the menu</b><span i18n-key="nebula-f-addfolder-text">Hold an app to make a new folder with it, or to put it in a folder you have. No dragging needed.</span></li>
-                    <li><b i18n-key="nebula-f-openfolder">Open folder widget</b><span i18n-key="nebula-f-openfolder-text">A folder that stays open on the home screen, so its apps are always one tap away.</span></li>
+                    <li><b i18n-key="nebula-f-openfolder">Open folder widget</b><span i18n-key="nebula-f-openfolder-text">A folder that stays open on the home screen, so its apps are always one tap away. Choose its size, its icons and names, and how it scrolls.</span></li>
                 </ul>
             </div>
         </section>
@@ -207,7 +222,7 @@
             <div class="group-in">
                 <figure class="group-shot"><img loading="lazy" src="../media/h_widgets.webp" width="540" height="1212" alt="Home screen with Clock, Battery and At a glance widgets on panels that match the dock" i18n-alt="nebula-g-widgets-alt" /></figure>
                 <ul class="feat">
-                    <li><b i18n-key="nebula-f-widgets">Nebula's widgets</b><span i18n-key="nebula-f-widgets-text">Clock, Clock line, Calendar, Media player, Battery, At a glance, Photo frame, Screen time, Open folder and a blurred background panel.</span></li>
+                    <li><b i18n-key="nebula-f-widgets">Nebula's widgets</b><span i18n-key="nebula-f-widgets-text">Clock, Clock line, Calendar, Media player, Battery, At a glance, Photo frame, Screen time, Open folder and Background panel, a plain panel that can blur the wallpaper behind other widgets.</span></li>
                     <li><b i18n-key="nebula-f-stacks">Widget stacks</b><span i18n-key="nebula-f-stacks-text">Put up to four widgets in the same spot, and swipe to see the next one.</span></li>
                     <li><b i18n-key="nebula-f-wstyle">Widget style</b><span i18n-key="nebula-f-wstyle-text">Give all your widgets the same look, or each one a different one: color, blur, corners, border, shadow and size. You see it on your own wallpaper.</span></li>
                     <li><b i18n-key="nebula-f-clock">Clock widget</b><span i18n-key="nebula-f-clock-text">Choose the clock's font, size and color, and where the text stands. It can also take its colors from your wallpaper.</span></li>
@@ -228,6 +243,8 @@
                     <li><b i18n-key="nebula-f-icong">Icon gestures</b><span i18n-key="nebula-f-icong-text">An icon can do more than open its app. Swipe up on your phone icon to call a friend, for example.</span></li>
                     <li><b i18n-key="nebula-f-actions">What a gesture can do</b><span i18n-key="nebula-f-actions-text">Open an app, search, your notifications or the camera, lock the screen, take a screenshot, or control the flashlight, music and volume.</span></li>
                     <li><b i18n-key="nebula-f-tasker">Automation apps</b><span i18n-key="nebula-f-tasker-text">Apps such as Tasker, which do things on your phone by themselves, can open Nebula's search, app drawer, feed or quick settings.</span></li>
+                    <li><b i18n-key="nebula-f-menu">Long-press menu of your choice</b><span i18n-key="nebula-f-menu-text">This is the menu that opens when you hold an app. Pick what is in it, separately for the home screen and the app drawer. It can also open the rest of an app's shortcuts.</span></li>
+                    <li><b i18n-key="nebula-f-menunotes">Notifications in the menu</b><span i18n-key="nebula-f-menunotes-text">Hold an app to see its notifications, or hold a folder to see those of all the apps in it.</span></li>
                 </ul>
             </div>
         </section>
@@ -244,7 +261,9 @@
                     <li><b i18n-key="nebula-f-themes">My themes</b><span i18n-key="nebula-f-themes-text">Save your look under a name, try something else, and go back with a tap. You can share a theme as a file.</span></li>
                     <li><b i18n-key="nebula-f-material">Material You</b><span i18n-key="nebula-f-material-text">The whole launcher and Nebula's widgets can take your phone's own colors, which follow your wallpaper. Or pick any color.</span></li>
                     <li><b i18n-key="nebula-f-picker">Color picker</b><span i18n-key="nebula-f-picker-text">Pick any color, make it see-through, or let it fade between two colors from your wallpaper.</span></li>
-                    <li><b i18n-key="nebula-f-blur">Blur where you want it</b><span i18n-key="nebula-f-blur-text">Blur what is behind the dock, app drawer, folders, menus, search bars and feed, as much as you like for each. Needs Nebula's accessibility service, an Android permission.</span></li>
+                    <li><b i18n-key="nebula-f-blur">Blur where you want it</b><span i18n-key="nebula-f-blur-text">Blur what is behind the dock, app drawer, folders, menus, search bars and feed, as much as you like for each. Nebula takes one picture of your wallpaper for it, and Android asks you first.</span></li>
+                    <li><b i18n-key="nebula-f-wallpaper">Wallpaper from your albums</b><span i18n-key="nebula-f-wallpaper-text">Pick a photo from your albums as wallpaper, straight from Nebula.</span></li>
+                    <li><b i18n-key="nebula-f-edges">Darker screen edges</b><span i18n-key="nebula-f-edges-text">Make the clock and the navigation buttons easier to read on a light wallpaper, by darkening the top of the screen, the bottom or both.</span></li>
                     <li><b i18n-key="nebula-f-glass">Glass</b><span i18n-key="nebula-f-glass-text">Icons, folders and search bars can look like clear or frosted glass.</span></li>
                     <li><b i18n-key="nebula-f-shadow">Shadows your way</b><span i18n-key="nebula-f-shadow-text">The dock, search bars, menus and widgets can cast a shadow. Choose its color, how strong it is and where it falls.</span></li>
                     <li><b i18n-key="nebula-f-shape">Borders and corners</b><span i18n-key="nebula-f-shape-text">Give each part of the screen a border and rounder or sharper corners, and choose how much space is around it.</span></li>
@@ -283,10 +302,10 @@
             <div class="group-in">
                 <figure class="group-shot"><img loading="lazy" src="../media/e_settings_search.webp" width="540" height="1212" alt="Settings search, with switches and values in the results" i18n-alt="nebula-g-easy-alt" /></figure>
                 <ul class="feat">
-                    <li><b i18n-key="nebula-f-previews">Live previews</b><span i18n-key="nebula-f-previews-text">As you change a setting, a picture shows what it does on your own wallpaper.</span></li>
+                    <li><b i18n-key="nebula-f-previews">Live previews</b><span i18n-key="nebula-f-previews-text">As you change a setting, a picture shows what it does on your own wallpaper. When you drag a slider, it marks the size or space you are changing.</span></li>
                     <li><b i18n-key="nebula-f-fold">Make the preview smaller or larger</b><span i18n-key="nebula-f-fold-text">Fold the preview away when you need the room, or tap it to see it larger.</span></li>
-                    <li><b i18n-key="nebula-f-undo">Undo and reset</b><span i18n-key="nebula-f-undo-text">Take back a change with one tap, or set a whole page back to how it was from the start.</span></li>
-                    <li><b i18n-key="nebula-f-ssearch">Settings search</b><span i18n-key="nebula-f-ssearch-text">Search for what you want to do, such as "make icons bigger". There is also a list of everything you have changed.</span></li>
+                    <li><b i18n-key="nebula-f-undo">Undo and reset</b><span i18n-key="nebula-f-undo-text">Take back a change with one tap, reset a single setting, or set a whole page back to how it was from the start.</span></li>
+                    <li><b i18n-key="nebula-f-ssearch">Settings search</b><span i18n-key="nebula-f-ssearch-text">Search for what you want to do, such as "make icons bigger". There is also a list of everything you have changed, where you can hold a row to reset it.</span></li>
                     <li><b i18n-key="nebula-f-firstrun">Six-tap setup</b><span i18n-key="nebula-f-firstrun-text">Choose a look, color, icon shape, material, grid and app names, and your home screen is ready. You can do it again later.</span></li>
                     <li><b i18n-key="nebula-f-try">Try it first</b><span i18n-key="nebula-f-try-text">Look around before making Nebula your home screen.</span></li>
                     <li><b i18n-key="nebula-f-reader">Screen readers</b><span i18n-key="nebula-f-reader-text">Everything you can drag or swipe can also be done with a screen reader such as TalkBack, which reads the screen aloud.</span></li>
@@ -320,7 +339,7 @@
             <div class="group-in wide">
                 <ul class="feat">
                     <li><b i18n-key="nebula-f-compiled">Quick from the first start</b><span i18n-key="nebula-f-compiled-text">The code that starts Nebula is prepared in advance, so your phone has less to do the first time.</span></li>
-                    <li><b><span data-fact="apk-mb">9.0</span> MB</b><span i18n-key="nebula-f-size-text">The size of the download. Code that isn't used is left out.</span></li>
+                    <li><b><span data-fact="apk-mb">10.3</span> MB</b><span i18n-key="nebula-f-size-text">The size of the download. Code that isn't used is left out.</span></li>
                     <li><b i18n-key="nebula-f-quiet">Quiet in the background</b><span i18n-key="nebula-f-quiet-text">Nebula never goes online, and only works in the background for features you turn on.</span></li>
                     <li><b i18n-key="nebula-f-cache">Icons ready to show</b><span i18n-key="nebula-f-cache-text">Nebula keeps finished icons on your phone, so scrolling doesn't have to wait for them.</span></li>
                 </ul>
@@ -338,7 +357,7 @@
                     <li><b i18n-key="nebula-f-backpic">Backups you can see</b><span i18n-key="nebula-f-backpic-text">Each automatic backup shows a picture of its home screen and lists what would change if you restore it.</span></li>
                     <li><b i18n-key="nebula-f-import">Bring your setup</b><span i18n-key="nebula-f-import-text">Coming from Supernova, Nova Launcher, Lawnchair or Smart Launcher? Open a backup from it in Nebula, and pick the parts you want.</span></li>
                     <li><b i18n-key="nebula-f-updates">Check for updates</b><span i18n-key="nebula-f-updates-text">A row in Settings opens the latest release in your browser. Nebula itself never goes online.</span></li>
-                    <li><b><span i18n-key="nebula-f-langs-a">In</span> <span data-fact="language-count">13</span> <span i18n-key="nebula-f-langs-b">languages</span></b><span><span data-fact="languages">English, German, Greek, Spanish, French, Italian, Japanese, Norwegian, Polish, Portuguese (Brazil), Russian, Turkish and Chinese (Simplified)</span>.</span></li>
+                    <li><b><span i18n-key="nebula-f-langs-a">In</span> <span data-fact="language-count">17</span> <span i18n-key="nebula-f-langs-b">languages</span></b><span><span data-fact="languages">English, Czech, German, Greek, Spanish, French, Hungarian, Italian, Japanese, Norwegian, Dutch, Polish, Portuguese (Brazil), Russian, Turkish, Chinese (Simplified) and Chinese (Traditional)</span>.</span></li>
                 </ul>
             </div>
         </section>

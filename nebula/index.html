@@ -286,8 +286,8 @@
                     <figure><img loading="lazy" src="media/r_folder.webp" width="540" height="1212" alt="A home screen folder open at the bottom of the screen" i18n-alt="nebula-reach-folder-alt" /><figcaption i18n-key="nebula-reach-folder">A folder that always opens at the bottom.</figcaption></figure>
                 </div>
                 <ul class="details">
-                    <li><b i18n-key="nebula-reach-search">Search bar</b><span i18n-key="nebula-reach-search-text">At the top or the bottom of the app drawer. On the home screen it can also stand above the dock, or anywhere you drag it.</span></li>
-                    <li><b i18n-key="nebula-reach-tabs">Tab bar</b><span i18n-key="nebula-reach-tabs-text">At the bottom or the top, with the tabs to the left or in the center.</span></li>
+                    <li><b i18n-key="nebula-reach-search">Search bar</b><span i18n-key="nebula-reach-search-text">At the top or the bottom of the app drawer. On the home screen it can be at the top, above or below the dock, or anywhere you drag it.</span></li>
+                    <li><b i18n-key="nebula-reach-tabs">Tab bar</b><span i18n-key="nebula-reach-tabs-text">Above or below your apps, with the tabs to the left or in the center.</span></li>
                     <li><b i18n-key="nebula-reach-grow">Apps from the bottom up</b><span i18n-key="nebula-reach-grow-text">When a tab holds only a few apps, they can stand at the bottom, by your thumb.</span></li>
                     <li><b i18n-key="nebula-reach-results">Results from the bottom up</b><span i18n-key="nebula-reach-results-text">With the search bar at the bottom, the best result is right above it.</span></li>
                     <li><b i18n-key="nebula-reach-letters">Letters on your side</b><span i18n-key="nebula-reach-letters-text">The letters stand on the left or the right. When you pick one, its apps can stop at the bottom of the screen, close to your thumb.</span></li>
@@ -363,7 +363,7 @@
                 <figure><img id="pv-index" loading="lazy" src="media/x_nebula.webp" width="540" height="1212" alt="Search by index in the Nebula preset" /><figcaption i18n-key="nebula-pv-index">Search by index</figcaption></figure>
             </div>
             <p class="preset-about" id="pv-about" i18n-key="nebula-preset-nebula-about">Original app icons, no dock panel, and a dark see-through search bar and drawer.</p>
-            <p class="fine" i18n-key="nebula-looks-blur-note">Blur behind the dock, menus and search bars needs Nebula's accessibility service. Settings shows how to turn it on.</p>
+            <p class="fine" i18n-key="nebula-looks-blur-note">For blur behind the dock, menus and search bars, Nebula takes one picture of your wallpaper. Android asks you first.</p>
 
             <div class="sub" id="material">
                 <h3 i18n-key="nebula-material-title">Material You, all the way through. Widgets too.</h3>
@@ -429,14 +429,14 @@
                     </figure>
                 </div>
                 <ul class="details">
-                    <li><b i18n-key="nebula-det-blur">Blur where you want it</b><span i18n-key="nebula-det-blur-text">Blur what is behind the dock, app drawer, folders, menus, search bars and feed, as much as you like for each. Needs Nebula's accessibility service.</span></li>
+                    <li><b i18n-key="nebula-det-blur">Blur where you want it</b><span i18n-key="nebula-det-blur-text">Blur what is behind the dock, app drawer, folders, menus, search bars and feed, as much as you like for each.</span></li>
                     <li><b i18n-key="nebula-det-color">Any color, any opacity</b><span i18n-key="nebula-det-color-text">Pick any color, make it see-through, or let it fade between two colors from your wallpaper.</span></li>
                     <li><b i18n-key="nebula-det-modes">Light and dark mode</b><span i18n-key="nebula-det-modes-text">With the presets Clear blur and Clear glass, you can have some colors in light mode and others in dark mode.</span></li>
-                    <li><b i18n-key="nebula-det-dock">The dock</b><span i18n-key="nebula-det-dock-text">The row of apps at the bottom can have up to three rows, and be round like a pill, rounded or square.</span></li>
-                    <li><b i18n-key="nebula-det-drawer">The drawer</b><span i18n-key="nebula-det-drawer-text">Show your apps in a grid, a list or on pages. Sort them by name, group them by letter or drag them into your own order, with tabs, folders and a dock.</span></li>
+                    <li><b i18n-key="nebula-det-dock">The dock</b><span i18n-key="nebula-det-dock-text">The dock at the bottom can have up to five rows, and hide all but the first until you swipe up. Widgets can stand next to your apps, and its shape can be round like a pill, rounded or square.</span></li>
+                    <li><b i18n-key="nebula-det-drawer">The drawer</b><span i18n-key="nebula-det-drawer-text">Show your apps in a grid, a list or on pages. Sort them by name, group them by letter or drag them into your own order. Tabs, folders, a dock and a row of favorites keep the ones you need close.</span></li>
                     <li><b i18n-key="nebula-det-folders">Folders</b><span i18n-key="nebula-det-folders-text">A folder can open as a small window or fill the whole screen, with the colors and the icon you pick. A swipe up can open it.</span></li>
                     <li><b i18n-key="nebula-det-icons">Icons and labels</b><span i18n-key="nebula-det-icons-text">Use icon packs, or give all icons the same shape, size and colors. Choose a font for the names, also one of your own.</span></li>
-                    <li><b i18n-key="nebula-det-widgets">Widgets</b><span i18n-key="nebula-det-widgets-text">Clock, Calendar, Media player, Battery, At a glance, Photo frame, Screen time, Open folder and a blurred background panel.</span></li>
+                    <li><b i18n-key="nebula-det-widgets">Widgets</b><span i18n-key="nebula-det-widgets-text">Clock, Calendar, Media player, Battery, At a glance, Photo frame, Screen time, Open folder and Background panel, which can blur the wallpaper behind other widgets.</span></li>
                     <li><b i18n-key="nebula-det-copy">Copy a look</b><span i18n-key="nebula-det-copy-text">Happy with your dock? Give the folders or the app drawer the same colors and blur, without setting them again.</span></li>
                 </ul>
             </div>
@@ -458,7 +458,8 @@
                     <div><dt i18n-key="nebula-perm-notifications">Notifications</dt><dd i18n-key="nebula-perm-notifications-text">Off until you turn on badges, notifications in the long-press menu, the media card or a widget that shows what is playing.</dd></div>
                     <div><dt i18n-key="nebula-perm-usage">Usage access</dt><dd i18n-key="nebula-perm-usage-text">Off until you add the Screen time widget and allow it in Android's settings. Counted when the widget is drawn, never saved.</dd></div>
                     <div><dt i18n-key="nebula-perm-photos">Photos</dt><dd i18n-key="nebula-perm-photos-text">Only the pictures you pick for the Photo frame widget, through Android's own picker. Nebula has no access to your gallery.</dd></div>
-                    <div><dt i18n-key="nebula-perm-accessibility">Accessibility</dt><dd i18n-key="nebula-perm-accessibility-text">Off until you ask for blur, or for a gesture that locks the screen, takes a screenshot or opens recent apps, quick settings or the power menu. For blur it takes one picture of your wallpaper. It reads no screen content and nothing you type.</dd></div>
+                    <div><dt i18n-key="nebula-perm-accessibility">Accessibility</dt><dd i18n-key="nebula-perm-accessibility-text">Off until you choose a gesture that locks the screen, takes a screenshot or opens recent apps, quick settings or the power menu. It can also take the picture of your wallpaper for blur, if you pick that. It reads no screen content and nothing you type.</dd></div>
+                    <div><dt i18n-key="nebula-perm-capture">Screen capture</dt><dd i18n-key="nebula-perm-capture-text">Only for blur: one picture of your wallpaper, and it stops once the picture is taken. Android asks you before each picture: once for each new wallpaper, and when you ask for a new picture yourself.</dd></div>
                     <div><dt i18n-key="nebula-perm-fingerprint">Fingerprint</dt><dd i18n-key="nebula-perm-fingerprint-text">Android's own unlock prompt. Nebula only learns whether it passed.</dd></div>
                     <div><dt i18n-key="nebula-perm-root">Root</dt><dd i18n-key="nebula-perm-root-text">Only on a rooted phone, and only if you pick Root as the way to lock the screen. It presses the power key, nothing else.</dd></div>
                 </dl>
@@ -594,7 +595,7 @@
             </div>
             <dl class="perms fast-list">
                 <div><dt i18n-key="nebula-fast-start">Ready on first start</dt><dd i18n-key="nebula-fast-start-text">The code that starts Nebula is prepared in advance, so it is quick from the first time you open it.</dd></div>
-                <div><dt><span data-fact="apk-mb">9.0</span> MB</dt><dd i18n-key="nebula-fast-size-text">Code that isn't used is left out, and there is nothing in it for ads, tracking or Google Play.</dd></div>
+                <div><dt><span data-fact="apk-mb">10.3</span> MB</dt><dd i18n-key="nebula-fast-size-text">Code that isn't used is left out, and there is nothing in it for ads, tracking or Google Play.</dd></div>
                 <div><dt i18n-key="nebula-fast-quiet">Quiet in the background</dt><dd i18n-key="nebula-fast-quiet-text">No network, no sync. Its services run only for features you turn on, like badges or the Calendar widget.</dd></div>
                 <div><dt i18n-key="nebula-fast-icons">No waiting for icons</dt><dd i18n-key="nebula-fast-icons-text">Nebula keeps finished icons on your phone, so the app drawer scrolls without waiting for them.</dd></div>
             </dl>
@@ -672,12 +673,12 @@
                     <p><span i18n-key="nebula-q-nova-a">Yes, most of it. Make a backup in Nova Launcher, then open that file in Nebula. It brings over your pages, dock, folders, widgets and grid size, the app drawer's tabs and folders, app names, hidden apps and icon pack. Lawnchair and Smart Launcher backups work too. Widgets from other apps may need setting up again.</span> <a href="guide/#backup-import-what" hreflang="en" i18n-key="nebula-q-nova-link">What comes over from each launcher</a>.</p>
                 </details>
                 <details>
-                    <summary i18n-key="nebula-q-a11y">Why does blur ask for the accessibility service?</summary>
-                    <p i18n-key="nebula-q-a11y-a">Android does not let a launcher read your wallpaper. To blur it, Nebula takes one picture of the wallpaper through the accessibility service, with its own screen hidden, and keeps it on your phone. It reads no screen content and nothing you type. With blur off, only a few gestures need the service, such as locking the screen.</p>
+                    <summary i18n-key="nebula-q-a11y">Why does blur need a picture of my screen?</summary>
+                    <p i18n-key="nebula-q-a11y-a">Android does not let a launcher read your wallpaper. To blur it, Nebula takes one picture of the screen while only the wallpaper shows, and keeps it on your phone. Android asks you first, once for each new wallpaper. If you don't want to be asked, let Nebula's accessibility service take the picture instead. It reads no screen content and nothing you type.</p>
                 </details>
                 <details>
                     <summary i18n-key="nebula-q-langs">Which phones and languages?</summary>
-                    <p><span i18n-key="nebula-q-langs-a">Android 9 or newer, with or without Google services. The app is in</span> <span data-fact="languages">English, German, Greek, Spanish, French, Italian, Japanese, Norwegian, Polish, Portuguese (Brazil), Russian, Turkish and Chinese (Simplified)</span>.</p>
+                    <p><span i18n-key="nebula-q-langs-a">Android 9 or newer, with or without Google services. The app is in</span> <span data-fact="languages">English, Czech, German, Greek, Spanish, French, Hungarian, Italian, Japanese, Norwegian, Dutch, Polish, Portuguese (Brazil), Russian, Turkish, Chinese (Simplified) and Chinese (Traditional)</span>.</p>
                 </details>
                 <details>
                     <summary i18n-key="nebula-q-bug">I found a bug, or I want a feature</summary>
@@ -689,7 +690,7 @@
 
         <section class="get" id="get" aria-labelledby="get-title">
             <h2 id="get-title" i18n-key="nebula-get-title">Get Nebula</h2>
-            <p><span i18n-key="nebula-get-a">Nebula</span> <span data-fact="version">0.3.6.2</span><span i18n-key="nebula-get-b">, for Android 9 or newer. It installs beside the launcher you have, so you can try it without giving anything up.</span></p>
+            <p><span i18n-key="nebula-get-a">Nebula</span> <span data-fact="version">0.5.0</span><span i18n-key="nebula-get-b">, for Android 9 or newer. It installs beside the launcher you have, so you can try it without giving anything up.</span></p>
             <ul class="ways">
                 <li class="now">
                     <span class="state" i18n-key="nebula-get-now">Available now</span>
